@@ -1,0 +1,290 @@
+/*
+ * 网页版的设计系统：和 iPhone 同一套数（apps/apple/Sofy/Design：Palette、Layout、Depth、Typography、Motion），
+ * 规矩。颜色、间距、圆角、字号只从这里取，组件里不临时写数。
+ */
+
+/* 宋体：中日韩文字用思源宋体 Black（和 iPhone、卡片网页同一份文件，构建时放在 /cards/），英文和数字用 New York，没有就 Newsreader。 */
+@font-face { font-family: "Noto Serif SC"; src: url("/cards/NotoSerifSC-Black.otf") format("opentype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Noto Serif TC"; src: url("/cards/NotoSerifTC-Black.otf") format("opentype"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+00B7, U+2014, U+2018-2019, U+201C-201D, U+2026, U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF; }
+@font-face { font-family: "Noto Serif JP"; src: url("/cards/NotoSerifJP-Black.otf") format("opentype"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+00B7, U+2014, U+2018-2019, U+201C-201D, U+2026, U+3000-30FF, U+3400-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF; }
+@font-face { font-family: "Noto Serif KR"; src: url("/cards/NotoSerifKR-Black.otf") format("opentype"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/Newsreader-800-latin.woff2") format("woff2"); font-weight: 800; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/Newsreader-800-latin-ext.woff2") format("woff2"); font-weight: 800; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* 中文、日文界面里弯引号、省略号、破折号、间隔号用宋体的全角字形（iPhone 同样），英文界面跟着 New York。 */
+@font-face { font-family: "Sofy CJK Punctuation"; src: url("/cards/NotoSerifSC-Black.otf") format("opentype"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+00B7, U+2014, U+2018-2019, U+201C-201D, U+2026; }
+
+:root {
+  color-scheme: light dark;
+
+  /* 中性色：管字、线和底 */
+  --ink: #111114;
+  --ink2: #4a4b52;
+  --mute: #8b8c94;
+  --line: #e5e5ea;
+  --panel: #f5f5f7;
+  --card: #ffffff;
+  --canvas: #fbfbfa;
+  /* 浮起来的一小块（分段切换里选中的那段）：浅色是白的，深色比卡片亮一档 */
+  --raised: #ffffff;
+  /* 图表的强调色：一张图里只有主角用它 */
+  --accent: #2f44ff;
+  /* 出错的红字、贴纸的红 */
+  --red: #d9442e;
+  /* 事卡的五个任务色：深浅模式同一个色 */
+  --tone-study: #002fa7;
+  --tone-sport: #d63a16;
+  --tone-rest: #5b2bb5;
+  --tone-life: #f5b800;
+  --tone-done: #00875a;
+  --on-life: #1a1917;
+
+  /* 灯在正上方：影子是带一点蓝的墨，笔直往下 */
+  --shadow-rgb: 20 20 40;
+  --hairline: rgb(17 17 20 / 0.05);
+  --sheen: rgb(255 255 255 / 0.1);
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-edge: rgb(255 255 255 / 0.7);
+  --glass-line: rgb(17 17 20 / 0.06);
+  --scrim: rgb(12 12 14 / 0.32);
+
+  /* 间距只有六级，每一级是前两级之和 */
+  --pair: 4px;
+  --inline: 8px;
+  --row: 12px;
+  --card-pad: 20px;
+  --group: 32px;
+  --page: 52px;
+  --margin: 20px;
+
+  /* 圆角是同心的 */
+  --r-card: 32px;
+  --r-inset: 12px;
+  --r-field: 20px;
+  --r-tile: 24px;
+  --r-bubble: 20px;
+
+  /* 能点的东西只有三种高度 */
+  --chip: 32px;
+  --button: 44px;
+  --large: 52px;
+
+  /* 字：宋体只给标题、关键数字、时间和水印，其余全是系统字 */
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --cjk-serif: "Noto Serif SC", "Noto Serif TC", "Noto Serif JP", "Noto Serif KR", "Songti SC", serif;
+  --serif: "New York", "Newsreader", var(--cjk-serif);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 动效只有这几种曲线 */
+  --press: 100ms ease-out;
+  --small: 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  --move: 300ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  --settle: 420ms cubic-bezier(0.34, 1.32, 0.64, 1);
+  --rise: 240ms ease-out;
+
+  /* 安卓 App 里老版本的系统 WebView 不认 env()，由 Capacitor 注入 --safe-area-inset-*（见 capacitor.config.ts）。 */
+  --top-safe: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --bottom-safe: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+
+:root:lang(zh-Hant) {
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --cjk-serif: "Noto Serif TC", "Noto Serif SC", "Noto Serif JP", "Noto Serif KR", "Songti TC", serif;
+}
+:root:lang(ja) {
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --cjk-serif: "Noto Serif JP", "Noto Serif SC", "Noto Serif TC", "Noto Serif KR", "Hiragino Mincho ProN", serif;
+}
+:root:lang(ko) {
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --cjk-serif: "Noto Serif KR", "Noto Serif SC", "Noto Serif TC", "Noto Serif JP", serif;
+}
+:root:lang(zh-Hans),
+:root:lang(zh-Hant),
+:root:lang(ja) {
+  --serif: "Sofy CJK Punctuation", "New York", "Newsreader", var(--cjk-serif);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #f2f2f4;
+    --ink2: #b8b9c0;
+    --mute: #7d7e86;
+    --line: #2a2a30;
+    --panel: #18181b;
+    --card: #1e1e22;
+    --canvas: #0c0c0e;
+    --raised: #3a3a41;
+    --accent: #7383ff;
+    --hairline: rgb(255 255 255 / 0.05);
+    --sheen: rgb(255 255 255 / 0.06);
+    --glass: rgb(38 38 44 / 0.58);
+    --glass-edge: rgb(255 255 255 / 0.12);
+    --glass-line: rgb(255 255 255 / 0.06);
+    --scrim: rgb(0 0 0 / 0.5);
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #f2f2f4;
+  --ink2: #b8b9c0;
+  --mute: #7d7e86;
+  --line: #2a2a30;
+  --panel: #18181b;
+  --card: #1e1e22;
+  --canvas: #0c0c0e;
+  --raised: #3a3a41;
+  --accent: #7383ff;
+  --hairline: rgb(255 255 255 / 0.05);
+  --sheen: rgb(255 255 255 / 0.06);
+  --glass: rgb(38 38 44 / 0.58);
+  --glass-edge: rgb(255 255 255 / 0.12);
+  --glass-line: rgb(255 255 255 / 0.06);
+  --scrim: rgb(0 0 0 / 0.5);
+}
+
+/* 600 起（小平板、窄窗口）页边 32，1000 起 52 */
+@media (min-width: 600px) {
+  :root { --margin: 32px; }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html,
+body,
+#root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+button,
+input,
+textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+img { display: block; max-width: 100%; }
+p { margin: 0; }
+h1,
+h2,
+h3 { margin: 0; font-weight: inherit; font-size: inherit; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* 字阶 */
+.serif { font-family: var(--serif); font-weight: 800; font-synthesis: none; }
+.display { font-family: var(--serif); font-weight: 800; font-size: 28px; line-height: 1.25; letter-spacing: -0.005em; }
+.wordmark { font-family: var(--serif); font-weight: 800; font-size: 18px; line-height: 1.2; }
+.card-headline { font-family: var(--serif); font-weight: 800; font-size: 20px; line-height: 1.3; }
+.secondary { font-size: 14px; line-height: 1.45; color: var(--mute); }
+.footnote { font-size: 14px; line-height: 1.4; }
+.emphasis { font-size: 15px; font-weight: 500; }
+
+/* 能按的东西按下去缩到 0.97，手指一碰就有反应 */
+.pressable { transition: transform var(--press), opacity var(--press); }
+.pressable:active:not(:disabled) { transform: scale(0.97); }
+
+/* 胶囊按钮：墨色是首选（上沿亮一线、影子笔直往下），浅灰实底是其余，凹进去的是还不能点 */
+.capsule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--inline);
+  height: var(--large);
+  padding: 0 var(--card-pad);
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.capsule.wide { width: 100%; }
+.capsule.ink {
+  background: var(--ink);
+  color: var(--canvas);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 8px 18px -10px rgb(var(--shadow-rgb) / 0.45);
+}
+.capsule.soft { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); }
+.capsule.recessed,
+.capsule:disabled.ink {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--mute);
+  box-shadow: inset 0 1.5px 1.5px rgb(var(--shadow-rgb) / 0.14);
+}
+.capsule.small { height: var(--button); padding: 0 var(--card-pad); font-size: 15px; }
+.capsule.chip { height: var(--chip); padding: 0 var(--row); font-size: 14px; }
+
+/* 白卡：贴在页面上，细边加一层又小又软的影子，上沿亮一线 */
+.surface {
+  background: var(--card);
+  border-radius: var(--r-card);
+  box-shadow: 0 0 0 0.5px var(--hairline), inset 0 1px 0 var(--sheen), 0 1px 1px rgb(var(--shadow-rgb) / 0.06), 0 10px 26px -16px rgb(var(--shadow-rgb) / 0.28);
+}
+.surface.lifted { box-shadow: 0 0 0 0.5px var(--hairline), inset 0 1px 0 var(--sheen), 0 1px 1px rgb(var(--shadow-rgb) / 0.06), 0 22px 44px -18px rgb(var(--shadow-rgb) / 0.4); }
+
+/* 凹进去的一块：比周围暗一点，上沿一道内阴影。输入框、进度轨道、卡里的圆按钮 */
+.recessed {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  box-shadow: inset 0 1.5px 1.5px rgb(var(--shadow-rgb) / 0.14);
+}
+
+/* 玻璃：顶栏的圆按钮和胶囊、浮着的小按钮。iOS 26 的系统玻璃在网页上只能近似：半透明、磨砂、上沿一道亮边 */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: inset 0 0.5px 0 var(--glass-edge), 0 0 0 0.5px var(--glass-line), 0 8px 24px -12px rgb(var(--shadow-rgb) / 0.24);
+}
+
+/* 出现：淡入、往上浮 6 */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise var(--rise) both; }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 转圈：小、细，跟着字的颜色 */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  opacity: 0.7;
+  animation: spin 0.8s linear infinite;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "editions",
+  "watching": "坏了",
+  "interests": [
+    {
+      "id": 1
+    }
+  ],
+  "editions": [
+    {
+      "id": "e-1",
+      "day": "2026-11-05",
+      "slot": "noon",
+      "lead": "坏",
+      "items": [],
+      "publishedAt": "2026-11-05T08:00:00.000Z"
+    },
+    {
+      "id": "e-2",
+      "day": "2026-11-05",
+      "slot": "evening",
+      "lead": "好的",
+      "items": [],
+      "publishedAt": "2026-11-05T08:00:00.000Z"
+    }
+  ]
+}

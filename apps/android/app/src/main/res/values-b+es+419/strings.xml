@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notify_channel_name">Mensajes y recordatorios</string>
+    <string name="widget_description">Las tarjetas de hoy o lo que sigue</string>
+    <string name="widget_next_label">Lo que sigue</string>
+    <string name="widget_next_empty">Nada planeado</string>
+    <string name="widget_line_empty">Abre Sofy y salúdala</string>
+    <string name="widget_today">Hoy</string>
+    <string name="widget_tomorrow">Mañana %1$s</string>
+    <string name="widget_tomorrow_all_day">Mañana</string>
+</resources>

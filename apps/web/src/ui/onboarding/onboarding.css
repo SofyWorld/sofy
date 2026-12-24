@@ -1,0 +1,257 @@
+/* 登录、同意这几页（照 iPhone 的 SignInFlow、ConsentPage、OnboardingKit）。手机上和 iPhone 一个摆法；宽屏上整组居中，按钮不沉到屏幕最底下。 */
+
+.onboarding-column {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-left: var(--margin);
+  padding-right: var(--margin);
+}
+
+/* 欢迎页：中间一只 Sofy、两行字，底下是这一步要做的事 */
+.welcome {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--top-safe);
+  padding-bottom: calc(var(--card-pad) + var(--bottom-safe));
+}
+.welcome-brand {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--group);
+  padding: var(--group) 0;
+  text-align: center;
+}
+.welcome-sofy {
+  width: 140px;
+  opacity: 0;
+  transform: translateY(-48px);
+  transition: transform var(--settle), opacity 300ms ease-out;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.welcome-sofy:focus-visible { outline-offset: 8px; border-radius: 24px; }
+.welcome-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--row);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 320ms ease-out 120ms, transform 320ms ease-out 120ms;
+}
+.welcome-brand.landed .welcome-sofy,
+.welcome-brand.landed .welcome-lines { opacity: 1; transform: none; }
+.welcome-tagline { font-size: 16px; line-height: 1.4; color: var(--mute); }
+.welcome-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--row);
+  animation: fade-in var(--small) both;
+}
+@media (min-width: 700px) and (min-height: 600px) {
+  .welcome { justify-content: center; }
+  .welcome-brand { flex: none; padding-top: 0; }
+  .welcome-bottom { margin-top: var(--group); }
+}
+
+/* 登录按钮下面那段同意的小字：灰，两个链接用墨色 */
+.signin-agreement {
+  margin-top: var(--pair);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mute);
+  text-wrap: pretty;
+}
+.signin-agreement a { color: var(--ink); text-decoration: none; }
+.signin-agreement a:hover { text-decoration: underline; }
+
+/* 同意那一步：一行灰字说交给谁，「了解更多」，主按钮 */
+.consent-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pair);
+  text-align: center;
+}
+.consent-note p { color: var(--mute); }
+.consent-more { color: var(--ink); font-weight: 500; padding: 2px 6px; border-radius: 8px; }
+.consent-more:disabled { opacity: 0.4; }
+
+/* 「了解更多」那张抽屉 */
+.consent-details { padding-top: var(--group); }
+.consent-items { display: flex; flex-direction: column; gap: var(--inline); margin-top: var(--group); }
+.consent-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--row);
+  padding: var(--card-pad);
+  border-radius: var(--r-field);
+}
+.consent-item h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.consent-item p { margin-top: var(--pair); }
+.consent-links { display: flex; gap: var(--group); margin-top: var(--group); font-size: 14px; }
+.consent-links a { color: var(--ink); text-decoration: none; }
+.consent-links a:hover { text-decoration: underline; }
+.consent-decline {
+  display: block;
+  width: 100%;
+  height: var(--button);
+  margin-top: var(--page);
+  font-size: 15px;
+  color: var(--mute);
+}
+
+/* 登录里推进去的几页：左上角返回，标题和内容靠左，主按钮压在底下 */
+.signin-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--top-safe) + var(--inline));
+  padding-bottom: calc(var(--row) + var(--bottom-safe));
+  animation: signin-in var(--move) both;
+}
+@keyframes signin-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+.signin-page.back { animation-name: signin-back; }
+@keyframes signin-back {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: none; }
+}
+.signin-bar { height: var(--button); display: flex; align-items: center; margin-left: -4px; }
+.signin-body { flex: 1; display: flex; flex-direction: column; padding-top: var(--row); }
+.signin-spacer { flex: 1; min-height: var(--group); }
+@media (min-width: 700px) and (min-height: 600px) {
+  .signin-page { justify-content: center; padding-top: var(--group); padding-bottom: var(--group); }
+  .signin-body { flex: none; }
+  .signin-spacer { flex: none; min-height: var(--group); }
+}
+
+.onboarding-heading { display: flex; flex-direction: column; gap: var(--inline); }
+.onboarding-heading .secondary { line-height: 1.55; }
+.onboarding-heading.center { text-align: center; align-items: center; }
+
+/* 输入框：凹进去的一块，不描边；聚焦时槽再深一点 */
+.field {
+  display: flex;
+  align-items: center;
+  min-height: var(--large);
+  padding: 0 var(--card-pad);
+  border-radius: var(--r-field);
+  transition: background-color var(--small);
+}
+.field:focus-within { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: var(--large);
+  border: 0;
+  background: none;
+  font-size: 17px;
+}
+.field input::placeholder { color: var(--mute); }
+/* 聚焦由槽变深来表示，输入框本身不再描一圈。 */
+.field input:focus-visible { outline: none; }
+
+/* 验证码：六个凹槽，正要填的那一格抬起来成一块白卡 */
+.code-boxes { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--inline); }
+.code-boxes.shake { animation: shake 400ms linear; }
+@keyframes shake {
+  0%, 100% { transform: none; }
+  12.5%, 62.5% { transform: translateX(8px); }
+  37.5%, 87.5% { transform: translateX(-8px); }
+}
+.code-box {
+  height: var(--large);
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-field);
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 28px;
+  transition: background-color var(--small), box-shadow var(--small);
+}
+.code-box.active {
+  background: var(--card);
+  box-shadow: 0 0 0 0.5px var(--hairline), inset 0 1px 0 var(--sheen), 0 1px 1px rgb(var(--shadow-rgb) / 0.06), 0 10px 26px -16px rgb(var(--shadow-rgb) / 0.28);
+}
+.code-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  font-size: 16px;
+  color: transparent;
+  caret-color: transparent;
+  cursor: text;
+}
+.code-resend { margin-top: var(--pair); min-height: 24px; }
+.code-resend .text-button { font-size: 15px; font-weight: 500; color: var(--ink); }
+.code-busy { display: flex; justify-content: center; padding-bottom: var(--card-pad); color: var(--mute); }
+
+/* 扫码登录：一张白卡上是二维码，下面那 6 位 */
+.pair-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--card-pad);
+  padding: var(--group) var(--card-pad) var(--card-pad);
+  margin-top: var(--group);
+}
+.pair-qr {
+  position: relative;
+  width: 216px;
+  height: 216px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-inset);
+  background: #fff;
+  color: #111114;
+}
+.pair-qr svg { width: 100%; height: 100%; transition: opacity var(--move), filter var(--move); }
+.pair-qr.faded svg { opacity: 0.12; filter: blur(2px); }
+.pair-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--row);
+  text-align: center;
+  color: #111114;
+}
+.pair-overlay .capsule.ink { background: #111114; color: #fbfbfa; }
+.pair-code {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  margin-right: -0.16em;
+}
+.pair-code.waiting { color: color-mix(in srgb, var(--ink) 16%, transparent); }
+.pair-spinner { color: #8b8c94; }
+
+.signin-actions { display: flex; flex-direction: column; gap: var(--row); }
+.text-button { color: var(--ink); font-weight: 500; }
+
+/* 有人拿浏览器打开了扫码登录的链接 */
+.pair-landing { text-align: center; }
+
+.signin-form { flex: 1; display: flex; flex-direction: column; }
+.signin-field { margin-top: var(--group); }
+.signin-body > .inline-error,
+.signin-form > .inline-error { margin-top: var(--row); padding: 0 var(--pair); }
+
+.claim-code { display: flex; flex-direction: column; align-items: center; gap: var(--inline); text-align: center; margin-bottom: var(--inline); }

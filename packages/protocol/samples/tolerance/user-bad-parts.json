@@ -1,0 +1,21 @@
+{
+  "type": "item",
+  "item": {
+    "id": "t-6",
+    "seq": 6,
+    "at": "2026-11-05T08:00:00.000Z",
+    "body": {
+      "type": "user",
+      "text": "看看",
+      "images": "坏了",
+      "files": [
+        {
+          "id": 1
+        }
+      ],
+      "reaction": 5,
+      "voiceSeconds": "四秒",
+      "clientId": "c-1"
+    }
+  }
+}

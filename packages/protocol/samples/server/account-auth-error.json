@@ -1,0 +1,5 @@
+{
+  "type": "account_auth",
+  "connector": "feishu",
+  "error": "飞书暂时连不上"
+}

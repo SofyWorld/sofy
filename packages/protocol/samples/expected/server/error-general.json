@@ -1,0 +1,5 @@
+{
+  "code": "bad_message",
+  "message": "这个邀请过期了",
+  "type": "error"
+}

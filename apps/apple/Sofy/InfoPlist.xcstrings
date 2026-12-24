@@ -1,0 +1,340 @@
+{
+  "sourceLanguage" : "zh-Hans",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "shouldTranslate" : false
+    },
+    "CFBundleName" : {
+      "shouldTranslate" : false
+    },
+    "NSCalendarsFullAccessUsageDescription" : {
+      "comment" : "系统权限弹窗里的说明",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy looks at your schedule for the next two weeks so it can remind you to get ready before big things like an interview or a trip. Events Sofy saves for you go into Calendar too, and get deleted if you cancel them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy revisa tu agenda de las próximas dos semanas para recordarte que te prepares antes de cosas importantes, como una entrevista o un viaje. Los eventos que Sofy anota por ti también se guardan en Calendario y se eliminan si los cancelas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofyは今後2週間の予定を確認し、面接や出発など大事な予定の前に準備するようお知らせします。Sofyが記録した予定はカレンダーに追加し、キャンセルになったときはその予定を削除します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy가 앞으로 2주간의 일정을 확인해 면접이나 여행 출발처럼 중요한 일을 앞두고 미리 준비하도록 알려 드립니다. Sofy가 기록한 일정은 캘린더에 추가되며, 일정을 취소하면 캘린더에서도 삭제합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy 会看你接下来两周的安排，在面试、出发这些要紧的事之前提醒你准备；帮你记下的日程也会放进日历，取消时把那条删掉。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy 會看你接下來兩週的安排，在面試、出發這些要緊的事之前提醒你準備；幫你記下的行程也會放進行事曆，取消時把那筆刪掉。"
+          }
+        }
+      }
+    },
+    "NSCalendarsWriteOnlyAccessUsageDescription" : {
+      "comment" : "系统权限弹窗里的说明",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Events Sofy saves for you go straight into Calendar. Sofy can’t see anything that’s already on your calendar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los eventos que Sofy anota por ti se guardan directo en Calendario. Sofy no puede ver lo que ya tienes en tu calendario."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofyが記録した予定をカレンダーに直接追加します。カレンダーにもともとある予定はSofyからは見えません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy가 기록한 일정은 바로 캘린더에 추가됩니다. 캘린더에 원래 있던 일정은 Sofy가 볼 수 없습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy 帮你记下的日程会直接放进日历，它看不到你日历里原有的安排。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy 幫你記下的行程會直接放進行事曆，它看不到你行事曆裡原有的安排。"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "系统权限弹窗里的说明",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take a photo of a menu or a sign, and Sofy will translate it and help you make sense of it. Text in photos is recognized on your iPhone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toma una foto de un menú o un letrero y Sofy te ayuda a traducirlo y entenderlo. El texto de las fotos se reconoce en tu iPhone."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メニューや掲示などを撮影すると、Sofyが翻訳して内容をわかりやすく伝えます。写真の文字はiPhone上で認識します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메뉴판이나 안내문 등을 찍으면 Sofy가 번역하고 내용을 알려 드립니다. 사진 속 글자는 기기에서 인식합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍菜单、告示这些东西，Sofy 帮你翻译、看懂。照片上的字在手机上识别。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍菜單、告示這些東西，Sofy 幫你翻譯、看懂。照片上的字在手機上辨識。"
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription" : {
+      "comment" : "系统权限弹窗里的说明",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy looks at your sleep, steps, heart rate and workouts. When you say you want to get to bed earlier or move more, Sofy uses your real numbers to show you how you’re doing."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy revisa tu sueño, pasos, ritmo cardiaco y entrenamientos. Cuando digas que quieres dormirte más temprano o moverte más, Sofy usa tus datos reales para mostrarte cómo vas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofyは睡眠、歩数、心拍数、ワークアウトのデータを確認します。早く寝たい、もっと体を動かしたいと話したときに、実際のデータをもとにどれくらいできているかを伝えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy가 수면, 걸음 수, 심박수, 운동 데이터를 확인합니다. 일찍 자고 싶거나 더 움직이고 싶다고 하면 실제 수치를 바탕으로 얼마나 잘하고 있는지 알려 드립니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy 会看你的睡眠、步数、心率和运动，你说想早睡、想多动时，她用你真实的数告诉你做得怎么样。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy 會看你的睡眠、步數、心率和運動，你說想早睡、想多動時，她用你真實的數字告訴你做得怎麼樣。"
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription" : {
+      "comment" : "系统权限弹窗里的说明",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy never writes anything to Health. It only reads the sleep, steps, heart rate and workout data you allow."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy no escribe ningún dato en Salud. Solo lee el sueño, los pasos, el ritmo cardiaco y los entrenamientos que permitas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofyは「ヘルスケア」にデータを書き込みません。許可された睡眠、歩数、心拍数、ワークアウトのデータを読み取るだけです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy는 건강 앱에 어떤 데이터도 기록하지 않으며, 허용한 수면, 걸음 수, 심박수, 운동 데이터만 읽습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy 不会往「健康」里写任何数据，只读你允许的睡眠、步数、心率和运动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy 不會往「健康」裡寫任何資料，只讀你允許的睡眠、步數、心率和運動。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "系统权限弹窗里的说明",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy only checks which city you’re in, so it can tell you the weather before you head out and point out local things when you’re in a new city or traveling for work."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy solo ve en qué ciudad estás: te dice el clima antes de salir y, cuando llegas a una ciudad nueva o viajas por trabajo, te sugiere cosas del lugar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofyが確認するのは今いる都市だけです。出かける前にその土地の天気を伝えたり、初めての街や出張先で現地で役立つことを提案したりします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy는 현재 있는 도시만 확인합니다. 외출 전에는 그곳 날씨를 알려 드리고, 새 도시에 가거나 출장 중일 때는 현지에서 챙길 만한 것도 함께 짚어 드립니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy 只看你在哪个城市：出门前告诉你那里的天气，到了新城市、出差时顺手帮你想到当地的事。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy 只看你在哪個城市：出門前告訴你那裡的天氣，到了新城市、出差時順手幫你想到當地的事。"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "系统权限弹窗里的说明",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy needs the microphone to hear you during voice chats."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy usa el micrófono para escucharte cuando hablan por voz."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofyと音声で話すときに、マイクで声を聞き取ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofy와 음성으로 대화할 때 내 말을 듣기 위해 마이크를 사용합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "和 Sofy 语音聊天时要用麦克风听你说话。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "和 Sofy 語音聊天時要用麥克風聽你說話。"
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription" : {
+      "comment" : "系统权限弹窗里的说明",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns what you say into text on your iPhone and passes it to Sofy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convierte lo que dices en texto en tu iPhone y se lo pasa a Sofy."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "話した内容をiPhone上で文字に変換し、Sofyに渡します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내가 말한 내용을 iPhone에서 텍스트로 바꿔 Sofy에게 전달합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把你说的话在手机上转成文字，交给 Sofy。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把你說的話在手機上轉成文字，交給 Sofy。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

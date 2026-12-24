@@ -1,0 +1,68 @@
+{
+  "type": "worlds",
+  "worlds": [
+    {
+      "id": "w-1",
+      "title": "长安夜游",
+      "logline": "上元夜",
+      "genreName": "古风",
+      "host": {
+        "id": "host-lan",
+        "name": "阿澜",
+        "identity": "长安城的说书人",
+        "costume": "scholar",
+        "color": "#1f6f78",
+        "outfit": {
+          "hat": "futou",
+          "prop": "lantern"
+        }
+      },
+      "characterName": "李三",
+      "scene": "西市",
+      "episodeIndex": 2,
+      "phase": "playing",
+      "lastVisitedAt": "2026-11-05T08:00:00.000Z"
+    }
+  ],
+  "catalog": [
+    {
+      "genreId": "gufeng",
+      "genreName": "古风",
+      "presetTitle": "上元夜",
+      "title": "长安夜游",
+      "description": "看灯",
+      "tags": [
+        "灯会"
+      ],
+      "host": {
+        "id": "host-lan",
+        "name": "阿澜",
+        "identity": "长安城的说书人",
+        "costume": "scholar",
+        "color": "#1f6f78",
+        "outfit": {
+          "hat": "futou",
+          "prop": "lantern"
+        }
+      }
+    },
+    {
+      "genreId": "kehuan",
+      "genreName": "科幻",
+      "title": "火星一日",
+      "description": "早上在火星",
+      "tags": [],
+      "host": {
+        "id": "host-lan",
+        "name": "阿澜",
+        "identity": "长安城的说书人",
+        "costume": "scholar",
+        "color": "#1f6f78",
+        "outfit": {
+          "hat": "futou",
+          "prop": "lantern"
+        }
+      }
+    }
+  ]
+}

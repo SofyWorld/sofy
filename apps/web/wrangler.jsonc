@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // 网页版：只有静态文件，不跑代码。app.example.com 上是网页版，也是手机扫码登录电脑的通用链接（/pair/<码>）。
+  "name": "sofy-web",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    // 找不到的路径都回到首页，由网页自己看地址（/pair/<码>）。
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "app.example.com", "custom_domain": true }]
+}

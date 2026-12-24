@@ -1,0 +1,32 @@
+{
+  "name": "@sofy/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "scripts/dev.sh",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "types": "wrangler types",
+    "test": "node --test 'src/**/*.test.ts'",
+    "test:do": "WRANGLER_SEND_METRICS=false node --test --disable-warning=ExperimentalWarning 'test/**/*.do.test.ts'"
+  },
+  "dependencies": {
+    "@sofy/i18n": "workspace:*",
+    "@sofy/memory": "workspace:*",
+    "@sofy/protocol": "workspace:*",
+    "@sofy/sql": "workspace:*",
+    "@sofy/world": "workspace:*",
+    "agents": "0.29.0",
+    "fflate": "0.8.3",
+    "jose": "6.2.13",
+    "lunar-javascript": "1.7.5",
+    "opencc-js": "1.4.2",
+    "unpdf": "1.9.1"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "0.137.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "wrangler": "4.152.0"
+  }
+}

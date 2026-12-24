@@ -1,0 +1,23 @@
+{
+  "type": "world",
+  "world": {
+    "genreId": "gufeng",
+    "genreName": "古风",
+    "host": {
+      "color": "#1f6f78",
+      "costume": "scholar",
+      "id": "host-lan",
+      "identity": "长安城的说书人",
+      "name": "阿澜",
+      "outfit": {
+        "hat": "futou",
+        "prop": "lantern"
+      }
+    },
+    "id": "w-1",
+    "scene": "西市",
+    "status": "creating",
+    "time": "上元夜",
+    "title": "长安夜游"
+  }
+}

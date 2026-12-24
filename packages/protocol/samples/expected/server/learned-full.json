@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "id": "p1",
+      "scope": "chat",
+      "source": "said",
+      "text": "回答先给结论"
+    },
+    {
+      "at": "2026-11-05T08:00:00.000Z",
+      "detail": "最近五张都点了好看",
+      "id": "t3",
+      "scope": "card",
+      "source": "taste",
+      "strength": 0.7,
+      "text": "喜欢大字的卡"
+    },
+    {
+      "id": "p2",
+      "scope": "chat",
+      "source": "guessed",
+      "text": "晚上不打扰"
+    }
+  ],
+  "paused": true,
+  "type": "learned"
+}

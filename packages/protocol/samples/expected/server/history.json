@@ -1,0 +1,31 @@
+{
+  "hasMore": true,
+  "items": [
+    {
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "files": [],
+        "images": [],
+        "text": "早",
+        "type": "user"
+      },
+      "id": "old-1",
+      "seq": 2
+    },
+    {
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "blocks": [
+          {
+            "text": "早上好",
+            "type": "paragraph"
+          }
+        ],
+        "type": "sofy"
+      },
+      "id": "old-2",
+      "seq": 3
+    }
+  ],
+  "type": "history"
+}

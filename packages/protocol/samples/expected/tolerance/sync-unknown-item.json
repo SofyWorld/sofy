@@ -1,0 +1,19 @@
+{
+  "flags": {},
+  "hasMore": false,
+  "items": [
+    {
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "files": [],
+        "images": [],
+        "text": "还在",
+        "type": "user"
+      },
+      "id": "t-2",
+      "seq": 2
+    }
+  ],
+  "replace": true,
+  "type": "sync"
+}

@@ -1,0 +1,656 @@
+/*
+ * 对话页（照 iPhone 的 HomeView、FeedViews、Composer）：对话占满一屏，顶栏和输入框浮在上面，对话从它们底下滚过。
+ * 顶栏和输入框放在滚动区里面（sticky），滚动条完整露在右边，不被顶栏盖住。
+ */
+
+.home {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--app-top, 0px);
+  height: var(--app-height, 100dvh);
+  overflow: hidden;
+  background: var(--canvas);
+  /* 电脑上左边常驻主控台，右边是对话 */
+  display: flex;
+}
+
+.feed-scroll {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* 往上补旧消息时自己把位置补回来，不让浏览器的滚动锚点再补一遍 */
+  overflow-anchor: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* MARK: 顶栏 */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex: none;
+  padding: calc(var(--top-safe) + 6px) 14px 0;
+  /* 不占对话的地方：对话从它底下开始排，往上滚时从它底下过 */
+  margin-bottom: calc(-1 * (var(--top-safe) + 50px));
+  pointer-events: none;
+}
+/* 实底铺到按钮下沿，再往下 22 淡出：滚上去的小字不从玻璃按钮后面透出来 */
+.top-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -22px;
+  background: linear-gradient(to bottom, var(--canvas) 72%, color-mix(in srgb, var(--canvas) 0%, transparent));
+}
+.top-bar-inner {
+  position: relative;
+  max-width: 760px;
+  height: var(--button);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.top-bar-inner > * { pointer-events: auto; }
+.top-bar-spacer { width: var(--button); height: var(--button); pointer-events: none; }
+
+/* 中间的胶囊：Sofy 和她的名字。单击她眨眨眼，连点两下拍一拍 */
+.island {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  height: var(--button);
+  display: flex;
+  align-items: center;
+  gap: var(--inline);
+  padding: 0 18px 0 8px;
+  border-radius: 24px;
+  color: var(--ink);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  max-width: calc(100% - 2 * var(--button) - 2 * var(--row));
+}
+.island-figure { display: block; width: 34px; height: 28px; flex: none; transform-origin: 50% 100%; }
+.island-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* MARK: 对话 */
+
+.feed-column {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: calc(var(--top-safe) + 50px + var(--row)) var(--margin) var(--row);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.feed-row { display: flex; flex-direction: column; min-width: 0; }
+
+/* 新来的一条从下面浮上来、淡入、略微放大；他自己发的从输入框的方向往上推一点，不淡入（黑气泡淡入看着是闪一下） */
+@keyframes feed-insert {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes feed-send {
+  from { transform: translateY(28px); }
+  to { transform: none; }
+}
+.feed-row.enter-insert { animation: feed-insert 420ms cubic-bezier(0.25, 0.9, 0.3, 1) both; transform-origin: 50% 100%; }
+.feed-row.enter-send { animation: feed-send 420ms cubic-bezier(0.25, 0.9, 0.3, 1) both; }
+
+/* 气泡：最宽占一行的 78%，短的按自身宽度 */
+.bubble-column { display: flex; flex-direction: column; gap: 3px; max-width: 78%; min-width: 0; position: relative; }
+.bubble-column.sofy { align-self: flex-start; align-items: flex-start; }
+.bubble-column.user { align-self: flex-end; align-items: flex-end; gap: var(--pair); }
+.bubble-column.reacted { padding-top: var(--row); }
+
+.bubble {
+  position: relative;
+  max-width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--r-bubble);
+  font-size: 16px;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+/* Sofy 一口气说的几条：连在一起的地方圆角收小 */
+.bubble.sofy {
+  background: var(--panel);
+  color: var(--ink);
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+.bubble.sofy.first { border-top-left-radius: var(--r-bubble); }
+.bubble.sofy.last { border-bottom-left-radius: var(--r-bubble); }
+.bubble.user { background: var(--ink); color: var(--canvas); }
+.bubble.menu-target { transition: transform var(--press); }
+.bubble.menu-target.pressed { transform: scale(0.97); }
+
+/* 手机上长按出菜单，不选字（复制在菜单里）；电脑上照常能选字 */
+@media (hover: none) {
+  .bubble.menu-target { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+}
+
+.reply-line { min-width: 0; }
+.reply-line.heading { font-family: var(--serif); font-weight: 800; font-size: 17px; line-height: 1.4; font-synthesis: none; }
+.reply-line.bullet,
+.reply-line.numbered { display: flex; gap: 7px; }
+.reply-line.numbered { gap: 6px; }
+.reply-line.bullet > span:last-child,
+.reply-line.numbered > span:last-child { min-width: 0; }
+.reply-mark { flex: none; color: var(--mute); }
+.reply-mark.numeral { font-variant-numeric: tabular-nums; }
+.reply-line.source { display: flex; align-items: center; gap: 6px; font-size: 15px; line-height: 1.4; }
+.reply-line.source .note-glyph { color: var(--mute); flex: none; }
+.reply-source { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+
+.bubble strong { font-weight: 600; }
+.bubble a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); text-underline-offset: 3px; }
+.bubble a:hover { text-decoration-color: currentColor; }
+.bubble code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+/* ==高亮==：半粗，字的下半截被一支马克笔斜着拖过一道（起笔圆、收笔斜、上沿微微起伏），折行时每行各一笔。
+   颜色是五个任务色，深浅模式同一个；铬黄本来就浅，给足一点 */
+mark.marker {
+  color: inherit;
+  font-weight: 600;
+  padding: 0 3px 0 2px;
+  margin: 0 -3px 0 -2px;
+  background: none no-repeat 0 0 / 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+mark.marker.tone-study { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M3 18.6Q0 14 2.2 9.4Q50 7.9 97.6 9.6L100 12.4L96.4 19.4Q50 20.6 3 18.6Z' fill='%23002fa7' fill-opacity='.24'/%3E%3Cpath d='M21 18.8Q19.6 14.4 20.8 10Q50 8.8 79.2 10.4L80.6 12.8L78.6 19Q50 20 21 18.8Z' fill='%23002fa7' fill-opacity='.084'/%3E%3C/svg%3E"); }
+mark.marker.tone-sport { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M3 18.6Q0 14 2.2 9.4Q50 7.9 97.6 9.6L100 12.4L96.4 19.4Q50 20.6 3 18.6Z' fill='%23d63a16' fill-opacity='.24'/%3E%3Cpath d='M21 18.8Q19.6 14.4 20.8 10Q50 8.8 79.2 10.4L80.6 12.8L78.6 19Q50 20 21 18.8Z' fill='%23d63a16' fill-opacity='.084'/%3E%3C/svg%3E"); }
+mark.marker.tone-rest { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M3 18.6Q0 14 2.2 9.4Q50 7.9 97.6 9.6L100 12.4L96.4 19.4Q50 20.6 3 18.6Z' fill='%235b2bb5' fill-opacity='.24'/%3E%3Cpath d='M21 18.8Q19.6 14.4 20.8 10Q50 8.8 79.2 10.4L80.6 12.8L78.6 19Q50 20 21 18.8Z' fill='%235b2bb5' fill-opacity='.084'/%3E%3C/svg%3E"); }
+mark.marker.tone-life { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M3 18.6Q0 14 2.2 9.4Q50 7.9 97.6 9.6L100 12.4L96.4 19.4Q50 20.6 3 18.6Z' fill='%23f5b800' fill-opacity='.5'/%3E%3Cpath d='M21 18.8Q19.6 14.4 20.8 10Q50 8.8 79.2 10.4L80.6 12.8L78.6 19Q50 20 21 18.8Z' fill='%23f5b800' fill-opacity='.175'/%3E%3C/svg%3E"); }
+mark.marker.tone-done { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M3 18.6Q0 14 2.2 9.4Q50 7.9 97.6 9.6L100 12.4L96.4 19.4Q50 20.6 3 18.6Z' fill='%2300875a' fill-opacity='.24'/%3E%3Cpath d='M21 18.8Q19.6 14.4 20.8 10Q50 8.8 79.2 10.4L80.6 12.8L78.6 19Q50 20 21 18.8Z' fill='%2300875a' fill-opacity='.084'/%3E%3C/svg%3E"); }
+
+/* 点过的表情：贴在气泡角上的小圆片 */
+.reaction-badge {
+  position: absolute;
+  top: -14px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 0.5px var(--line), 0 1px 4px rgb(0 0 0 / 0.08);
+  font-size: 15px;
+  line-height: 1;
+  white-space: normal;
+  animation: badge-in 350ms cubic-bezier(0.34, 1.5, 0.64, 1) both;
+}
+.reaction-badge.mine { right: -10px; }
+.reaction-badge.theirs { left: -10px; }
+@keyframes badge-in {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 鼠标移到一条上，旁边浮出一个小圆钮打开菜单（手机上长按） */
+.bubble-more-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: none;
+  align-items: center;
+  white-space: normal;
+}
+.bubble.sofy .bubble-more-rail { left: 100%; padding-left: 6px; }
+.bubble.user .bubble-more-rail { right: 100%; padding-right: 6px; }
+.bubble-more {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  opacity: 0;
+  transition: opacity var(--small);
+}
+@media (hover: hover) {
+  .bubble-more-rail { display: flex; }
+  .menu-target:hover .bubble-more,
+  .bubble-more:focus-visible,
+  .menu-target.menu-open .bubble-more { opacity: 1; }
+}
+
+/* 他发的照片：最大 220 宽、260 高，按原比例 */
+.feed-photo {
+  max-width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.feed-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 他在手机上按住说的语音：墨色气泡，秒数越长越宽，转出来的字小字跟在下面 */
+.voice-note {
+  height: 40px;
+  max-width: 100%;
+  padding: 0 14px;
+  border-radius: var(--r-bubble);
+  background: var(--ink);
+  color: var(--canvas);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.voice-transcript { margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--mute); text-align: end; white-space: pre-wrap; }
+
+/* 时间、拍一拍：居中一行小灰字，不属于谁 */
+.feed-caption {
+  padding: 6px 0 10px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+/* 故事里换了场景：两边一道细线，中间地点 */
+.feed-scene {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px 12px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.feed-scene span { flex: 1; height: 0.5px; background: var(--line); }
+.feed-scene p { white-space: nowrap; flex: none; max-width: 70%; overflow: hidden; text-overflow: ellipsis; }
+
+/* 办成了的事：设了提醒、记下了 */
+.feed-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--inline);
+  padding: 4px 6px;
+  color: var(--mute);
+}
+.feed-note .note-glyph { flex: none; margin-top: 2.5px; }
+
+/* 几个回答选一个：浅灰实底的胶囊，地位一样 */
+.choice-row { display: flex; flex-wrap: wrap; gap: var(--inline); padding: 4px 0 2px; }
+.choice-pill {
+  height: var(--button);
+  padding: 0 var(--card-pad);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .choice-pill:hover { background: color-mix(in srgb, var(--ink) 8%, var(--panel)); }
+}
+
+/* 卡片、文件、页面卡占满对话的宽；邀请、草稿和气泡一样宽 */
+.feed-wide { width: 100%; padding: 2px 0; }
+/* 同一轮连着出的几张卡：横着滑、一张一停，右边露出下一张的边；滚动条不显示。 */
+.feed-card-group { display: flex; gap: 12px; width: 100%; padding: 2px 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; align-items: flex-start; }
+.feed-card-group::-webkit-scrollbar { display: none; }
+.feed-card-group-item { flex: 0 0 calc(100% - 36px); scroll-snap-align: start; min-width: 0; }
+/* 递过来的一份资料只是一张文件卡：电脑上不跟着对话拉满 700，留在一张卡该有的宽度。 */
+.feed-file { max-width: 520px; }
+/* Sofy 排的卡按对话宽缩放，393 宽的手机上正好 1 倍。电脑上不放大，照手机上的大小画，卡里的字和对话里的一样大，一张卡也不会比一屏还高。 */
+.feed-page { max-width: 360px; }
+/* 门、草稿占对话宽的 78%（和 iPhone 一样），不随里面的字缩窄。 */
+.bubble-column.attached { padding: 2px 0; width: 78%; }
+.feed-tickets { width: 100%; padding: 4px 0; }
+.feed-journey { width: 100%; padding: 8px 0; }
+
+/* 查资料：平时收成一行，点开逐条看 */
+.feed-steps { padding: 0 6px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.steps-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+  color: var(--mute);
+  text-align: start;
+}
+.steps-chevron { transition: transform var(--small); flex: none; }
+.steps-chevron.open { transform: rotate(90deg); }
+.steps-list {
+  list-style: none;
+  margin: 0 0 4px 6px;
+  padding: 0 0 0 10px;
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--mute);
+  animation: rise var(--rise) both;
+}
+.steps-list li { display: flex; align-items: flex-start; gap: var(--inline); }
+.steps-list li .note-glyph { flex: none; margin-top: 3px; }
+.steps-list li span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+
+/* Sofy 正在打字：和她的气泡一样的底色，三个点依次轻轻亮起来 */
+.typing-bubble {
+  align-self: flex-start;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: var(--r-bubble);
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.typing-bubble i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.22;
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+.typing-bubble i:nth-child(2) { animation-delay: 0.17s; }
+.typing-bubble i:nth-child(3) { animation-delay: 0.34s; }
+@keyframes typing-dot {
+  0%, 100% { opacity: 0.22; transform: none; }
+  50% { opacity: 0.72; transform: translateY(-2.5px); }
+}
+
+/* 没回上来：他那句底下一行小字，点了重试 */
+.retry-row {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mute);
+}
+
+/* 服务端那页到之前：几条灰色的气泡轻轻地呼吸，一句字都不写 */
+.feed-skeleton { display: flex; flex-direction: column; animation: breathe 1.6s ease-in-out infinite; }
+.feed-skeleton span { display: block; border-radius: var(--r-bubble); background: var(--panel); }
+.feed-skeleton span.mine { align-self: flex-end; }
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.older-loader { height: 44px; flex: none; display: grid; place-items: center; color: var(--mute); }
+.older-loader .spinner { width: 16px; height: 16px; }
+
+/* MARK: 底栏 */
+
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  flex: none;
+  padding: 0 0 calc(8px + var(--bottom-safe));
+}
+.dock::before {
+  content: "";
+  position: absolute;
+  inset: -24px 0 0;
+  background: linear-gradient(to top, var(--canvas) 40%, color-mix(in srgb, var(--canvas) 0%, transparent));
+  pointer-events: none;
+}
+.dock-inner {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 max(var(--row), calc(var(--margin) - 8px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--row);
+}
+
+.jump-button {
+  position: absolute;
+  right: 18px;
+  bottom: calc(100% + 10px);
+  animation: jump-in var(--small) both;
+}
+@keyframes jump-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+.composer { display: flex; align-items: flex-end; gap: var(--inline); }
+.composer-add { width: 50px; height: 50px; margin-bottom: 1px; }
+.composer-field {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--large);
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 6px 6px 6px var(--card-pad);
+  border-radius: calc(var(--large) / 2);
+}
+.composer-field textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  max-height: clamp(104px, calc(var(--app-height, 100dvh) * 0.3), 248px);
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  resize: none;
+  font-size: 17px;
+  line-height: 24px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.composer-field textarea::placeholder { color: var(--mute); opacity: 1; }
+/* 输入框在打字时光标就说明了焦点在这，不再套一圈描边（和 iPhone 一样）。 */
+.composer-field textarea:focus-visible { outline: none; }
+.composer-send {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--canvas);
+  transition: transform var(--press), background var(--small);
+}
+.composer-send:disabled { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.composer-send .stop-square { width: 12px; height: 12px; border-radius: 3px; background: currentColor; }
+
+/* 加号上方的托盘：几件黏土物件，下面一行字 */
+.attach-anchor { position: relative; flex: none; }
+.attach-tray {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 20;
+  display: flex;
+  gap: var(--row);
+  padding: var(--row) var(--card-pad);
+  border-radius: var(--r-tile);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  animation: tray-up var(--small) both;
+  transform-origin: 25px 100%;
+}
+@keyframes tray-up {
+  from { opacity: 0; transform: translateY(6px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+.attach-item {
+  width: 72px;
+  padding: var(--inline) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--inline);
+  font-size: 14px;
+  color: var(--ink);
+  border-radius: 16px;
+}
+@media (hover: hover) {
+  .attach-item:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+}
+
+/* 输入框上方待发的照片和文件，右上角一个叉拿掉 */
+.draft-strip {
+  display: flex;
+  gap: var(--inline);
+  overflow-x: auto;
+  padding: 2px 4px;
+  scrollbar-width: none;
+}
+.draft-strip::-webkit-scrollbar { display: none; }
+.draft-photo {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+  animation: draft-in var(--small) both;
+}
+.draft-photo img { width: 100%; height: 100%; object-fit: cover; }
+.draft-file {
+  position: relative;
+  flex: none;
+  max-width: 240px;
+  display: flex;
+  align-items: center;
+  gap: var(--inline);
+  padding: 10px calc(var(--card-pad) + var(--row)) 10px var(--row);
+  border-radius: 16px;
+  background: var(--panel);
+  animation: draft-in var(--small) both;
+}
+.draft-file .spinner { width: 14px; height: 14px; color: var(--mute); flex: none; }
+.draft-file.failed { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 40%, transparent); }
+@keyframes draft-in {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+.draft-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--ink) 80%, transparent);
+  color: var(--canvas);
+}
+
+/* 拖着照片、文件进来：整页盖一层，松手就放进输入框 */
+.drop-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--margin);
+  background: color-mix(in srgb, var(--canvas) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  animation: fade-in 150ms ease-out both;
+}
+.drop-layer div {
+  width: 100%;
+  height: 100%;
+  max-width: 760px;
+  border-radius: var(--r-card);
+  border: 2px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--row);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+/* MARK: 一条消息的菜单 */
+
+.menu-backdrop { position: fixed; inset: 0; z-index: 45; }
+.message-menu {
+  position: fixed;
+  z-index: 46;
+  width: 232px;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 1px rgb(var(--shadow-rgb) / 0.06), 0 18px 40px -14px rgb(var(--shadow-rgb) / 0.38);
+  animation: menu-in 160ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.menu-reactions { display: flex; justify-content: space-between; padding: 2px 2px 6px; }
+.menu-reactions button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  line-height: 1;
+}
+.menu-reactions button.chosen { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+@media (hover: hover) {
+  .menu-reactions button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+}
+.menu-item {
+  width: 100%;
+  height: var(--button);
+  padding: 0 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--row);
+  font-size: 16px;
+  color: var(--ink);
+  text-align: start;
+}
+.menu-item svg { color: var(--ink2); flex: none; }
+@media (hover: hover) {
+  .menu-item:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+}
+.menu-item:focus-visible { outline-offset: -2px; }
+.menu-divider { height: 0.5px; margin: 4px 8px; background: var(--line); }
+.menu-reactions + .menu-divider { margin-top: 0; }
+
+/* MARK: 举报 */
+
+.sheet-heading { display: flex; flex-direction: column; gap: var(--inline); padding-right: 40px; }
+.sheet-heading .secondary { line-height: 1.55; }
+.report-reasons { display: flex; flex-direction: column; gap: var(--inline); margin-top: var(--card-pad); }

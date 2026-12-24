@@ -1,0 +1,17 @@
+{
+  "type": "item",
+  "item": {
+    "id": "t-8",
+    "seq": 8,
+    "at": "2026-11-05T08:00:00.000Z",
+    "body": {
+      "type": "document",
+      "file": {
+        "id": "f-9",
+        "name": "a.key",
+        "kind": "keynote",
+        "size": 3
+      }
+    }
+  }
+}

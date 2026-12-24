@@ -1,0 +1,14 @@
+{
+  "type": "sync",
+  "items": [],
+  "state": {
+    "mode": "reality"
+  },
+  "replace": true,
+  "hasMore": false,
+  "flags": {
+    "billing": false,
+    "cloud_voice": false,
+    "stories": false
+  }
+}

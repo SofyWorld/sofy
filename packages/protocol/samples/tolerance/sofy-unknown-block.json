@@ -1,0 +1,21 @@
+{
+  "type": "item",
+  "item": {
+    "id": "t-7",
+    "seq": 7,
+    "at": "2026-11-05T08:00:00.000Z",
+    "body": {
+      "type": "sofy",
+      "blocks": [
+        {
+          "type": "hologram"
+        },
+        {
+          "type": "paragraph",
+          "text": "留下"
+        }
+      ],
+      "userReaction": 3
+    }
+  }
+}

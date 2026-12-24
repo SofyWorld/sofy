@@ -1,0 +1,9 @@
+{
+  "phase": "answered",
+  "reply": "13:20 前到前台取，到点前 5 分钟提醒你。",
+  "scene": "pickup",
+  "headline": "取餐码",
+  "value": "A12",
+  "detail": "三里屯店，13:20 前",
+  "itemId": "it-screen-1"
+}

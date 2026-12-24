@@ -1,0 +1,5 @@
+{
+  "type": "remove_skill_note",
+  "skillId": "sk-1",
+  "noteId": 2
+}

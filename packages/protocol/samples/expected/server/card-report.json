@@ -1,0 +1,21 @@
+{
+  "done": true,
+  "key": "news-1",
+  "markdown": "要点[1]。",
+  "plates": [
+    {
+      "size": "tile"
+    },
+    null
+  ],
+  "sources": [
+    {
+      "date": "2026-11-04",
+      "n": 1,
+      "site": "新华网",
+      "title": "新华网",
+      "url": "https://www.xinhuanet.com/a"
+    }
+  ],
+  "type": "card_report"
+}

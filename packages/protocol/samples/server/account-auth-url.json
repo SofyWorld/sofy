@@ -1,0 +1,5 @@
+{
+  "type": "account_auth",
+  "connector": "notion",
+  "url": "https://api.notion.com/v1/oauth/authorize?client_id=x"
+}

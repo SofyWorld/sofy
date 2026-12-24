@@ -1,0 +1,6 @@
+build/
+*.xcodeproj/
+.release/
+# 本地 Swift 包 swift test 时的编译产物和 Xcode 的包设置
+Packages/*/.build/
+Packages/*/.swiftpm/

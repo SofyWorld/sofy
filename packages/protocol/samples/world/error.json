@@ -1,0 +1,6 @@
+{
+  "type": "error",
+  "code": "busy",
+  "message": "主持人在忙",
+  "itemId": "wh-4"
+}

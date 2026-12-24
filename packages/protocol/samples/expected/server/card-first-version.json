@@ -1,0 +1,19 @@
+{
+  "item": {
+    "at": "2026-11-05T08:00:00.000Z",
+    "body": {
+      "actions": [],
+      "blocks": [],
+      "detail": "subtitle 当 detail",
+      "hubOnly": false,
+      "keepUntil": "2026-11-05T08:00:00.000Z",
+      "report": false,
+      "size": "card",
+      "title": "第一版",
+      "type": "card"
+    },
+    "id": "t-5",
+    "seq": 5
+  },
+  "type": "item"
+}

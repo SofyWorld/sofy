@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.DS_Store
+
+# 第三方二进制库，由 apps/apple/scripts/fetch-vendor.sh 拉
+apps/apple/Vendor/
+apps/apple/build/

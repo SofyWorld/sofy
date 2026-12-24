@@ -1,0 +1,79 @@
+{
+  "connected": true,
+  "lastSyncAt": "2026-11-05T08:00:00.000Z",
+  "metrics": [
+    {
+      "alert": {
+        "below": 360
+      },
+      "band": {
+        "high": 470,
+        "low": 400
+      },
+      "better": "up",
+      "days": [
+        {
+          "day": "2026-11-03",
+          "value": 450
+        },
+        {
+          "day": "2026-11-04",
+          "value": 412
+        }
+      ],
+      "id": "sleep",
+      "kind": "session",
+      "latest": 412,
+      "latestDay": "2026-11-04",
+      "line": "比平常少睡了 18 分钟",
+      "object": "moon",
+      "parts": [
+        {
+          "label": "深睡",
+          "value": 80
+        },
+        {
+          "label": "浅睡",
+          "value": 250
+        }
+      ],
+      "range": {
+        "high": 480,
+        "low": 380
+      },
+      "request": "看几点睡的",
+      "status": "normal",
+      "streak": 3,
+      "target": {
+        "current": 412,
+        "per": "day",
+        "share": 0.92,
+        "value": 450
+      },
+      "title": "睡眠",
+      "tone": "rest",
+      "unit": "minutes",
+      "usual": 430
+    },
+    {
+      "better": "none",
+      "days": [],
+      "id": "c_reading",
+      "kind": "activity",
+      "parts": [],
+      "status": "low",
+      "target": {
+        "by": "2026-11-30",
+        "current": 120,
+        "per": "month",
+        "share": 0.4,
+        "value": 300
+      },
+      "title": "读书",
+      "tone": "study",
+      "unit": "custom",
+      "unitLabel": "页"
+    }
+  ],
+  "type": "tracked"
+}

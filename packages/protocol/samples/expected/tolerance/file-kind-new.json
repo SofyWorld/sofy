@@ -1,0 +1,17 @@
+{
+  "item": {
+    "at": "2026-11-05T08:00:00.000Z",
+    "body": {
+      "file": {
+        "id": "f-9",
+        "kind": "other",
+        "name": "a.key",
+        "size": 3
+      },
+      "type": "document"
+    },
+    "id": "t-8",
+    "seq": 8
+  },
+  "type": "item"
+}

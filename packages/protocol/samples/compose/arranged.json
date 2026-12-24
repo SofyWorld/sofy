@@ -1,0 +1,529 @@
+[
+  {
+    "name": "score",
+    "title": "申花赢了",
+    "compose": {
+      "size": "wide",
+      "kind": "life",
+      "job": "know",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "score",
+          "a": {
+            "name": "申花",
+            "num": "2"
+          },
+          "b": {
+            "name": "泰山",
+            "num": "1"
+          },
+          "text": "全场"
+        },
+        {
+          "type": "title",
+          "text": "申花赢了"
+        }
+      ]
+    }
+  },
+  {
+    "name": "faceoff",
+    "title": "今晚看球",
+    "compose": {
+      "size": "wide",
+      "kind": "life",
+      "job": "do",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "title",
+          "text": "今晚看球"
+        },
+        {
+          "type": "faceoff",
+          "a": {
+            "name": "申花"
+          },
+          "b": {
+            "name": "泰山"
+          },
+          "mid": "19:35"
+        }
+      ]
+    }
+  },
+  {
+    "name": "when",
+    "title": "雅思口语考试",
+    "compose": {
+      "size": "square",
+      "kind": "study",
+      "job": "do",
+      "paper": "field",
+      "blocks": [
+        {
+          "type": "when"
+        },
+        {
+          "type": "display",
+          "text": "09:00",
+          "face": "numeral"
+        },
+        {
+          "type": "act",
+          "text": "带护照"
+        }
+      ]
+    }
+  },
+  {
+    "name": "map",
+    "title": "周六去看展",
+    "compose": {
+      "size": "wide",
+      "kind": "life",
+      "job": "do",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "title",
+          "text": "周六去看展"
+        },
+        {
+          "type": "map",
+          "text": "上海浦东美术馆"
+        }
+      ]
+    }
+  },
+  {
+    "name": "bars",
+    "title": "这周跑了 18 公里",
+    "compose": {
+      "size": "square",
+      "kind": "move",
+      "job": "track",
+      "paper": "field",
+      "blocks": [
+        {
+          "type": "display",
+          "text": "18",
+          "face": "numeral"
+        },
+        {
+          "type": "bars",
+          "items": [
+            {
+              "label": "一",
+              "n": 3
+            },
+            {
+              "label": "二",
+              "n": 0
+            },
+            {
+              "label": "三",
+              "n": 5
+            },
+            {
+              "label": "四",
+              "n": 4
+            },
+            {
+              "label": "五",
+              "n": 6
+            }
+          ],
+          "lead": 4
+        },
+        {
+          "type": "title",
+          "text": "这周跑了 18 公里"
+        }
+      ]
+    }
+  },
+  {
+    "name": "weather",
+    "title": "周末降温",
+    "compose": {
+      "size": "wide",
+      "kind": "life",
+      "job": "know",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "weather",
+          "items": [
+            {
+              "label": "周六",
+              "n": 12,
+              "note": "小雨"
+            },
+            {
+              "label": "周日",
+              "n": 9,
+              "note": "阴"
+            },
+            {
+              "label": "周一",
+              "n": 14,
+              "note": "晴"
+            }
+          ]
+        },
+        {
+          "type": "title",
+          "text": "周末降温"
+        }
+      ]
+    }
+  },
+  {
+    "name": "sky",
+    "title": "明天有雨，带伞",
+    "compose": {
+      "size": "wide",
+      "kind": "life",
+      "job": "know",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "sky",
+          "text": "上海",
+          "items": [
+            {
+              "v": "18–24°",
+              "label": "降水 80%"
+            }
+          ],
+          "role": "cloud.heavyrain.fill"
+        },
+        {
+          "type": "title",
+          "text": "明天有雨，带伞"
+        }
+      ]
+    }
+  },
+  {
+    "name": "cells",
+    "title": "这周打卡",
+    "compose": {
+      "size": "square",
+      "kind": "study",
+      "job": "track",
+      "paper": "field",
+      "blocks": [
+        {
+          "type": "cells",
+          "done": 4,
+          "total": 7
+        },
+        {
+          "type": "title",
+          "text": "这周打卡"
+        }
+      ]
+    }
+  },
+  {
+    "name": "meter",
+    "title": "单词书背到 62%",
+    "compose": {
+      "size": "square",
+      "kind": "study",
+      "job": "track",
+      "paper": "field",
+      "blocks": [
+        {
+          "type": "meter",
+          "value": 0.62
+        },
+        {
+          "type": "title",
+          "text": "单词书背到 62%"
+        }
+      ]
+    }
+  },
+  {
+    "name": "steps",
+    "title": "换护照",
+    "compose": {
+      "size": "square",
+      "kind": "life",
+      "job": "do",
+      "paper": "ink",
+      "blocks": [
+        {
+          "type": "title",
+          "text": "换护照"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "label": "网上预约"
+            },
+            {
+              "label": "拍证件照"
+            },
+            {
+              "label": "去窗口交材料"
+            }
+          ],
+          "lead": 0
+        }
+      ]
+    }
+  },
+  {
+    "name": "list",
+    "title": "周末要买的",
+    "compose": {
+      "size": "square",
+      "kind": "life",
+      "job": "keep",
+      "paper": "ink",
+      "blocks": [
+        {
+          "type": "title",
+          "text": "周末要买的"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "牛奶"
+            },
+            {
+              "label": "鸡蛋"
+            },
+            {
+              "label": "番茄"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "qr",
+    "title": "取件码",
+    "compose": {
+      "size": "square",
+      "kind": "life",
+      "job": "do",
+      "paper": "ink",
+      "blocks": [
+        {
+          "type": "title",
+          "text": "取件码"
+        },
+        {
+          "type": "qr",
+          "text": "8-3-2041",
+          "face": "qr"
+        }
+      ]
+    }
+  },
+  {
+    "name": "change",
+    "title": "机票降价了",
+    "compose": {
+      "size": "wide",
+      "kind": "life",
+      "job": "know",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "change",
+          "a": {
+            "num": "¥2,180"
+          },
+          "b": {
+            "num": "¥1,460"
+          },
+          "text": "上海到东京"
+        },
+        {
+          "type": "title",
+          "text": "机票降价了"
+        }
+      ]
+    }
+  },
+  {
+    "name": "facts",
+    "title": "新耳机出了",
+    "compose": {
+      "size": "wide",
+      "kind": "life",
+      "job": "know",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "image",
+          "image": 0,
+          "role": "thumb"
+        },
+        {
+          "type": "title",
+          "text": "新耳机出了"
+        },
+        {
+          "type": "facts",
+          "items": [
+            {
+              "v": "599",
+              "label": "价格"
+            },
+            {
+              "v": "6",
+              "label": "续航小时"
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "key": "product|耳机",
+          "name": "耳机",
+          "kind": "product",
+          "src": "media/aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2I5L0FpclBvZHNfUHJvXzNfd2l0aF9jYXNlLmpwZw",
+          "ratio": 1.5
+        }
+      ]
+    }
+  },
+  {
+    "name": "image",
+    "title": "去年今天在外滩",
+    "compose": {
+      "size": "wide",
+      "kind": "life",
+      "job": "keep",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "image",
+          "image": 0,
+          "role": "hero"
+        },
+        {
+          "type": "title",
+          "text": "去年今天在外滩"
+        },
+        {
+          "type": "body",
+          "text": "那天风很大"
+        }
+      ],
+      "assets": [
+        {
+          "key": "place|外滩",
+          "name": "外滩",
+          "kind": "place",
+          "src": "media/aHR0cHM6Ly90aHVtYi53aWtpbWVkaWEub3JnL3dpa2lwZWRpYS9jb21tb25zL3RodW1iLzEvMWQvSHVhbmdzaGFuX3BpY180LmpwZy85NjBweC1IdWFuZ3NoYW5fcGljXzQuanBn",
+          "ratio": 1.5
+        }
+      ]
+    }
+  },
+  {
+    "name": "images",
+    "title": "这次京都拍的",
+    "compose": {
+      "size": "wide",
+      "kind": "life",
+      "job": "keep",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "title",
+          "text": "这次京都拍的"
+        },
+        {
+          "type": "images",
+          "list": [
+            0,
+            1,
+            2
+          ],
+          "face": "fan"
+        },
+        {
+          "type": "body",
+          "text": "五天四个地方"
+        }
+      ],
+      "assets": [
+        {
+          "key": "photo|1",
+          "name": "a",
+          "kind": "photo",
+          "src": "media/aHR0cHM6Ly90aHVtYi53aWtpbWVkaWEub3JnL3dpa2lwZWRpYS9jb21tb25zL3RodW1iLzEvMWQvSHVhbmdzaGFuX3BpY180LmpwZy85NjBweC1IdWFuZ3NoYW5fcGljXzQuanBn",
+          "ratio": 1.5
+        },
+        {
+          "key": "photo|2",
+          "name": "b",
+          "kind": "photo",
+          "src": "media/aHR0cHM6Ly90aHVtYi53aWtpbWVkaWEub3JnL3dpa2lwZWRpYS9jb21tb25zL3RodW1iLzkvOTUvVG9ua290c3VfcmFtZW4uSlBHLzk2MHB4LVRvbmtvdHN1X3JhbWVuLkpQRw",
+          "ratio": 1.5
+        },
+        {
+          "key": "photo|3",
+          "name": "c",
+          "kind": "photo",
+          "src": "media/aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2I5L0FpclBvZHNfUHJvXzNfd2l0aF9jYXNlLmpwZw",
+          "ratio": 1.5
+        }
+      ]
+    }
+  },
+  {
+    "name": "quote",
+    "title": "那句话",
+    "compose": {
+      "size": "square",
+      "kind": "life",
+      "job": "keep",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "慢慢来，比较快"
+        },
+        {
+          "type": "title",
+          "text": "那句话"
+        }
+      ]
+    }
+  },
+  {
+    "name": "display",
+    "title": "这个月花了",
+    "compose": {
+      "size": "square",
+      "kind": "life",
+      "job": "track",
+      "paper": "ink",
+      "blocks": [
+        {
+          "type": "display",
+          "text": "¥4,820",
+          "face": "numeral"
+        },
+        {
+          "type": "title",
+          "text": "这个月花了"
+        }
+      ]
+    }
+  }
+]

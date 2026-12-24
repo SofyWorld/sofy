@@ -1,0 +1,5 @@
+{
+  "type": "notifications",
+  "on": false,
+  "token": "0123456789abcdef"
+}

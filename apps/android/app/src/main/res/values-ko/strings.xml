@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notify_channel_name">메시지와 알림</string>
+    <string name="widget_description">오늘의 카드, 또는 다음 일정</string>
+    <string name="widget_next_label">다음 일정</string>
+    <string name="widget_next_empty">예정된 일이 없어요</string>
+    <string name="widget_line_empty">Sofy를 열고 말을 걸어 보세요</string>
+    <string name="widget_today">오늘</string>
+    <string name="widget_tomorrow">내일 %1$s</string>
+    <string name="widget_tomorrow_all_day">내일</string>
+</resources>

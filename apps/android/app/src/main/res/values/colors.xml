@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 和网页主题里的 canvas 一样：打开 App 的那一下先铺这个底色，不闪白。 -->
+    <color name="canvas">#FBFBFA</color>
+</resources>

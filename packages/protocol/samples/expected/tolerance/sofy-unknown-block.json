@@ -1,0 +1,17 @@
+{
+  "item": {
+    "at": "2026-11-05T08:00:00.000Z",
+    "body": {
+      "blocks": [
+        {
+          "text": "留下",
+          "type": "paragraph"
+        }
+      ],
+      "type": "sofy"
+    },
+    "id": "t-7",
+    "seq": 7
+  },
+  "type": "item"
+}

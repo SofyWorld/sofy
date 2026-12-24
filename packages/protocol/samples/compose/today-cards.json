@@ -1,0 +1,419 @@
+[
+  {
+    "name": "memory-tools",
+    "title": "一份记忆喂 8 个工具",
+    "hubOnly": true,
+    "compose": {
+      "size": "square",
+      "kind": "study",
+      "job": "know",
+      "paper": "field",
+      "blocks": [
+        {
+          "type": "eyebrow",
+          "text": "11月7日"
+        },
+        {
+          "type": "display",
+          "text": "8",
+          "face": "numeral"
+        },
+        {
+          "type": "title",
+          "text": "一份记忆喂 8 个工具"
+        }
+      ],
+      "stickers": [
+        {
+          "type": "clay",
+          "text": "folder"
+        }
+      ]
+    },
+    "expect": {
+      "expect": "plain",
+      "object": true
+    }
+  },
+  {
+    "name": "topics",
+    "title": "五个片段，砍到两个",
+    "compose": {
+      "size": "square",
+      "kind": "study",
+      "job": "decide",
+      "paper": "field",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "label": "AI 记忆怎么做"
+            },
+            {
+              "label": "生图模型新版本"
+            }
+          ]
+        },
+        {
+          "type": "title",
+          "text": "五个片段，砍到两个"
+        }
+      ],
+      "stickers": [
+        {
+          "type": "clay",
+          "text": "pencil"
+        }
+      ],
+      "form": "2.2.1",
+      "background": "blue",
+      "title": {
+        "style": "big",
+        "text": "五个片段，砍到两个"
+      },
+      "corner": {
+        "type": "none"
+      },
+      "data": {
+        "items": [
+          {
+            "text": "AI 记忆怎么做"
+          },
+          {
+            "text": "生图模型新版本"
+          }
+        ]
+      }
+    },
+    "expect": {
+      "expect": "2.2.1"
+    }
+  },
+  {
+    "name": "record-ten",
+    "title": "录第一期读书会",
+    "eventHour": 23,
+    "compose": {
+      "size": "square",
+      "kind": "study",
+      "job": "do",
+      "paper": "field",
+      "blocks": [
+        {
+          "type": "when"
+        },
+        {
+          "type": "display",
+          "text": "10:00",
+          "face": "numeral"
+        },
+        {
+          "type": "act",
+          "text": "提前十分钟试麦"
+        },
+        {
+          "type": "object",
+          "text": "clock"
+        }
+      ]
+    },
+    "expect": {
+      "expect": "time",
+      "ground": "cadmium"
+    }
+  },
+  {
+    "name": "sleep",
+    "title": "越测越睡不好",
+    "hubOnly": true,
+    "compose": {
+      "size": "square",
+      "kind": "rest",
+      "job": "keep",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "越测越睡不好"
+        }
+      ],
+      "stickers": [
+        {
+          "type": "clay",
+          "text": "moon"
+        }
+      ],
+      "form": "2.1.1",
+      "background": "black",
+      "title": {
+        "style": "big",
+        "text": "越测越睡不好"
+      },
+      "corner": {
+        "type": "sticker",
+        "object": "moon"
+      },
+      "data": {}
+    },
+    "expect": {
+      "expect": "2.1.1",
+      "object": true
+    }
+  },
+  {
+    "name": "four-steps",
+    "title": "第一期今晚录完：4 步照走",
+    "compose": {
+      "size": "square",
+      "kind": "study",
+      "job": "do",
+      "paper": "field",
+      "blocks": [
+        {
+          "type": "title",
+          "text": "第一期今晚录完：4 步照走"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "label": "过一遍提纲"
+            },
+            {
+              "label": "录开场"
+            },
+            {
+              "label": "录正片"
+            }
+          ],
+          "lead": 0
+        }
+      ],
+      "stickers": [
+        {
+          "type": "clay",
+          "text": "headphones"
+        }
+      ]
+    },
+    "expect": {
+      "expect": "2.3.1",
+      "object": true
+    }
+  },
+  {
+    "name": "sensetime",
+    "title": "商汤新模型把跨会话记忆做进底层",
+    "hubOnly": true,
+    "compose": {
+      "size": "wide",
+      "kind": "study",
+      "job": "know",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "image",
+          "image": 0,
+          "role": "thumb"
+        },
+        {
+          "type": "title",
+          "text": "商汤新模型把跨会话记忆做进底层"
+        },
+        {
+          "type": "body",
+          "text": "办公对话的记忆能带到下一次"
+        }
+      ],
+      "form": "3.1.1",
+      "background": "photo",
+      "title": {
+        "style": "big",
+        "text": "商汤新模型把跨会话记忆做进底层"
+      },
+      "label": "商汤新模型把跨会话记忆做进底层",
+      "corner": {
+        "type": "none"
+      },
+      "data": {
+        "image": "media/aHR0cHM6Ly90aHVtYi53aWtpbWVkaWEub3JnL3dpa2lwZWRpYS9jb21tb25zL3RodW1iLzEvMWQvSHVhbmdzaGFuX3BpY180LmpwZy85NjBweC1IdWFuZ3NoYW5fcGljXzQuanBn"
+      },
+      "assets": [
+        {
+          "key": "page|商汤",
+          "name": "商汤新模型",
+          "kind": "photo",
+          "src": "media/aHR0cHM6Ly90aHVtYi53aWtpbWVkaWEub3JnL3dpa2lwZWRpYS9jb21tb25zL3RodW1iLzEvMWQvSHVhbmdzaGFuX3BpY180LmpwZy85NjBweC1IdWFuZ3NoYW5fcGljXzQuanBn",
+          "ratio": 1.78
+        }
+      ]
+    },
+    "expect": {
+      "expect": "photo"
+    }
+  },
+  {
+    "name": "circuit",
+    "title": "电路图",
+    "compose": {
+      "size": "square",
+      "kind": "study",
+      "job": "keep",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "电路图"
+        }
+      ],
+      "form": "3.1.1",
+      "background": "photo",
+      "title": {
+        "style": "big",
+        "text": "电路图"
+      },
+      "label": "电路图",
+      "corner": {
+        "type": "none"
+      },
+      "data": {
+        "image": "media/aHR0cHM6Ly90aHVtYi53aWtpbWVkaWEub3JnL3dpa2lwZWRpYS9jb21tb25zL3RodW1iLzMvM2QvNTU1X0FzdGFibGVfRGlhZ3JhbS5zdmcvOTYwcHgtNTU1X0FzdGFibGVfRGlhZ3JhbS5zdmcucG5n"
+      },
+      "assets": [
+        {
+          "key": "diagram|电路图",
+          "name": "电路图",
+          "kind": "photo",
+          "src": "media/aHR0cHM6Ly90aHVtYi53aWtpbWVkaWEub3JnL3dpa2lwZWRpYS9jb21tb25zL3RodW1iLzMvM2QvNTU1X0FzdGFibGVfRGlhZ3JhbS5zdmcvOTYwcHgtNTU1X0FzdGFibGVfRGlhZ3JhbS5zdmcucG5n",
+          "ratio": 1.1
+        }
+      ]
+    },
+    "expect": {
+      "expect": "photo",
+      "whole": true
+    }
+  },
+  {
+    "name": "gpt-image",
+    "title": "GPT-Image-2.6 上线",
+    "hubOnly": true,
+    "compose": {
+      "size": "wide",
+      "kind": "study",
+      "job": "know",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "image",
+          "image": 0,
+          "role": "thumb"
+        },
+        {
+          "type": "display",
+          "text": "2.6",
+          "face": "numeral"
+        },
+        {
+          "type": "title",
+          "text": "GPT-Image-2.6 上线"
+        },
+        {
+          "type": "facts",
+          "items": [
+            {
+              "label": "出图",
+              "v": "更快"
+            }
+          ]
+        }
+      ],
+      "form": "3.1.1",
+      "background": "photo",
+      "title": {
+        "style": "big",
+        "text": "GPT-Image-2.6 上线"
+      },
+      "label": "GPT-Image-2.6 上线",
+      "corner": {
+        "type": "none"
+      },
+      "data": {
+        "image": "media/aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2I5L0FpclBvZHNfUHJvXzNfd2l0aF9jYXNlLmpwZw"
+      },
+      "assets": [
+        {
+          "key": "product|GPT-Image",
+          "name": "GPT-Image",
+          "kind": "photo",
+          "src": "media/aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9iL2I5L0FpclBvZHNfUHJvXzNfd2l0aF9jYXNlLmpwZw",
+          "ratio": 1.5
+        }
+      ]
+    },
+    "expect": {
+      "expect": "photo"
+    }
+  },
+  {
+    "name": "sensetime-words",
+    "title": "商汤新模型把跨会话记忆做进底层",
+    "hubOnly": true,
+    "compose": {
+      "size": "wide",
+      "kind": "study",
+      "job": "know",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "change",
+          "a": {
+            "num": "关掉对话框，交代过的业务"
+          },
+          "b": {
+            "num": "下次打开还记得"
+          },
+          "text": "办公对话的记忆"
+        },
+        {
+          "type": "title",
+          "text": "商汤新模型把跨会话记忆做进底层"
+        }
+      ]
+    },
+    "expect": {
+      "expect": "any"
+    }
+  },
+  {
+    "name": "gpt-image-words",
+    "title": "GPT-Image-2.6 上线",
+    "hubOnly": true,
+    "compose": {
+      "size": "wide",
+      "kind": "study",
+      "job": "know",
+      "paper": "white",
+      "blocks": [
+        {
+          "type": "change",
+          "a": {
+            "num": "每秒数 1 张时代"
+          },
+          "b": {
+            "num": "缩短 50%"
+          },
+          "text": "出图"
+        },
+        {
+          "type": "title",
+          "text": "GPT-Image-2.6 上线"
+        }
+      ]
+    },
+    "expect": {
+      "expect": "any"
+    }
+  }
+]

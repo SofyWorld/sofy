@@ -1,0 +1,20 @@
+{
+  "item": {
+    "at": "2026-11-07T08:00:00.000Z",
+    "body": {
+      "actions": [],
+      "blocks": [],
+      "detail": "那天风很大",
+      "hubOnly": false,
+      "key": "bund-memory",
+      "report": false,
+      "size": "card",
+      "title": "去年今天在外滩",
+      "type": "card",
+      "updatedAt": "2026-11-07T08:00:00.000Z"
+    },
+    "id": "c-envelope",
+    "seq": 41
+  },
+  "type": "item"
+}

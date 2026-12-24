@@ -1,0 +1,318 @@
+name: Sofy
+options:
+  bundleIdPrefix: com.example
+  # 第三方二进制库（sherpa-onnx）不进 git，生成工程前拉到 Vendor/，已经在了就不联网（见脚本开头）。
+  preGenCommand: scripts/fetch-vendor.sh
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  # 六种语言：字表的源语言是简体中文（代码里照常写中文，Xcode 编译时抽进 Localizable.xcstrings），
+  # 其余五种由写这句的线程在会话里翻。手机是这六种以外的语言时显示英文，所以各 Info.plist 的 CFBundleDevelopmentRegion 写死 en。
+  developmentLanguage: zh-Hans
+# 拆出来的本地 Swift 包（C3）：日志（SofyLog）、和后端之间传的消息（SofyWire）、store 和连接（SofyCore）。
+# 设计系统、角色以后也一个个拆成包。分层：下层不 import 上层，SofyCore 不碰界面。
+packages:
+  SofyLog:
+    path: Packages/SofyLog
+  SofyWire:
+    path: Packages/SofyWire
+  SofyCore:
+    path: Packages/SofyCore
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    # 编译时把 Text("…")、String(localized:) 这些里的中文抽进字表。
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    DEVELOPMENT_TEAM: YOUR_TEAM_ID
+    CODE_SIGN_STYLE: Automatic
+    # 测试包连哪个后端。空着就是离线模式，只跑本地演示；发布脚本用环境变量 SOFY_API_BASE_URL 传入。
+    SOFY_API_BASE_URL: ""
+    # 谷歌登录：Google Cloud 里给 com.example.sofy 建的 iOS OAuth 客户端 ID。空着时点谷歌登录会提示还没开通。
+    SOFY_GOOGLE_CLIENT_ID: ""
+    # 测试号暗号：只在自己的测试包里打包时填上，登录页长按"Sofy"这几个字就进。仓库里永远是空的。
+    SOFY_TEST_LOGIN_CODE: ""
+    MARKETING_VERSION: "1.0.1"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Sofy:
+    type: application
+    platform: iOS
+    sources:
+      - Sofy
+      # 小组件的样子也编进 App：调试包的样张页（-widgetLab）直接画它们，按钮的 App Intent 两边都认得。
+      - path: SofyWidgets
+        excludes:
+          - SofyWidgetsBundle.swift
+          - SofyLiveActivity.swift
+          - ScreenLiveActivity.swift
+          - Info.plist
+          - InfoPlist.xcstrings
+          - "*.entitlements"
+          - Stills
+          - PrivacyInfo.xcprivacy
+      # 卡片容器里卡角、卡里的物件贴纸（卡片 1.6 的物件库），整个文件夹原样进包，网页按 obj/<名字>.webp 取。
+      - path: CardAssets/obj
+        type: folder
+        buildPhase: resources
+    info:
+      path: Sofy/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: en
+        # 调试时连本机的后端（http://127.0.0.1）。正式环境走 https，不受影响。
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSSupportsLiveActivities: true
+        # Sofy 记下的日程直接写进手机日历，只要写入权限，看不到原有的日程。
+        NSCalendarsWriteOnlyAccessUsageDescription: Sofy 帮你记下的日程会直接放进日历，它看不到你日历里原有的安排。
+        NSCameraUsageDescription: 拍菜单、告示这些东西，Sofy 帮你翻译、看懂。照片上的字在手机上识别。
+        NSMicrophoneUsageDescription: 和 Sofy 语音聊天时要用麦克风听你说话。
+        NSSpeechRecognitionUsageDescription: 把你说的话在手机上转成文字，交给 Sofy。
+        # 只要「使用 App 时」的模糊定位（见 PhoneLocation.swift）。定位、日历、健康用到时才问（工具页、健康数据页）。
+        NSLocationWhenInUseUsageDescription: Sofy 只看你在哪个城市：出门前告诉你那里的天气，到了新城市、出差时顺手帮你想到当地的事。
+        NSLocationDefaultAccuracyReduced: true
+        NSCalendarsFullAccessUsageDescription: Sofy 会看你接下来两周的安排，在面试、出发这些要紧的事之前提醒你准备；帮你记下的日程也会放进日历，取消时把那条删掉。
+        NSHealthShareUsageDescription: Sofy 会看你的睡眠、步数、心率和运动，你说想早睡、想多动时，她用你真实的数告诉你做得怎么样。
+        # App Store 只要带了 HealthKit 能力就要求写这条，Sofy 实际不往「健康」里写（上传被拒 90683）。
+        NSHealthUpdateUsageDescription: Sofy 不会往「健康」里写任何数据，只读你允许的睡眠、步数、心率和运动。
+        # 标题和数字用的宋体（思源宋体，SIL 开源字体协议，见 Sofy/Fonts/NotoSerifCJK-OFL.txt），简、繁、日、韩四个文件，各裁到常用字。
+        # 只有一个字重 Black（900），标题、名字、时间、大数字都是它。正文、对话、按钮一律是系统字体。
+        UIAppFonts:
+          - NotoSerifSC-Black.otf
+          - NotoSerifTC-Black.otf
+          - NotoSerifJP-Black.otf
+          - NotoSerifKR-Black.otf
+        # 系统启动图只是一块和首页同色的底（浅色、深色各一份），和开屏动画的第一帧一样，接上时不闪（见 LaunchSplash.swift）。
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        SofyAPIBaseURL: $(SOFY_API_BASE_URL)
+        GoogleClientID: $(SOFY_GOOGLE_CLIENT_ID)
+        TestLoginCode: $(SOFY_TEST_LOGIN_CODE)
+        # 只用系统自带的 HTTPS，不涉及需要申报的加密，上传后不用再填出口合规。
+        ITSAppUsesNonExemptEncryption: false
+        # 小组件点进来的地址：sofy://chat、sofy://voice、sofy://now、sofy://metric/<id>。
+        CFBundleURLTypes:
+          - CFBundleURLName: com.example.sofy
+            CFBundleURLSchemes: [sofy]
+    # 远程推送。上传 App Store 时 Xcode 会把 development 换成 production。
+    entitlements:
+      path: Sofy/Sofy.entitlements
+      properties:
+        aps-environment: development
+        com.apple.developer.applesignin: [Default]
+        # 网页版、Windows 版登录码是 https://app.example.com/pair/<码>，系统相机扫了直接打开 Sofy（ComputerSignIn.swift）。
+        # 网站上要有 /.well-known/apple-app-site-association 认这个 App。
+        com.apple.developer.associated-domains: [applinks:app.example.com]
+        # 和小组件共用的一块地方：App 把近期、长期的摘要写在这里，小组件读；小组件上点的"做完了"也先记在这里。
+        com.apple.security.application-groups: [group.com.example.sofy]
+        # 只读「健康」里的睡眠、步数、心率和运动（PhoneHealth.swift），不往里写。
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    dependencies:
+      - target: SofyWidgets
+      - package: SofyLog
+      - package: SofyWire
+      - package: SofyCore
+      # 本机合成「更自然的声音」（LocalNeuralVoice.swift）。只有 iPhone 的库，Mac 版不链接，照旧用系统声音。
+      - framework: Vendor/SherpaOnnxC.xcframework
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.sofy
+        # 1.0 只上 iPhone：iPad 布局没做过，勾着 iPad 审核员会在 iPad 上测。iPad 以后专门做。
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Sofy
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        # 1.0 不上 iPad（TARGETED_DEVICE_FAMILY 只有 1），这一行现在不起作用；以后做 iPad 版时，上架要求支持全部方向（分屏多任务）。
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        ENABLE_PREVIEWS: YES
+
+  # 灵动岛和锁屏上的实时活动，桌面和锁屏的小组件。角色的画法、颜色、字和光与 App 共用同一份代码。
+  SofyWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - SofyWidgets
+      - Sofy/Shared
+      - Sofy/Design/Palette.swift
+      - Sofy/Design/Depth.swift
+      - Sofy/Design/Layout.swift
+      - Sofy/Design/Typography.swift
+      - Sofy/Design/SofyGlyph.swift
+      - Sofy/Fonts/NotoSerifSC-Black.otf
+      - Sofy/Fonts/NotoSerifTC-Black.otf
+      - Sofy/Fonts/NotoSerifJP-Black.otf
+      - Sofy/Fonts/NotoSerifKR-Black.otf
+      - Sofy/Character/SofyRig.swift
+      - Sofy/Character/SofyView.swift
+      - Sofy/Character/SofyCostume.swift
+      - Sofy/Character/SofyOutfit.swift
+      - Sofy/Character/SofyStill.swift
+      - Sofy/Character/SofyClay.swift
+      - Sofy/Character/SofyClay.metal
+    dependencies:
+      - package: SofyLog
+      # 灵动岛的 ContentState 是协议生成的 ScreenActivityState
+      - package: SofyWire
+    entitlements:
+      path: SofyWidgets/SofyWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.example.sofy]
+    info:
+      path: SofyWidgets/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: en
+        CFBundleDisplayName: Sofy
+        # 标题和大数字的宋体，和 App 同一份文件。
+        UIAppFonts:
+          - NotoSerifSC-Black.otf
+          - NotoSerifTC-Black.otf
+          - NotoSerifJP-Black.otf
+          - NotoSerifKR-Black.otf
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.sofy.widgets
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+
+  # Mac 版。和 iPhone 同一个 bundle id：App Store 里是同一个 Sofy，
+  # 订阅自动通用（通用购买）。共用 Sofy/ 里的代码，iPhone 才有的（拍照识别、实时活动、健康）不编进来；Mac 的外壳在 SofyMac/。
+  SofyMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - SofyMac
+      - path: Sofy
+        excludes:
+          - SofyApp.swift
+          - Info.plist
+          - InfoPlist.xcstrings
+          - Sofy.entitlements
+          - Scan
+          - LiveActivity
+      - path: SofyWidgets
+        excludes:
+          - SofyWidgetsBundle.swift
+          - SofyLiveActivity.swift
+          - ScreenLiveActivity.swift
+          - Info.plist
+          - InfoPlist.xcstrings
+          - "*.entitlements"
+          - Stills
+          - PrivacyInfo.xcprivacy
+      - path: CardAssets/obj
+        type: folder
+        buildPhase: resources
+    info:
+      path: SofyMac/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: en
+        LSApplicationCategoryType: public.app-category.productivity
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSCalendarsWriteOnlyAccessUsageDescription: Sofy 帮你记下的日程会直接放进日历，它看不到你日历里原有的安排。
+        NSCalendarsFullAccessUsageDescription: Sofy 会看你接下来两周的安排，在面试、出发这些要紧的事之前提醒你准备；帮你记下的日程也会放进日历，取消时把那条删掉。
+        NSMicrophoneUsageDescription: 和 Sofy 语音聊天时要用麦克风听你说话。
+        NSSpeechRecognitionUsageDescription: 把你说的话在这台电脑上转成文字，交给 Sofy。
+        NSLocationUsageDescription: Sofy 只看你在哪个城市：告诉你那里的天气，到了新城市、出差时顺手帮你想到当地的事。
+        ATSApplicationFontsPath: .
+        SofyAPIBaseURL: $(SOFY_API_BASE_URL)
+        GoogleClientID: $(SOFY_GOOGLE_CLIENT_ID)
+        TestLoginCode: $(SOFY_TEST_LOGIN_CODE)
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleURLTypes:
+          - CFBundleURLName: com.example.sofy
+            CFBundleURLSchemes: [sofy]
+    entitlements:
+      path: SofyMac/SofyMac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.device.audio-input: true
+        com.apple.security.personal-information.calendars: true
+        com.apple.security.personal-information.location: true
+        com.apple.security.files.user-selected.read-only: true
+        com.apple.developer.aps-environment: development
+        com.apple.developer.applesignin: [Default]
+        com.apple.security.application-groups: [group.com.example.sofy]
+    dependencies:
+      - package: SofyLog
+      - package: SofyWire
+      - package: SofyCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.sofy
+        PRODUCT_NAME: Sofy
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Sofy
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIconMac
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_PREVIEWS: YES
+
+  # 测试，在 Mac 上直接跑，不开模拟器：
+  #   xcodebuild test -project Sofy.xcodeproj -scheme SofyTests -destination 'platform=macOS' -derivedDataPath build/DerivedData
+  # store 的测试在 SofyCore 包里（swift test --package-path Packages/SofyCore 也能单跑，不用编 App），协议样本对照在 SofyWire 包里，这个方案一起跑。
+  # SofyTests 这个目标只测 App 接给 SofyCore 的那一层（Sofy/CoreLive/）：不挂宿主 App（挂 SofyMac 会把整个 Mac 版连同窗口、长连接一起开起来），
+  # 和 SofyMac 编同一份共用代码进测试包。字表、图片、字体、着色器这些资源不进测试包。
+  SofyTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "26.0"
+    dependencies:
+      - package: SofyLog
+      - package: SofyWire
+      - package: SofyCore
+    scheme:
+      testTargets:
+        - SofyTests
+        - package: SofyLog/SofyLogTests
+        - package: SofyWire/SofyWireTests
+        - package: SofyCore/SofyCoreTests
+    sources:
+      - SofyTests
+      - path: Sofy
+        excludes:
+          - SofyApp.swift
+          - Info.plist
+          - InfoPlist.xcstrings
+          - Sofy.entitlements
+          - Scan
+          - LiveActivity
+          - Assets.xcassets
+          - Fonts
+          - "**/*.xcstrings"
+          - "**/*.metal"
+          - "**/*.m4a"
+      - path: SofyWidgets
+        excludes:
+          - SofyWidgetsBundle.swift
+          - SofyLiveActivity.swift
+          - ScreenLiveActivity.swift
+          - Info.plist
+          - InfoPlist.xcstrings
+          - "*.entitlements"
+          - Stills
+          - PrivacyInfo.xcprivacy
+          - "**/*.xcstrings"
+      - path: SofyMac
+        excludes:
+          - SofyMacApp.swift
+          - Info.plist
+          - InfoPlist.xcstrings
+          - "*.entitlements"
+          - "**/*.xcstrings"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.sofy.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_EMIT_LOC_STRINGS: NO
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""

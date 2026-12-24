@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notify_channel_name">訊息和提醒</string>
+    <string name="widget_description">今天的卡，或接下來的事</string>
+    <string name="widget_next_label">接下來</string>
+    <string name="widget_next_empty">暫時沒有安排</string>
+    <string name="widget_line_empty">打開 Sofy，和她聊聊</string>
+    <string name="widget_today">今天</string>
+    <string name="widget_tomorrow">明天 %1$s</string>
+    <string name="widget_tomorrow_all_day">明天</string>
+</resources>

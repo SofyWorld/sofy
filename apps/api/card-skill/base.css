@@ -1,0 +1,20 @@
+/* Sofy 自己加在卡片样式前面的底子（不属于设计稿，同步时不会被覆盖）：App 自带的宋体，
+   全局规则里卡片依赖的那几条。 */
+@font-face{font-family:"Noto Serif SC";src:url("NotoSerifSC-Black.otf") format("opentype");font-weight:100 900}
+@font-face{font-family:"Noto Serif TC";src:url("NotoSerifTC-Black.otf") format("opentype");font-weight:100 900;unicode-range:U+00B7,U+2014,U+2018-2019,U+201C-201D,U+2026,U+3000-303F,U+3400-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}
+@font-face{font-family:"Noto Serif JP";src:url("NotoSerifJP-Black.otf") format("opentype");font-weight:100 900;unicode-range:U+00B7,U+2014,U+2018-2019,U+201C-201D,U+2026,U+3000-30FF,U+3400-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}
+@font-face{font-family:"Noto Serif KR";src:url("NotoSerifKR-Black.otf") format("opentype");font-weight:100 900;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF}
+/* 宋体的主字体跟着页面语言（App 在 <html lang> 写界面语言）：繁中、日文、韩文先用自己的字形，缺的字再找别的文件。
+   html:root 比 card.css 的 :root 优先，:root:lang() 又比它优先。 */
+html:root{--zh:"Noto Serif SC","Noto Serif TC","Noto Serif JP","Noto Serif KR","Songti SC",serif}
+:root:lang(zh-Hant){--zh:"Noto Serif TC","Noto Serif SC","Noto Serif JP","Noto Serif KR","Songti TC",serif}
+:root:lang(ja){--zh:"Noto Serif JP","Noto Serif SC","Noto Serif TC","Noto Serif KR","Hiragino Mincho ProN",serif}
+:root:lang(ko){--zh:"Noto Serif KR","Noto Serif SC","Noto Serif TC","Noto Serif JP",serif}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans SC",system-ui,sans-serif;font-size:17px;line-height:1.7;color:#1A1917;-webkit-font-smoothing:antialiased}
+p{margin:0}
+img{display:block;max-width:100%}
+/* 大字折成两三行时各行一样长，不留一个字单独一行（「湖人 118:112 勇／士」） */
+.t-display{text-wrap:balance}
+/* 卡里的链接（消息卡的出处）长得和旁边的字一样，靠后面的箭头认出来能点；点开交给 App 用浏览器打开 */
+a{color:inherit;text-decoration:none}

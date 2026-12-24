@@ -1,0 +1,27 @@
+{
+  "items": [],
+  "starters": [
+    {
+      "detail": "每天、工作日、每周几都行",
+      "id": "reminder",
+      "object": "clock",
+      "prompt": "每个工作日早上 9 点提醒我",
+      "title": "到点提醒一件事"
+    },
+    {
+      "detail": "基金、金价、机票，过了线才叫你",
+      "id": "watch",
+      "object": "coins",
+      "prompt": "帮我盯着",
+      "title": "盯着一个会变的数"
+    },
+    {
+      "detail": "猫吃了多少、面种喂了几次，每周回看",
+      "id": "log",
+      "object": "checklist",
+      "prompt": "帮我记着",
+      "title": "替你记一件事"
+    }
+  ],
+  "type": "skills"
+}

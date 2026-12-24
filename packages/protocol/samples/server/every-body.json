@@ -1,0 +1,325 @@
+{
+  "type": "sync",
+  "replace": false,
+  "state": {
+    "mode": "reality",
+    "thinking": false
+  },
+  "flags": {
+    "stories": false
+  },
+  "items": [
+    {
+      "id": "b-0",
+      "seq": 60,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "timestamp",
+        "text": "昨天 22:10"
+      }
+    },
+    {
+      "id": "b-1",
+      "seq": 61,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "scene",
+        "text": "长安西市"
+      }
+    },
+    {
+      "id": "b-2",
+      "seq": 62,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "host",
+        "host": "阿澜",
+        "text": "（抬眼）客官里边请。"
+      }
+    },
+    {
+      "id": "b-3",
+      "seq": 63,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "choices",
+        "choices": [
+          {
+            "id": "a",
+            "title": "好",
+            "emphasis": "primary"
+          },
+          {
+            "id": "b",
+            "title": "再想想",
+            "detail": "明天再说",
+            "emphasis": "secondary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-4",
+      "seq": 64,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "nudge",
+        "from": "user"
+      }
+    },
+    {
+      "id": "b-5",
+      "seq": 65,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "nudge",
+        "from": "sofy"
+      }
+    },
+    {
+      "id": "b-6",
+      "seq": 66,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "invite",
+        "inviteId": "inv-1",
+        "title": "去长安看灯",
+        "reason": "你说想出去走走",
+        "host": {
+          "id": "host-lan",
+          "name": "阿澜",
+          "identity": "长安城的说书人",
+          "costume": "scholar",
+          "color": "#1f6f78",
+          "outfit": {
+            "hat": "futou",
+            "prop": "lantern"
+          }
+        },
+        "purpose": "fun",
+        "accepted": true,
+        "worldId": "w-1",
+        "status": "停在西市"
+      }
+    },
+    {
+      "id": "b-7",
+      "seq": 67,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "journey",
+        "worldId": "w-1",
+        "worldTitle": "长安夜游",
+        "host": {
+          "id": "host-lan",
+          "name": "阿澜",
+          "identity": "长安城的说书人",
+          "costume": "scholar",
+          "color": "#1f6f78",
+          "outfit": {
+            "hat": "futou",
+            "prop": "lantern"
+          }
+        },
+        "episodeIndex": 2,
+        "summary": "看了灯会",
+        "ended": false,
+        "minutes": 12
+      }
+    },
+    {
+      "id": "b-8",
+      "seq": 68,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "draft",
+        "title": "给房东的话",
+        "to": "王先生",
+        "subject": "房租",
+        "text": "王先生您好……"
+      }
+    },
+    {
+      "id": "b-9",
+      "seq": 69,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "document",
+        "file": {
+          "id": "f-1",
+          "name": "旅行清单.md",
+          "kind": "markdown",
+          "size": 2048
+        },
+        "summary": "出门前要带的"
+      }
+    },
+    {
+      "id": "b-10",
+      "seq": 70,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "document",
+        "file": {
+          "id": "f-2",
+          "name": "合同.pdf",
+          "kind": "pdf",
+          "size": 102400,
+          "pages": 12
+        }
+      }
+    },
+    {
+      "id": "b-11",
+      "seq": 71,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "event",
+        "when": "周六上午十点",
+        "title": "牙医复诊",
+        "start": "2026-11-07T02:00:00.000Z",
+        "end": "2026-11-07T03:00:00.000Z",
+        "allDay": false,
+        "timezone": "Asia/Shanghai",
+        "location": "仁爱诊所",
+        "notes": "带上次的片子",
+        "added": false
+      }
+    },
+    {
+      "id": "b-12",
+      "seq": 72,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "plan",
+        "title": "搬家",
+        "goal": "月底前搬完",
+        "steps": [
+          {
+            "text": "打包",
+            "when": "周六"
+          },
+          {
+            "text": "叫车"
+          }
+        ],
+        "sticker": {
+          "kind": "checklist",
+          "done": 0,
+          "total": 2
+        }
+      }
+    },
+    {
+      "id": "b-13",
+      "seq": 73,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "notes",
+        "title": "装修要点",
+        "summary": "三条",
+        "points": [
+          {
+            "label": "预算",
+            "text": "十万"
+          },
+          {
+            "text": "先做水电"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-14",
+      "seq": 74,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "page",
+        "ask": "做个旅行计划",
+        "status": "ready",
+        "spec": {
+          "t": "trip"
+        },
+        "assets": [
+          {
+            "id": "img-1"
+          }
+        ],
+        "mine": {
+          "t": "trip"
+        },
+        "kind": "trip",
+        "version": "1.6"
+      }
+    },
+    {
+      "id": "b-15",
+      "seq": 75,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "user",
+        "text": "看这张",
+        "clientId": "c-9",
+        "images": [
+          {
+            "id": "img-9",
+            "width": 1200,
+            "height": 900
+          }
+        ],
+        "files": [
+          {
+            "id": "f-3",
+            "name": "照片说明.txt",
+            "kind": "text",
+            "size": 12
+          }
+        ],
+        "card": "plan-move",
+        "reaction": "👍",
+        "voiceSeconds": 4
+      }
+    },
+    {
+      "id": "b-16",
+      "seq": 76,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "sofy",
+        "blocks": [
+          {
+            "type": "heading",
+            "text": "两件事"
+          },
+          {
+            "type": "paragraph",
+            "text": "先这样。"
+          },
+          {
+            "type": "numbered",
+            "items": [
+              "一",
+              "二"
+            ]
+          },
+          {
+            "type": "source",
+            "symbol": "globe",
+            "title": "新华网"
+          }
+        ],
+        "userReaction": "❤️"
+      }
+    },
+    {
+      "id": "b-17",
+      "seq": 77,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "note",
+        "symbol": "bell",
+        "text": "明天 08:00 提醒你"
+      }
+    }
+  ]
+}

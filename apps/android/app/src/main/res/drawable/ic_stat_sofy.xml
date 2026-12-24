@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 状态栏上的小图标：Sofy 的轮廓，眼睛镂空。系统只看形状，颜色由系统染。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="182"
+    android:viewportHeight="182">
+    <group
+        android:translateX="91"
+        android:translateY="86">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M0,-56C35,-56 60,-35 68,-12C74,6 76,20 75.5,30C75,48 62,56 40,58.8C25,60 -25,60 -40,58.8C-62,56 -75,48 -75.5,30C-76,20 -74,6 -68,-12C-60,-35 -35,-56 0,-56Z M-24.92,-9a12.6,18.2 0,1 0,25.2 0a12.6,18.2 0,1 0,-25.2 0Z M23.72,-9a12.6,18.2 0,1 0,25.2 0a12.6,18.2 0,1 0,-25.2 0Z" />
+    </group>
+</vector>

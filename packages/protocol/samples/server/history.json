@@ -1,0 +1,29 @@
+{
+  "type": "history",
+  "hasMore": true,
+  "items": [
+    {
+      "id": "old-1",
+      "seq": 2,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "user",
+        "text": "早"
+      }
+    },
+    {
+      "id": "old-2",
+      "seq": 3,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "sofy",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "早上好"
+          }
+        ]
+      }
+    }
+  ]
+}

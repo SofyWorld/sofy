@@ -1,0 +1,100 @@
+{
+  "type": "sync",
+  "world": {
+    "id": "w-1",
+    "status": "ready",
+    "title": "长安夜游",
+    "logline": "上元夜",
+    "genreId": "gufeng",
+    "genreName": "古风",
+    "host": {
+      "id": "host-lan",
+      "name": "阿澜",
+      "identity": "长安城的说书人",
+      "costume": "scholar",
+      "color": "#1f6f78",
+      "outfit": {
+        "hat": "futou",
+        "prop": "lantern"
+      }
+    },
+    "scene": "西市",
+    "time": "上元夜",
+    "episode": {
+      "index": 2,
+      "phase": "playing",
+      "purpose": "fun",
+      "turns": 4,
+      "targetTurns": 12
+    },
+    "character": {
+      "name": "李三",
+      "identity": "书生",
+      "personality": "内向",
+      "appearance": "清瘦",
+      "background": "进京赶考",
+      "motivation": "考中",
+      "attributes": [
+        {
+          "id": "wit",
+          "name": "才思",
+          "value": 7,
+          "max": 10
+        }
+      ],
+      "healthName": "精神",
+      "hp": 8,
+      "maxHp": 10,
+      "energyName": "体力",
+      "energy": 5,
+      "maxEnergy": 10,
+      "currencyName": "文",
+      "money": 120,
+      "level": "白身",
+      "reputation": 3,
+      "statusEffects": [
+        "微醺"
+      ],
+      "relationships": [
+        {
+          "name": "阿澜",
+          "value": 6,
+          "note": "说书人"
+        },
+        {
+          "name": "掌柜",
+          "value": 2
+        }
+      ],
+      "inventory": [
+        {
+          "id": "lamp",
+          "name": "灯",
+          "description": "一盏兔子灯",
+          "symbol": "lightbulb"
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "wh-1",
+      "seq": 1,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "scene",
+        "text": "长安西市"
+      }
+    },
+    {
+      "id": "wh-2",
+      "seq": 2,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "host",
+        "host": "阿澜",
+        "text": "（拱手）到了。"
+      }
+    }
+  ]
+}

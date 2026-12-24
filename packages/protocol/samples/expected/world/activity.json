@@ -1,0 +1,7 @@
+{
+  "kind": "event",
+  "seconds": 3,
+  "symbol": "gift",
+  "text": "收下了一盏灯",
+  "type": "activity"
+}

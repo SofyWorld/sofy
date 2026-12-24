@@ -1,0 +1,80 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sofy-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // 自己的域名：把 example.com 换成你的。
+  "routes": [
+    { "pattern": "api.example.com", "custom_domain": true },
+    { "pattern": "example.com/privacy*", "zone_name": "example.com" },
+    { "pattern": "example.com/terms*", "zone_name": "example.com" },
+    { "pattern": "example.com/support*", "zone_name": "example.com" }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "SofyAgent", "class_name": "SofyAgent" },
+      // 每个世界一个实例：世界状态、故事、角色、对话记录都在这里。多人时几个人连同一个。
+      { "name": "WorldAgent", "class_name": "WorldAgent" },
+      // 账号目录：苹果账号、测试号对应哪个用户 id，全局一个实例。
+      { "name": "Accounts", "class_name": "Accounts" },
+      // 黏土物件表：模型写过的物件存在这里，所有人共用，全局一个实例（见 src/durable/clay-objects.ts）。
+      { "name": "ObjectLibrary", "class_name": "ObjectLibrary" },
+      // DeepSeek 花费账本：每次调用按小时、种类、用户、模型合一行，加上余额和提醒，全局一个实例（见 src/durable/spend.ts）。
+      { "name": "SpendLedger", "class_name": "SpendLedger" },
+      // 钱包：每个号一个，试用额度、订阅、加量包、两本账的花费（见 src/durable/wallet.ts）。清空数据不清，删号才清。
+      { "name": "Wallet", "class_name": "Wallet" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["SofyAgent"] },
+    { "tag": "v2", "new_sqlite_classes": ["WorldAgent"] },
+    { "tag": "v3", "new_sqlite_classes": ["Accounts"] },
+    { "tag": "v4", "new_sqlite_classes": ["ObjectLibrary"] },
+    { "tag": "v5", "new_sqlite_classes": ["SpendLedger"] },
+    { "tag": "v6", "new_sqlite_classes": ["Wallet"] }
+  ],
+  // 每 10 分钟查一次 DeepSeek 余额，看要不要提醒（见 src/durable/spend.ts）。
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "vars": {
+    // 各个角色用哪个模型，格式是"服务商:模型名"。服务商在 src/platform/llm.ts 里登记。
+    "SOFY_MODEL": "deepseek:deepseek-flash",
+    // 世界里的主持人（含开世界、导演）。线上和本地都只用 DeepSeek flash。
+    "HOST_MODEL": "deepseek:deepseek-flash",
+    // Sofy 记忆的提取和夜间整理。和上面一样只用 DeepSeek flash。
+    "MEMORY_MODEL": "deepseek:deepseek-flash",
+    // Sofy 的声音：一个兼容的 TTS 转发服务，密钥是 wrangler secret TTS_API_KEY。不配就用手机自带的声音。
+    "TTS_URL": "",
+    // 花费看板的提醒（余额低、今天花太多……）推到这个账号的手机上：
+    "SPEND_ALERT_USER": "",
+    // 回放名单（见 src/domains/ops/replay.ts）：每次模型调用的输入和输出原样留 14 天，离线算提速的指标。
+    "REPLAY_ACCOUNTS": "",
+    // 免检的号（见 src/domains/billing/budget.ts 的 exemptByConfig）：钱包自动设成不限量，硬上限按免检的算。审核号登录时自己设。
+    "EXEMPT_ACCOUNTS": "",
+    // 送 Sofy Plus 的号（见 src/durable/wallet.ts 的 walletStatusFor）：不用订阅，量和硬上限照付了钱的算，不是免检。
+    "COMPED_ACCOUNTS": "",
+    // 网页版、安卓、Windows 的 Google 登录：Google Cloud 里给网页建的 OAuth 客户端 ID，不是机密。
+    "GOOGLE_WEB_CLIENT_ID": "",
+    // 网页版、安卓、Windows 的苹果登录：开发者账号里的 Services ID，主 App ID 是 com.example.sofy。
+    "APPLE_SERVICES_ID": "com.example.sofy.web"
+  },
+  // Workers AI：记忆的语义检索用多语言嵌入模型。本地开发时也会连到线上的 Workers AI。
+  // 邮箱登录的验证码邮件，从 hello@example.com 发（Cloudflare Email Service）。
+  // 「更自然的声音」的声音包（见 src/platform/voice-pack.ts）。
+  // 按号限流（见 src/platform/rate-limit.ts）：拍照识别和点菜、传文件、念字。每个机房各算各的，挡刷不挡正常用。
+  // namespace_id 是这个 Cloudflare 账号里自己起的编号，各不相同就行。
+  "ratelimits": [
+    { "name": "SCAN_LIMIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "FILE_LIMIT", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } },
+    { "name": "TTS_LIMIT", "namespace_id": "1003", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "r2_buckets": [{ "binding": "VOICE", "bucket_name": "sofy-voice" }],
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["hello@example.com"] }],
+  "ai": { "binding": "AI", "remote": true },
+  // 开源的词典、例句和古诗词：ECDICT、JMdict、CC-CEDICT、Tatoeba、chinese-poetry，只读。
+  // 数据由 scripts/reference/build.mjs 生成、导进去；本地开发也连线上这份（remote）。
+  "d1_databases": [{ "binding": "REFERENCE", "database_name": "sofy-reference", "database_id": "YOUR_D1_DATABASE_ID", "remote": true }],
+  // 这一版的版本号和发布时间：每轮回话记上，看板按版本比快慢（见 src/domains/ops/latency-book.ts）。
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "observability": { "enabled": true }
+}

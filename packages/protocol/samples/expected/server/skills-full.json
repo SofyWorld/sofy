@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "enabled": true,
+      "id": "sk-1",
+      "lastRun": {
+        "at": "2026-11-04T13:00:00.000Z",
+        "outcome": "said",
+        "summary": "问了一句"
+      },
+      "name": "记账",
+      "nextAt": "2026-11-05T13:00:00.000Z",
+      "notes": [
+        {
+          "at": "2026-11-04T13:05:00.000Z",
+          "id": 1,
+          "text": "午饭 32"
+        }
+      ],
+      "say": "今天花了多少？",
+      "schedule": "每天 21:00",
+      "steps": "记一笔",
+      "when": "我说花了钱"
+    },
+    {
+      "enabled": false,
+      "id": "sk-2",
+      "name": "早报",
+      "steps": "看天气",
+      "when": "每天早上"
+    }
+  ],
+  "starters": [
+    {
+      "detail": "我说写周报时",
+      "id": "s-weekly",
+      "object": "doc",
+      "prompt": "教你写周报",
+      "title": "周报"
+    }
+  ],
+  "type": "skills"
+}

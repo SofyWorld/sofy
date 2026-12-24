@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["YOUR_TEAM_ID.com.example.sofy"],
+        "components": [{ "/": "/pair/*", "comment": "电脑上的登录码：手机扫了在 Sofy 里点一下确认" }]
+      }
+    ]
+  }
+}

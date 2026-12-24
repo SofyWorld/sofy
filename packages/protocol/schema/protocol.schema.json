@@ -1,0 +1,8040 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sofy.app/protocol.schema.json",
+  "title": "SofyProtocol",
+  "description": "App 和 SofyAgent 之间 WebSocket 上传的消息。这里是唯一的定义，TypeScript 类型和 App 的 Swift 类型都由它生成（pnpm gen；Swift 的类型名和解法写在 x-swift 注解里）。",
+  "$defs": {
+    "Block": {
+      "description": "Sofy 气泡里的一段内容。",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/HeadingBlock"
+        },
+        {
+          "$ref": "#/$defs/ParagraphBlock"
+        },
+        {
+          "$ref": "#/$defs/NumberedBlock"
+        },
+        {
+          "$ref": "#/$defs/SourceBlock"
+        }
+      ],
+      "x-swift": {
+        "name": "WireBlock"
+      }
+    },
+    "HeadingBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "heading"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "heading",
+        "values": [
+          {
+            "key": "text",
+            "label": "_"
+          }
+        ]
+      }
+    },
+    "ParagraphBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "paragraph"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "paragraph",
+        "values": [
+          {
+            "key": "text",
+            "label": "_"
+          }
+        ]
+      }
+    },
+    "NumberedBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "numbered"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "items"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "numbered",
+        "values": [
+          {
+            "key": "items",
+            "label": "_"
+          }
+        ]
+      }
+    },
+    "SourceBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "source"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "symbol",
+        "title"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "source",
+        "values": [
+          {
+            "key": "symbol"
+          },
+          {
+            "key": "title"
+          }
+        ]
+      }
+    },
+    "Choice": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "detail": {
+          "description": "一句话说清这个方案（几点、多久、做什么）。选项是几个方案、他挑一个带走时才有，App 把它们画成一排票根。",
+          "type": "string"
+        },
+        "emphasis": {
+          "enum": [
+            "primary",
+            "secondary"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "emphasis"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireChoice"
+      }
+    },
+    "FeedBody": {
+      "description": "对话流里一条的内容，按 type 区分。",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/TimestampBody"
+        },
+        {
+          "$ref": "#/$defs/SceneBody"
+        },
+        {
+          "$ref": "#/$defs/SofyBody"
+        },
+        {
+          "$ref": "#/$defs/HostBody"
+        },
+        {
+          "$ref": "#/$defs/UserBody"
+        },
+        {
+          "$ref": "#/$defs/ChoicesBody"
+        },
+        {
+          "$ref": "#/$defs/NoteBody"
+        },
+        {
+          "$ref": "#/$defs/InviteBody"
+        },
+        {
+          "$ref": "#/$defs/JourneyBody"
+        },
+        {
+          "$ref": "#/$defs/DraftBody"
+        },
+        {
+          "$ref": "#/$defs/DocumentBody"
+        },
+        {
+          "$ref": "#/$defs/EventBody"
+        },
+        {
+          "$ref": "#/$defs/PlanBody"
+        },
+        {
+          "$ref": "#/$defs/NotesBody"
+        },
+        {
+          "$ref": "#/$defs/CardBody"
+        },
+        {
+          "$ref": "#/$defs/PageBody"
+        },
+        {
+          "$ref": "#/$defs/NudgeBody"
+        }
+      ],
+      "x-swift": {
+        "name": "WireBody"
+      }
+    },
+    "TimestampBody": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "timestamp"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "timestamp",
+        "values": [
+          {
+            "key": "text",
+            "label": "_"
+          }
+        ]
+      }
+    },
+    "SceneBody": {
+      "description": "换场景时居中的一行地点。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "scene"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "scene",
+        "values": [
+          {
+            "key": "text",
+            "label": "_"
+          }
+        ]
+      }
+    },
+    "SofyBody": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "sofy"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Block"
+          }
+        },
+        "userReaction": {
+          "type": "string",
+          "description": "他在这条上点的一个表情（长按选的）。没点就没有。点了、换了、取消了，服务端都用 item 把这条再发一次。"
+        }
+      },
+      "required": [
+        "type",
+        "blocks"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "sofy",
+        "values": [
+          {
+            "key": "blocks",
+            "label": "_",
+            "lossy": true
+          },
+          {
+            "key": "userReaction",
+            "lenient": true
+          }
+        ]
+      }
+    },
+    "HostBody": {
+      "description": "世界里主持人说的话。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "host"
+        },
+        "host": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "host",
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "host",
+        "values": [
+          {
+            "key": "host"
+          },
+          {
+            "key": "text"
+          }
+        ]
+      }
+    },
+    "UserBody": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "user"
+        },
+        "text": {
+          "type": "string"
+        },
+        "clientId": {
+          "type": "string",
+          "description": "发送方本地生成的 id，用来把乐观插入的那条换成服务端确认的这条。"
+        },
+        "images": {
+          "type": "array",
+          "description": "他发的照片，按 id 从 GET /images/<id> 取（要登录）。",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer"
+              },
+              "height": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false,
+            "x-swift": {
+              "name": "WireImage",
+              "topLevel": true,
+              "doc": "他发的一张照片：服务端存着，按 id 从 /images/<id> 取。"
+            }
+          }
+        },
+        "files": {
+          "type": "array",
+          "description": "他随这句话发的文件。",
+          "items": {
+            "$ref": "#/$defs/FileRef"
+          }
+        },
+        "card": {
+          "type": "string",
+          "description": "这句是点卡片上的按钮说的：那张卡的 key"
+        },
+        "reaction": {
+          "type": "string",
+          "description": "Sofy 在这条上点的一个表情（偶尔才有，回话之外另判的）。点了以后服务端用 item 把这条再发一次。"
+        },
+        "voiceSeconds": {
+          "type": "integer",
+          "description": "这条是按住说的语音：录了几秒（1 到 60）。text 是转出来的字。录音本身只留在他手机上，不上传。"
+        },
+        "via": {
+          "type": "string",
+          "enum": ["screen"],
+          "description": "这条不是在对话里打的：screen 是他在别的 App 里按了操作按钮（或跑了快捷指令），把当时的屏幕截图交给 Sofy。"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "user",
+        "values": [
+          {
+            "key": "text"
+          },
+          {
+            "key": "clientId"
+          },
+          {
+            "key": "images",
+            "lenient": true,
+            "default": []
+          },
+          {
+            "key": "files",
+            "lenient": true,
+            "default": []
+          },
+          {
+            "key": "reaction",
+            "lenient": true
+          },
+          {
+            "key": "voiceSeconds",
+            "lenient": true
+          }
+        ]
+      }
+    },
+    "FileKind": {
+      "description": "文件按怎么读、怎么排版分的类。App 按它选阅读器，后端按它抽文字。",
+      "enum": [
+        "pdf",
+        "markdown",
+        "html",
+        "text",
+        "code",
+        "csv",
+        "rtf",
+        "word",
+        "excel",
+        "powerpoint",
+        "epub",
+        "other"
+      ],
+      "x-swift": {
+        "use": "FileKind"
+      }
+    },
+    "FileRef": {
+      "description": "对话里的一个文件：他发来的，或者 Sofy 整理好递给他的。原件从 GET /files/<id> 取（要登录）。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "description": "文件名，带扩展名"
+        },
+        "kind": {
+          "$ref": "#/$defs/FileKind"
+        },
+        "size": {
+          "type": "integer",
+          "description": "字节数"
+        },
+        "pages": {
+          "type": "integer",
+          "description": "PDF、PPT 的页数，读得出来才有"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "size"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "use": "WireFile"
+      }
+    },
+    "ChoicesBody": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "choices"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Choice"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "choices"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "choices",
+        "values": [
+          {
+            "key": "choices",
+            "label": "_"
+          }
+        ]
+      }
+    },
+    "NoteBody": {
+      "description": "系统动作（设了提醒、收下了东西），一行小灰字。symbol 是 SF Symbols 名。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "note"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "symbol",
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "note",
+        "values": [
+          {
+            "key": "symbol"
+          },
+          {
+            "key": "text"
+          }
+        ]
+      }
+    },
+    "NudgeBody": {
+      "description": "拍一拍，一行居中的小灰字（像微信）。from 是谁拍的：他拍 Sofy，或者 Sofy 拍回他。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "nudge"
+        },
+        "from": {
+          "enum": [
+            "user",
+            "sofy"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "from"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "nudge",
+        "values": [
+          {
+            "key": "from",
+            "label": "fromSofy",
+            "equals": "sofy"
+          }
+        ]
+      }
+    },
+    "FeedItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "seq": {
+          "type": "integer",
+          "description": "服务端分配的递增序号，断线重连时按它补发。"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "x-swift": {
+            "type": "String"
+          }
+        },
+        "body": {
+          "$ref": "#/$defs/FeedBody"
+        }
+      },
+      "required": [
+        "id",
+        "seq",
+        "at",
+        "body"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireItem",
+        "extra": [
+          {
+            "name": "raw",
+            "type": "JSONValue",
+            "decodeWith": "decodeRaw",
+            "doc": "收到时的原样 JSON：首页最近一页存在本机（FeedCache），下次冷启动原样解回来，不用给每种条目都写一遍编码。"
+          }
+        ]
+      }
+    },
+    "AgentState": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "reality",
+            "world"
+          ]
+        },
+        "thinking": {
+          "type": "boolean",
+          "description": "Sofy 这一轮在先想一想再回（要等几秒），App 在正在输入那里显示在想。出字以后就不算了。"
+        },
+        "replying": {
+          "type": "boolean",
+          "description": "false：排着的回话都回完了，App 收起停止键和正在输入。"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "App 只看 state 里的 thinking、replying，由 ServerMessage.decodeThinking、decodeReplying 读"
+      }
+    },
+    "ClientMessage": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/HelloMessage"
+        },
+        {
+          "$ref": "#/$defs/SayMessage"
+        },
+        {
+          "$ref": "#/$defs/ChooseMessage"
+        },
+        {
+          "$ref": "#/$defs/ListWorldsMessage"
+        },
+        {
+          "$ref": "#/$defs/OpenWorldMessage"
+        },
+        {
+          "$ref": "#/$defs/AcceptInviteMessage"
+        },
+        {
+          "$ref": "#/$defs/ReturnedMessage"
+        },
+        {
+          "$ref": "#/$defs/EventAddedMessage"
+        },
+        {
+          "$ref": "#/$defs/PushTokenMessage"
+        },
+        {
+          "$ref": "#/$defs/StopMessage"
+        },
+        {
+          "$ref": "#/$defs/RetryMessage"
+        },
+        {
+          "$ref": "#/$defs/ListUpcomingMessage"
+        },
+        {
+          "$ref": "#/$defs/ListMemoriesMessage"
+        },
+        {
+          "$ref": "#/$defs/DeviceResultMessage"
+        },
+        {
+          "$ref": "#/$defs/ListToolsMessage"
+        },
+        {
+          "$ref": "#/$defs/SetToolMessage"
+        },
+        {
+          "$ref": "#/$defs/HistoryRequestMessage"
+        },
+        {
+          "$ref": "#/$defs/PageSignalMessage"
+        },
+        {
+          "$ref": "#/$defs/ListLearnedMessage"
+        },
+        {
+          "$ref": "#/$defs/EditLearnedMessage"
+        },
+        {
+          "$ref": "#/$defs/EditMemoryMessage"
+        },
+        {
+          "$ref": "#/$defs/SetLearningMessage"
+        },
+        {
+          "$ref": "#/$defs/ListSkillsMessage"
+        },
+        {
+          "$ref": "#/$defs/SetSkillMessage"
+        },
+        {
+          "$ref": "#/$defs/RemoveSkillMessage"
+        },
+        {
+          "$ref": "#/$defs/RemoveSkillNoteMessage"
+        },
+        {
+          "$ref": "#/$defs/ListTrackedMessage"
+        },
+        {
+          "$ref": "#/$defs/ListGoalsMessage"
+        },
+        {
+          "$ref": "#/$defs/EditGoalMessage"
+        },
+        {
+          "$ref": "#/$defs/EditMetricMessage"
+        },
+        {
+          "$ref": "#/$defs/ReactMessage"
+        },
+        {
+          "$ref": "#/$defs/DismissCardMessage"
+        },
+        {
+          "$ref": "#/$defs/MediaGoneMessage"
+        },
+        {
+          "$ref": "#/$defs/NudgeMessage"
+        },
+        {
+          "$ref": "#/$defs/CardAttentionMessage"
+        },
+        {
+          "$ref": "#/$defs/DeviceContextMessage"
+        },
+        {
+          "$ref": "#/$defs/OpenCardMessage"
+        },
+        {
+          "$ref": "#/$defs/ReadCardMessage"
+        },
+        {
+          "$ref": "#/$defs/EditionSeenMessage"
+        },
+        {
+          "$ref": "#/$defs/DropInterestMessage"
+        },
+        {
+          "$ref": "#/$defs/PresenceMessage"
+        },
+        {
+          "$ref": "#/$defs/PushRegisterMessage"
+        },
+        {
+          "$ref": "#/$defs/NotificationsMessage"
+        },
+        {
+          "$ref": "#/$defs/SetProfileMessage"
+        }
+      ],
+      "x-swift": {
+        "name": "ClientMessage",
+        "coding": "encode"
+      }
+    },
+    "HelloMessage": {
+      "description": "连上之后第一条：我手里最后一条的序号，服务端补发后面的。顺带报上设备的时区和语言，Sofy 按它们理解和说出时间；新的客户端还报上自己是什么设备、他在不在看。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "hello"
+        },
+        "lastSeq": {
+          "type": "integer"
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA 时区名，比如 Asia/Shanghai。"
+        },
+        "locale": {
+          "type": "string",
+          "description": "BCP 47 语言标签，比如 zh-Hans-CN、en-US。"
+        },
+        "tools": {
+          "description": "这台设备能执行的工具（比如 calendar.add_event）。后端只把这些交给它执行。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "client": {
+          "$ref": "#/$defs/ClientInfo"
+        },
+        "presence": {
+          "$ref": "#/$defs/Presence"
+        }
+      },
+      "required": [
+        "type",
+        "lastSeq"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "hello",
+        "values": [
+          {
+            "key": "lastSeq"
+          },
+          {
+            "key": "timezone",
+            "required": true
+          },
+          {
+            "key": "locale",
+            "required": true
+          },
+          {
+            "key": "tools",
+            "required": true
+          },
+          {
+            "key": "client",
+            "value": "ClientMessage.helloClient"
+          }
+        ]
+      }
+    },
+    "DevicePlatform": {
+      "description": "哪种设备。ios、macos 是 SwiftUI 的 App；android、web、windows 是同一份网页代码。",
+      "type": "string",
+      "enum": [
+        "ios",
+        "macos",
+        "android",
+        "web",
+        "windows"
+      ],
+      "x-swift": {
+        "type": "String"
+      }
+    },
+    "Presence": {
+      "description": "他在不在看这台设备上的 Sofy。foreground：在看；background：开着但没在看（网页在后台的标签页里、电脑版缩在托盘里）。没报就当在看（老版本 App 一退到后台就断开）。",
+      "type": "string",
+      "enum": [
+        "foreground",
+        "background"
+      ],
+      "x-swift": {
+        "type": "String"
+      }
+    },
+    "ClientInfo": {
+      "description": "这台设备是什么、App 哪一版、会哪些新东西。老版本的 iPhone、Mac App 不报，当成 iPhone。",
+      "type": "object",
+      "properties": {
+        "platform": {
+          "$ref": "#/$defs/DevicePlatform"
+        },
+        "app": {
+          "type": "string",
+          "description": "App 的版本号；网页版是构建号。排查用。",
+          "x-swift": {
+            "required": true
+          }
+        },
+        "protocol": {
+          "type": "integer",
+          "description": "客户端认得的协议版本（@sofy/protocol 的 PROTOCOL_VERSION）。后端按它决定发不发新东西。"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "客户端会的新东西。notify：开着但没在看的时候，能自己弹系统通知（收 notify 消息）。"
+        },
+        "device": {
+          "type": "string",
+          "description": "设备的名字，比如「Windows 电脑」「Chrome 网页版」，给他在设置里认。"
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "debug",
+            "testflight",
+            "appstore"
+          ],
+          "description": "这个包从哪来：debug 是 Xcode 装的，testflight 是 TestFlight 的，appstore 是 App Store 正式版。一个号只要有一次从 appstore 连上，后端就永久记成正式版用户，管理口不能看他的内容。不报（老包、网页、安卓、电脑版）当成测试包。",
+          "x-swift": {
+            "type": "String"
+          }
+        }
+      },
+      "required": [
+        "platform"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireClientInfo",
+        "doc": "hello 里报的设备信息。iPhone 报平台、App 版本和这个包从哪来（WireClientInfo.iPhone，BuildChannel）；Mac 先不报，后端照旧当成 iPhone。"
+      }
+    },
+    "PresenceMessage": {
+      "description": "他开始看、或者不再看这台设备上的 Sofy 了（网页标签页切走切回、电脑版缩进托盘或打开）。Sofy 主动找他时据此决定当面说、推送还是弹通知，推到哪一台。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "presence"
+        },
+        "state": {
+          "$ref": "#/$defs/Presence"
+        }
+      },
+      "required": [
+        "type",
+        "state"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "iPhone 不报在不在看（网页、安卓、Windows 报）"
+      }
+    },
+    "SayMessage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "say"
+        },
+        "text": {
+          "type": "string",
+          "description": "他说的话。带了照片时可以是空的。"
+        },
+        "clientId": {
+          "type": "string"
+        },
+        "images": {
+          "type": "array",
+          "description": "他随这句话发的照片：手机上缩到长边 1280 以内的 JPEG，base64。文字可以为空。最多 4 张。",
+          "items": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer"
+              },
+              "height": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "data",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false,
+            "x-swift": {
+              "name": "OutgoingImage",
+              "topLevel": true,
+              "doc": "随一句话发出去的照片：缩到长边 1280 的 JPEG，base64。"
+            }
+          }
+        },
+        "files": {
+          "type": "array",
+          "description": "他随这句话发的文件：先 POST /files 传上去拿到的 id。最多 4 个。文字可以为空。",
+          "items": {
+            "type": "string"
+          }
+        },
+        "card": {
+          "type": "string",
+          "description": "这句是点卡片上的按钮说的：那张卡的 key。Sofy 在这张卡上接着办，不另开新卡"
+        },
+        "voiceSeconds": {
+          "type": "integer",
+          "description": "这句是按住说话录的语音，text 是转出来的字：录了几秒。"
+        },
+        "via": {
+          "type": "string",
+          "enum": ["screen"],
+          "description": "这句不是在对话里打的：screen 是他在别的 App 里按了操作按钮（或跑了快捷指令），把当时的屏幕截图交给 Sofy，要她看懂、记下要紧的。"
+        }
+      },
+      "required": [
+        "type",
+        "text",
+        "clientId"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "say",
+        "values": [
+          {
+            "key": "text"
+          },
+          {
+            "key": "clientId"
+          },
+          {
+            "key": "images",
+            "required": true,
+            "omitWhen": []
+          },
+          {
+            "key": "files",
+            "required": true,
+            "omitWhen": []
+          },
+          {
+            "key": "card"
+          },
+          {
+            "key": "voiceSeconds",
+            "caseDefault": "nil"
+          },
+          {
+            "key": "via",
+            "caseDefault": "nil"
+          }
+        ]
+      }
+    },
+    "ChooseMessage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "choose"
+        },
+        "choiceId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "choiceId"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "choose",
+        "values": [
+          {
+            "key": "choiceId"
+          }
+        ]
+      }
+    },
+    "ServerMessage": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SyncMessage"
+        },
+        {
+          "$ref": "#/$defs/ItemMessage"
+        },
+        {
+          "$ref": "#/$defs/DeltaMessage"
+        },
+        {
+          "$ref": "#/$defs/DoneMessage"
+        },
+        {
+          "$ref": "#/$defs/RemoveMessage"
+        },
+        {
+          "$ref": "#/$defs/StateMessage"
+        },
+        {
+          "$ref": "#/$defs/ErrorMessage"
+        },
+        {
+          "$ref": "#/$defs/WorldsMessage"
+        },
+        {
+          "$ref": "#/$defs/WorldOpenedMessage"
+        },
+        {
+          "$ref": "#/$defs/UpcomingMessage"
+        },
+        {
+          "$ref": "#/$defs/MemoriesMessage"
+        },
+        {
+          "$ref": "#/$defs/DeviceCallMessage"
+        },
+        {
+          "$ref": "#/$defs/ToolkitMessage"
+        },
+        {
+          "$ref": "#/$defs/AccountAuthMessage"
+        },
+        {
+          "$ref": "#/$defs/HistoryMessage"
+        },
+        {
+          "$ref": "#/$defs/LearnedMessage"
+        },
+        {
+          "$ref": "#/$defs/SkillsMessage"
+        },
+        {
+          "$ref": "#/$defs/TrackedMessage"
+        },
+        {
+          "$ref": "#/$defs/GoalsMessage"
+        },
+        {
+          "$ref": "#/$defs/EditionsMessage"
+        },
+        {
+          "$ref": "#/$defs/NotifyMessage"
+        },
+        {
+          "$ref": "#/$defs/ProfileMessage"
+        },
+        {
+          "$ref": "#/$defs/ShelfMessage"
+        },
+        {
+          "$ref": "#/$defs/CardReportMessage"
+        }
+      ],
+      "x-swift": {
+        "name": "ServerMessage",
+        "coding": "decode",
+        "unknown": "case"
+      }
+    },
+    "SyncMessage": {
+      "description": "回应 hello：lastSeq 之后的条目，加上当前状态。lastSeq 是 0（刚打开，手里没有）或者落下太多时，只给最近一页，replace 为 true。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "sync"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FeedItem"
+          }
+        },
+        "state": {
+          "$ref": "#/$defs/AgentState"
+        },
+        "replace": {
+          "type": "boolean",
+          "description": "true：items 是最近的一页，不是接在客户端手里那些后面的。客户端扔掉手里的，换成这一页（还没确认的乐观条目留着）。"
+        },
+        "hasMore": {
+          "type": "boolean",
+          "description": "items 前面还有更早的条目，往上翻时用 history 去取。只在 replace 时有意义。"
+        },
+        "flags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "description": "对这台设备生效的运行时开关（见 apps/api/src/flags.ts）：名字对开不开。按号、按比例、按这台设备报的 App 版本（hello 的 client.app）算好的，App 用得上的才发。老后端不发。"
+        }
+      },
+      "required": [
+        "type",
+        "items",
+        "state"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "sync",
+        "values": [
+          {
+            "key": "items",
+            "lossy": true
+          },
+          {
+            "key": "replace",
+            "default": false
+          },
+          {
+            "key": "hasMore",
+            "default": false
+          },
+          {
+            "key": "flags",
+            "lenient": true,
+            "default": {}
+          }
+        ]
+      }
+    },
+    "ItemMessage": {
+      "description": "新的一条。正在生成的回复先以空内容出现，随后用 delta 补字，done 收尾。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "item"
+        },
+        "item": {
+          "$ref": "#/$defs/FeedItem"
+        }
+      },
+      "required": [
+        "type",
+        "item"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "item",
+        "values": [
+          {
+            "key": "item",
+            "label": "_"
+          }
+        ]
+      }
+    },
+    "DeltaMessage": {
+      "description": "正在生成的那条追加的文字，接在最后一段后面。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "delta"
+        },
+        "itemId": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "itemId",
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "delta",
+        "values": [
+          {
+            "key": "itemId"
+          },
+          {
+            "key": "text"
+          }
+        ]
+      }
+    },
+    "DoneMessage": {
+      "description": "生成结束，带上这一条的最终内容，客户端以它为准。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "done"
+        },
+        "item": {
+          "$ref": "#/$defs/FeedItem"
+        }
+      },
+      "required": [
+        "type",
+        "item"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "done",
+        "values": [
+          {
+            "key": "item",
+            "label": "_"
+          }
+        ]
+      }
+    },
+    "RemoveMessage": {
+      "description": "撤掉一条，并结束这一轮回复。用于 Sofy 只做了事、没说话时留下的空气泡。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "remove"
+        },
+        "itemId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "itemId"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "remove",
+        "values": [
+          {
+            "key": "itemId"
+          }
+        ]
+      }
+    },
+    "StateMessage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "state"
+        },
+        "state": {
+          "$ref": "#/$defs/AgentState"
+        }
+      },
+      "required": [
+        "type",
+        "state"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "state",
+        "values": [
+          {
+            "key": "state",
+            "label": "thinking",
+            "type": "Bool",
+            "decodeWith": "decodeThinking"
+          },
+          {
+            "key": "state",
+            "label": "replying",
+            "type": "Bool",
+            "optional": true,
+            "decodeWith": "decodeReplying"
+          }
+        ]
+      }
+    },
+    "ErrorMessage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "error"
+        },
+        "code": {
+          "enum": [
+            "bad_message",
+            "model_unavailable",
+            "busy",
+            "internal"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "itemId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "code",
+        "message"
+      ],
+      "additionalProperties": false,
+      "description": "出错了。带 itemId 时表示那条正在生成的回复作废，客户端把它移除。",
+      "x-swift": {
+        "case": "error",
+        "values": [
+          {
+            "key": "code"
+          },
+          {
+            "key": "message"
+          },
+          {
+            "key": "itemId"
+          }
+        ]
+      }
+    },
+    "InviteBody": {
+      "description": "任意门：Sofy 掏出的一扇门，通往一个故事世界。点\"去看看\"时客户端发 accept_invite。去过之后这张卡就是那个世界的存档，status 写着停在哪。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "invite"
+        },
+        "inviteId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "description": "去哪，比如\"长安 · 宰相府的三句话\""
+        },
+        "reason": {
+          "type": "string",
+          "description": "为什么是现在、为什么是那里"
+        },
+        "host": {
+          "$ref": "#/$defs/HostView"
+        },
+        "purpose": {
+          "enum": [
+            "fun",
+            "reality"
+          ],
+          "x-swift": {
+            "skip": true
+          }
+        },
+        "worldId": {
+          "type": "string",
+          "description": "回到已有世界时才有"
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "description": "去过之后：停在哪、或者这一段走完了。没去过时没有"
+        }
+      },
+      "required": [
+        "type",
+        "inviteId",
+        "title",
+        "reason",
+        "host",
+        "purpose",
+        "accepted"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireInvite",
+        "case": "invite",
+        "payload": true
+      }
+    },
+    "JourneyBody": {
+      "description": "从世界回来后，现实对话里留下的旅程卡片。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "journey"
+        },
+        "worldId": {
+          "type": "string"
+        },
+        "worldTitle": {
+          "type": "string"
+        },
+        "host": {
+          "$ref": "#/$defs/HostView"
+        },
+        "episodeIndex": {
+          "type": "integer"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "ended": {
+          "type": "boolean"
+        },
+        "minutes": {
+          "type": "integer",
+          "description": "这一趟待了多少分钟"
+        }
+      },
+      "required": [
+        "type",
+        "worldId",
+        "worldTitle",
+        "host",
+        "episodeIndex",
+        "summary",
+        "ended",
+        "minutes"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireJourney",
+        "case": "journey",
+        "payload": true
+      }
+    },
+    "DraftBody": {
+      "description": "Sofy 替他写好的一段话（消息、邮件、帖子），卡片上能复制和分享，由他自己发出去。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "draft"
+        },
+        "title": {
+          "type": "string",
+          "description": "卡片标题，比如\"给房东的消息\""
+        },
+        "to": {
+          "type": "string",
+          "description": "发给谁，比如\"房东\"，可选"
+        },
+        "subject": {
+          "type": "string",
+          "description": "邮件主题，只有邮件才有"
+        },
+        "text": {
+          "type": "string",
+          "description": "正文，用他的口吻"
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireDraft",
+        "case": "draft",
+        "payload": true
+      }
+    },
+    "DocumentBody": {
+      "description": "Sofy 整理好递给他的一份资料（Markdown 文件），对话里是一张文件卡，点开全屏读，能分享出去。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "document"
+        },
+        "file": {
+          "$ref": "#/$defs/FileRef"
+        },
+        "summary": {
+          "type": "string",
+          "description": "卡片上的一句话，说这份资料是什么"
+        }
+      },
+      "required": [
+        "type",
+        "file"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "document",
+        "values": [
+          {
+            "key": "file"
+          },
+          {
+            "key": "summary"
+          }
+        ]
+      }
+    },
+    "EventBody": {
+      "description": "Sofy 列好的一个日程，点\"加进日历\"时客户端用系统的日历界面加进去，成功后发 event_added。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "event"
+        },
+        "title": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "description": "开始的绝对时间。全天的日程是他所在时区那天的零点"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time",
+          "description": "结束的绝对时间。全天的日程是最后一天的零点"
+        },
+        "allDay": {
+          "type": "boolean"
+        },
+        "timezone": {
+          "type": "string",
+          "description": "他的时区（IANA 名），全天的日程按它取日期"
+        },
+        "when": {
+          "type": "string",
+          "description": "给人看的时间，比如\"周三 15:00\"，语言跟着对话走",
+          "x-swift": {
+            "optional": true
+          }
+        },
+        "location": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "added": {
+          "type": "boolean",
+          "description": "他已经加进日历了",
+          "x-swift": {
+            "default": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "start",
+        "end",
+        "allDay",
+        "timezone",
+        "when",
+        "added"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireEvent",
+        "case": "event",
+        "payload": true
+      }
+    },
+    "PlanBody": {
+      "description": "道具·做计划：把一件事拆成几步，每步可以带时间。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "plan"
+        },
+        "title": {
+          "type": "string",
+          "description": "计划叫什么，比如\"二面前这一周\""
+        },
+        "goal": {
+          "type": "string",
+          "description": "一句话说清要达成什么"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanStep"
+          }
+        },
+        "sticker": {
+          "$ref": "#/$defs/CardSticker"
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "steps"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WirePlan",
+        "case": "plan",
+        "payload": true
+      }
+    },
+    "PlanStep": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "when": {
+          "type": "string",
+          "description": "给人看的时间，比如\"周五晚上\"，可选"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WirePlan.Step"
+      }
+    },
+    "NotesBody": {
+      "description": "道具·整理信息：把一堆零散的信息理成几条要点。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "notes"
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string",
+          "description": "一句话结论，可选"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NotePoint"
+          }
+        },
+        "sticker": {
+          "$ref": "#/$defs/CardSticker"
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "points"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireNotes",
+        "case": "notes",
+        "payload": true
+      }
+    },
+    "NotePoint": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "名目，比如\"地址\"\"预算\"，可选"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireNotes.Point"
+      }
+    },
+    "HostView": {
+      "description": "主持人：Sofy 的朋友。costume 是客户端的造型 id，没有就画通用团子。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "identity": {
+          "type": "string"
+        },
+        "costume": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "description": "十六进制颜色"
+        },
+        "outfit": {
+          "description": "Sofy 进这个世界的装扮：原版身体加一件头饰、一件道具，颜色用 color。客户端不认识的件当没有",
+          "type": "object",
+          "properties": {
+            "hat": {
+              "type": "string",
+              "enum": [
+                "futou",
+                "douli",
+                "wizard",
+                "lure"
+              ]
+            },
+            "prop": {
+              "type": "string",
+              "enum": [
+                "lantern",
+                "sword",
+                "umbrella",
+                "staff"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "x-swift": {
+            "name": "WireOutfit",
+            "topLevel": true
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "identity",
+        "costume",
+        "color"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireHost"
+      }
+    },
+    "ItemView": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "symbol"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireItemView",
+        "protocols": [
+          "Identifiable"
+        ]
+      }
+    },
+    "AttributeView": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "integer"
+        },
+        "max": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "value",
+        "max"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireAttribute",
+        "protocols": [
+          "Identifiable"
+        ]
+      }
+    },
+    "CharacterView": {
+      "description": "玩家魂穿成的那个人。",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "identity": {
+          "type": "string"
+        },
+        "personality": {
+          "type": "string",
+          "x-swift": {
+            "skip": true
+          }
+        },
+        "appearance": {
+          "type": "string",
+          "x-swift": {
+            "skip": true
+          }
+        },
+        "background": {
+          "type": "string"
+        },
+        "motivation": {
+          "type": "string",
+          "x-swift": {
+            "skip": true
+          }
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AttributeView"
+          }
+        },
+        "healthName": {
+          "type": "string"
+        },
+        "hp": {
+          "type": "integer"
+        },
+        "maxHp": {
+          "type": "integer"
+        },
+        "energyName": {
+          "type": "string"
+        },
+        "energy": {
+          "type": "integer"
+        },
+        "maxEnergy": {
+          "type": "integer"
+        },
+        "currencyName": {
+          "type": "string"
+        },
+        "money": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "string"
+        },
+        "reputation": {
+          "type": "integer"
+        },
+        "statusEffects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-swift": {
+              "name": "WireRelationship",
+              "topLevel": true
+            }
+          }
+        },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemView"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "identity",
+        "personality",
+        "appearance",
+        "background",
+        "motivation",
+        "attributes",
+        "healthName",
+        "hp",
+        "maxHp",
+        "energyName",
+        "energy",
+        "maxEnergy",
+        "currencyName",
+        "money",
+        "level",
+        "reputation",
+        "statusEffects",
+        "relationships",
+        "inventory"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireCharacter"
+      }
+    },
+    "WorldView": {
+      "description": "一个世界此刻的样子，进世界和状态变化时下发。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "creating",
+            "ready",
+            "failed"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "logline": {
+          "type": "string",
+          "x-swift": {
+            "skip": true
+          }
+        },
+        "genreId": {
+          "type": "string"
+        },
+        "genreName": {
+          "type": "string"
+        },
+        "host": {
+          "$ref": "#/$defs/HostView"
+        },
+        "scene": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        },
+        "episode": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer"
+            },
+            "phase": {
+              "enum": [
+                "setup",
+                "playing",
+                "ended"
+              ]
+            },
+            "purpose": {
+              "enum": [
+                "fun",
+                "reality"
+              ]
+            },
+            "turns": {
+              "type": "integer"
+            },
+            "targetTurns": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "index",
+            "phase",
+            "purpose",
+            "turns",
+            "targetTurns"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "skip": true
+          }
+        },
+        "character": {
+          "$ref": "#/$defs/CharacterView"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "title",
+        "logline",
+        "genreId",
+        "genreName",
+        "host",
+        "scene",
+        "time",
+        "episode"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireWorld"
+      }
+    },
+    "WorldSummary": {
+      "description": "世界页\"继续\"里的一项。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "logline": {
+          "type": "string",
+          "x-swift": {
+            "skip": true
+          }
+        },
+        "genreName": {
+          "type": "string"
+        },
+        "host": {
+          "$ref": "#/$defs/HostView"
+        },
+        "characterName": {
+          "type": "string"
+        },
+        "scene": {
+          "type": "string"
+        },
+        "episodeIndex": {
+          "type": "integer"
+        },
+        "phase": {
+          "enum": [
+            "setup",
+            "playing",
+            "ended"
+          ]
+        },
+        "lastVisitedAt": {
+          "type": "string",
+          "x-swift": {
+            "skip": true
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "logline",
+        "genreName",
+        "host",
+        "scene",
+        "episodeIndex",
+        "phase",
+        "lastVisitedAt"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireWorldSummary",
+        "protocols": [
+          "Identifiable"
+        ]
+      }
+    },
+    "CatalogEntry": {
+      "description": "世界页\"推荐\"里的一项：一个题材下的预设剧本，或者题材本身。",
+      "type": "object",
+      "properties": {
+        "genreId": {
+          "type": "string"
+        },
+        "genreName": {
+          "type": "string"
+        },
+        "presetTitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "host": {
+          "$ref": "#/$defs/HostView"
+        }
+      },
+      "required": [
+        "genreId",
+        "genreName",
+        "title",
+        "description",
+        "tags",
+        "host"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireCatalogEntry"
+      }
+    },
+    "OpenWorldRequest": {
+      "description": "开一个新世界：选了推荐里的一项，或者一句话描述想去哪。",
+      "type": "object",
+      "properties": {
+        "genreId": {
+          "type": "string"
+        },
+        "presetTitle": {
+          "type": "string"
+        },
+        "wish": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "OpenWorldRequest"
+      }
+    },
+    "ListWorldsMessage": {
+      "description": "打开世界页时要列表。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "list_worlds"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "listWorlds"
+      }
+    },
+    "OpenWorldMessage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "open_world"
+        },
+        "requestId": {
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/OpenWorldRequest"
+        }
+      },
+      "required": [
+        "type",
+        "requestId",
+        "request"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "openWorld",
+        "values": [
+          {
+            "key": "requestId"
+          },
+          {
+            "key": "request"
+          }
+        ]
+      }
+    },
+    "AcceptInviteMessage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "accept_invite"
+        },
+        "inviteId": {
+          "type": "string"
+        },
+        "requestId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "inviteId",
+        "requestId"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "acceptInvite",
+        "values": [
+          {
+            "key": "inviteId"
+          },
+          {
+            "key": "requestId"
+          }
+        ]
+      }
+    },
+    "ReturnedMessage": {
+      "description": "从世界回到现实。Sofy 留一张旅程卡片，再说一两句。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "returned"
+        },
+        "worldId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "worldId"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "returned",
+        "values": [
+          {
+            "key": "worldId"
+          }
+        ]
+      }
+    },
+    "EventAddedMessage": {
+      "description": "他把一张日程卡加进了手机日历。服务端把卡片标成已添加，推给所有设备。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "event_added"
+        },
+        "itemId": {
+          "type": "string",
+          "description": "日程卡那一条的 id"
+        }
+      },
+      "required": [
+        "type",
+        "itemId"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "eventAdded",
+        "values": [
+          {
+            "key": "itemId"
+          }
+        ]
+      }
+    },
+    "StopMessage": {
+      "description": "他点了停止：Sofy 正在说的这一句停下，已经说出来的留着。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "stop"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "stop"
+      }
+    },
+    "RetryMessage": {
+      "description": "上一句没回上来，他点了重试：按现在的对话重新回一遍。最后一条不是他说的话时忽略。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "retry"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "retry"
+      }
+    },
+    "PushTokenMessage": {
+      "description": "这台设备的推送 token。Sofy 主动找他、他又没开着 App 时，用它发推送。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "push_token"
+        },
+        "token": {
+          "type": "string",
+          "description": "APNs 设备 token，十六进制"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "sandbox",
+            "production"
+          ],
+          "description": "调试包是 sandbox，TestFlight 和正式包是 production"
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "ios",
+            "macos"
+          ],
+          "description": "哪种设备。没报就是 ios（老版本 App）。一个人可以有好几台，Sofy 主动找他时只推一台：他刚在 Mac 前就推 Mac，不然推手机"
+        }
+      },
+      "required": [
+        "type",
+        "token",
+        "environment"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "pushToken",
+        "values": [
+          {
+            "key": "token"
+          },
+          {
+            "key": "environment"
+          },
+          {
+            "key": "platform",
+            "value": "ClientMessage.platform"
+          }
+        ]
+      }
+    },
+    "PushRegisterMessage": {
+      "description": "苹果以外的推送：安卓用 FCM，浏览器用 Web Push。每次连上都报一次。苹果的推送还是 push_token。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "push_register"
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "fcm",
+            "webpush"
+          ],
+          "description": "fcm：token 是 FCM 的注册 token；webpush：token 是浏览器给的推送地址（endpoint），keys 是这个订阅的公钥和 auth"
+        },
+        "platform": {
+          "$ref": "#/$defs/DevicePlatform"
+        },
+        "token": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "object",
+          "properties": {
+            "p256dh": {
+              "type": "string",
+              "description": "base64url"
+            },
+            "auth": {
+              "type": "string",
+              "description": "base64url"
+            }
+          },
+          "required": [
+            "p256dh",
+            "auth"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "type",
+        "channel",
+        "platform",
+        "token"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "iPhone 用 push_token（FCM 和网页推送才用这个）"
+      }
+    },
+    "NotificationsMessage": {
+      "description": "他在这台设备上关掉或打开了 Sofy 的通知。关掉：服务端忘掉这台的推送 token（带了 token 就忘那个，没带就忘这条连接报过的），这条连接也不再弹 notify；打开：这条连接又能弹，推送 token 照常用 push_token、push_register 报。设备自己记住他的选择：关着的时候连上不报推送 token，hello 的 features 里也不报 notify。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "notifications"
+        },
+        "on": {
+          "type": "boolean"
+        },
+        "token": {
+          "type": "string",
+          "description": "关掉时要忘的推送 token 或推送地址。这条连接没报过（比如权限是在两次打开之间被关掉的），就带上上次报的那个。"
+        }
+      },
+      "required": [
+        "type",
+        "on"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "notifications",
+        "values": [
+          {
+            "key": "on"
+          },
+          {
+            "key": "token"
+          }
+        ]
+      }
+    },
+    "SetProfileMessage": {
+      "description": "他改了自己的名字、头像，或者给 Sofy 起的名字（每台设备看到的一样）。只带改了的那几样；改完服务端把 profile 发给他连着的每一台设备。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "set_profile"
+        },
+        "name": {
+          "type": "string",
+          "description": "他的名字，主控台的标题。最多 16 个字；空串是清掉"
+        },
+        "sofyName": {
+          "type": "string",
+          "description": "他给 Sofy 起的名字。最多 16 个字；空串是换回 Sofy"
+        },
+        "avatar": {
+          "type": "object",
+          "description": "换头像：preset 是挑的默认头像（person-3、animal-5）；photo 是相册里挑的照片，裁成正方形、边长不超过 512 的 JPEG，base64。两样都不带是换回素净的人形",
+          "properties": {
+            "preset": {
+              "type": "string"
+            },
+            "photo": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "x-swift": {
+            "name": "OutgoingAvatar",
+            "topLevel": true,
+            "doc": "set_profile 里换的头像：preset 是挑的默认头像，photo 是相册里挑的照片（正方形、边长 512 以内的 JPEG，base64）。两样都不带是换回素净的人形。"
+          }
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "setProfile",
+        "values": [
+          {
+            "key": "name"
+          },
+          {
+            "key": "sofyName"
+          },
+          {
+            "key": "avatar"
+          }
+        ]
+      }
+    },
+    "WorldsMessage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "worlds"
+        },
+        "worlds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorldSummary"
+          }
+        },
+        "catalog": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CatalogEntry"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "worlds",
+        "catalog"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "worlds",
+        "values": [
+          {
+            "key": "worlds"
+          },
+          {
+            "key": "catalog"
+          }
+        ]
+      }
+    },
+    "WorldOpenedMessage": {
+      "description": "世界开好了（或者开始生成了），客户端去连它。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "world_opened"
+        },
+        "requestId": {
+          "type": "string"
+        },
+        "worldId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "requestId",
+        "worldId"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "worldOpened",
+        "values": [
+          {
+            "key": "requestId"
+          },
+          {
+            "key": "worldId"
+          }
+        ]
+      }
+    },
+    "WorldClientMessage": {
+      "description": "连到 WorldAgent 的那条 WebSocket 上，客户端发的消息。",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/HelloMessage"
+        },
+        {
+          "$ref": "#/$defs/SayMessage"
+        },
+        {
+          "$ref": "#/$defs/ChooseMessage"
+        }
+      ],
+      "x-swift": {
+        "skip": "世界那条连接也用 ClientMessage 发"
+      }
+    },
+    "WorldServerMessage": {
+      "description": "WorldAgent 发给客户端的消息。",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/WorldSyncMessage"
+        },
+        {
+          "$ref": "#/$defs/ItemMessage"
+        },
+        {
+          "$ref": "#/$defs/DeltaMessage"
+        },
+        {
+          "$ref": "#/$defs/DoneMessage"
+        },
+        {
+          "$ref": "#/$defs/RemoveMessage"
+        },
+        {
+          "$ref": "#/$defs/ErrorMessage"
+        },
+        {
+          "$ref": "#/$defs/WorldStateMessage"
+        },
+        {
+          "$ref": "#/$defs/ActivityMessage"
+        }
+      ],
+      "x-swift": {
+        "name": "WorldServerMessage",
+        "coding": "decode",
+        "unknown": "case"
+      }
+    },
+    "WorldSyncMessage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "sync"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FeedItem"
+          }
+        },
+        "world": {
+          "$ref": "#/$defs/WorldView"
+        }
+      },
+      "required": [
+        "type",
+        "items",
+        "world"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "sync",
+        "values": [
+          {
+            "key": "items",
+            "lossy": true
+          },
+          {
+            "key": "world"
+          }
+        ]
+      }
+    },
+    "WorldStateMessage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "world"
+        },
+        "world": {
+          "$ref": "#/$defs/WorldView"
+        }
+      },
+      "required": [
+        "type",
+        "world"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "world",
+        "values": [
+          {
+            "key": "world",
+            "label": "_"
+          }
+        ]
+      }
+    },
+    "ActivityMessage": {
+      "description": "顶部胶囊展开一条动态，seconds 后收回。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "activity"
+        },
+        "kind": {
+          "enum": [
+            "status",
+            "event",
+            "place"
+          ]
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "seconds": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "kind",
+        "symbol",
+        "text",
+        "seconds"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "activity",
+        "values": [
+          {
+            "key": "kind"
+          },
+          {
+            "key": "symbol"
+          },
+          {
+            "key": "text"
+          },
+          {
+            "key": "seconds",
+            "type": "Double"
+          }
+        ]
+      }
+    },
+    "ListUpcomingMessage": {
+      "description": "打开\"接下来\"时要还没到点的提醒。日程、计划在对话流里，客户端自己有。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "list_upcoming"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "listUpcoming"
+      }
+    },
+    "UpcomingMessage": {
+      "description": "还没到点的提醒，按时间先后。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "upcoming"
+        },
+        "reminders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReminderView"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "reminders"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "upcoming",
+        "values": [
+          {
+            "key": "reminders",
+            "label": "_"
+          }
+        ]
+      }
+    },
+    "ReminderView": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "到点的绝对时间"
+        },
+        "text": {
+          "type": "string"
+        },
+        "repeat": {
+          "type": "string",
+          "description": "重复的提醒（到点说一句的技能）：多久一次，不带钟点，比如「每个工作日」「每周一、三」",
+          "x-swift": {
+            "field": "repeats"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireReminder",
+        "protocols": [
+          "Identifiable"
+        ]
+      }
+    },
+    "ListMemoriesMessage": {
+      "description": "打开本子\"记得的\"一页时要 Sofy 记得的事。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "list_memories"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "listMemories"
+      }
+    },
+    "MemoriesMessage": {
+      "description": "记忆页：Sofy 对他的了解（关于他的事实和他生活里正在进行的事），按类分好；每类有一段 Sofy 写的概述。偏好另走 learned。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "memories"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MemoryView"
+          }
+        },
+        "sections": {
+          "type": "array",
+          "description": "有内容的几类，按显示顺序排。",
+          "items": {
+            "$ref": "#/$defs/MemorySectionView"
+          }
+        },
+        "people": {
+          "type": "array",
+          "description": "Sofy 记得的他身边的人：名字、别名、和他的关系。长期页按人分组、点开一个人的那一页用。",
+          "items": {
+            "$ref": "#/$defs/PersonView"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "items"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "memories",
+        "values": [
+          {
+            "key": "items",
+            "label": "_"
+          },
+          {
+            "key": "sections",
+            "default": []
+          },
+          {
+            "key": "people",
+            "default": []
+          }
+        ]
+      }
+    },
+    "MemoryView": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "situation",
+            "fact",
+            "preference",
+            "commitment",
+            "event"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "x-swift": {
+            "var": true
+          }
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time",
+          "x-swift": {
+            "optional": true
+          }
+        },
+        "section": {
+          "$ref": "#/$defs/MemorySectionId"
+        },
+        "personId": {
+          "type": "integer",
+          "description": "这一条说的是他身边的哪个人（见 memories 的 people）；说他自己的没有这个字段"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "text",
+        "observedAt"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireMemory",
+        "protocols": [
+          "Identifiable"
+        ]
+      }
+    },
+    "PersonView": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "description": "别的叫法，比如「女儿」「闺女」",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relation": {
+          "type": "string",
+          "description": "和他的关系，比如 女儿、妈妈、同事"
+        },
+        "circle": {
+          "type": "string",
+          "description": "Sofy 把这个人归在哪一类，比如 家人、同事、学生；主控台按它给人分组"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WirePerson",
+        "protocols": [
+          "Identifiable",
+          "Hashable"
+        ]
+      }
+    },
+    "MemorySectionId": {
+      "description": "记忆页的几类：你这个人、工作和学习、生活和健康、喜欢的东西、身边的人。",
+      "enum": [
+        "about",
+        "work",
+        "life",
+        "interests",
+        "people"
+      ],
+      "x-swift": {
+        "type": "String"
+      }
+    },
+    "MemorySectionView": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/MemorySectionId"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Sofy 写的一段话，把这一类合起来讲他是什么样的人。还没写好时没有这个字段。"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireMemorySection",
+        "protocols": [
+          "Identifiable"
+        ]
+      }
+    },
+    "CardBody": {
+      "description": "AUI 卡片：Sofy 递给他的一件事。只能用这里列出的贴纸、内容块和动作来拼，样式和折叠由客户端按设计规范决定。完整规范",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "card"
+        },
+        "key": {
+          "type": "string",
+          "description": "可选。同一个 key 再发一次就是更新这张卡（比如计划勾掉一步），客户端按 key 只留最新的一张",
+          "x-swift": {
+            "var": true
+          }
+        },
+        "size": {
+          "enum": [
+            "card",
+            "tile"
+          ],
+          "description": "card 卡片（默认）；tile 方块，只有贴纸、名字和一行详情。大卡只由系统给世界用，不在这里",
+          "x-swift": {
+            "name": "Size",
+            "lenient": true,
+            "default": "card"
+          }
+        },
+        "title": {
+          "type": "string",
+          "description": "结论，最多两行，建议不超过 16 字",
+          "x-swift": {
+            "var": true
+          }
+        },
+        "detail": {
+          "type": "string",
+          "description": "在哪、什么时候、为什么，最多两行，建议不超过 40 字",
+          "x-swift": {
+            "var": true,
+            "fallback": "subtitle"
+          }
+        },
+        "sticker": {
+          "$ref": "#/$defs/CardSticker",
+          "x-swift": {
+            "lenient": true
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CardBlock"
+          },
+          "description": "最多 3 块；每块最多 20 项，卡片上按规范折叠，点开详情页看全部",
+          "x-swift": {
+            "lossy": true,
+            "lenient": true,
+            "default": []
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CardAction"
+          },
+          "description": "最多 2 个，最多一个 primary",
+          "x-swift": {
+            "lossy": true,
+            "lenient": true,
+            "default": []
+          }
+        },
+        "shelf": {
+          "enum": [
+            "now",
+            "memory",
+            "tools"
+          ],
+          "description": "除了对话，还放到主控台哪一页。不给就只在对话里",
+          "x-swift": {
+            "name": "Shelf",
+            "decodeWith": "decodeShelf"
+          }
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "这件事发生的时间。近期按它分成今天、明天、之后，并排序",
+          "x-swift": {
+            "lenient": true
+          }
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "description": "重要程度，1 最重要。rank 3 在近期里折进一行一件的列表",
+          "x-swift": {
+            "lenient": true
+          }
+        },
+        "keepUntil": {
+          "type": "string",
+          "format": "date-time",
+          "description": "在主控台留到什么时候，过了就只留在对话里。放在主控台的卡由服务端补上：有时间的事过了那天就收，没时间的 7 天没动静就收",
+          "x-swift": {
+            "lenient": true
+          }
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "这张卡最后一次新建或更新的时间，主控台上写「几点更新」",
+          "x-swift": {
+            "lenient": true
+          }
+        },
+        "hubOnly": {
+          "type": "boolean",
+          "description": "Sofy 在后台自己写的卡：只放主控台，不在对话里出现",
+          "x-swift": {
+            "lenient": true,
+            "default": false
+          }
+        },
+        "object": {
+          "description": "卡上那件黏土物件：name 是物件表里的名字（小写英文，比如 moon、trophy），hint 是中文说法帮着认。App 按名字去物件表取描述、用代码渲染；取不到就不放。",
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "hint": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "name": "CardObject",
+            "decodeWith": "decodeObject"
+          }
+        },
+        "layout": {
+          "description": "卡面的版式：Sofy 写这张卡的同一次生成里顺手挑的卡片 skill 模板和空位，App 的卡片容器用同一个引擎画成卡面（和 page 卡同一套）。没有就按 blocks 画固定样式。整个对象原样交给引擎（Sofy.clean），assets 由 App 当作 page 卡的 assets 交进去。",
+          "type": "object",
+          "properties": {
+            "t": {
+              "type": "string"
+            },
+            "kind": {
+              "description": "卡面的类型色：study、move、rest、life、done，没有时引擎用模板例子的颜色",
+              "type": "string"
+            },
+            "object": {
+              "description": "卡角的物件，App 的 CardAssets/obj 里有图的那些名字",
+              "type": "string"
+            },
+            "slots": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "assets": {
+              "type": "array",
+              "description": "空位里讲到的真东西取回来的图，和 page 卡的 assets 一样，引擎按 key（find|q）认",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "required": [
+            "t",
+            "slots"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "type": "JSONValue",
+            "lenient": true
+          }
+        },
+        "compose": {
+          "description": "近期卡面：一期编好以后模型把每张卡拆成信息块，后端按用途排成排版描述（apps/api/src/domains/shelf/cards/arrange.ts）；卡的内容变了只重排这一张。layout 是排版描述（纸、大小、积木、贴纸，还有 assets：这张卡取到的图，每张 key、name、kind、src、ratio，网页的另带可选的 icon，是方的站点图标，一期的行里用它、封面用 src），at 是排的时候；卡的 updatedAt 比 at 新就是过期的，App 先画规则卡面。",
+          "type": "object",
+          "properties": {
+            "layout": {
+              "description": "排版描述。可能带样子信封：form 是 forms.json 里的样子编号，App 有这个样子就照信封画，没有照 blocks 画。",
+              "type": "object",
+              "properties": {
+                "form": {
+                  "type": "string",
+                  "description": "样子编号（forms.json 的 id，比如 2.1.1）。"
+                },
+                "background": {
+                  "type": "string",
+                  "enum": [
+                    "black",
+                    "white",
+                    "blue",
+                    "red",
+                    "photo"
+                  ],
+                  "description": "底：四色之一，photo 是 data.image 做底。"
+                },
+                "title": {
+                  "type": "object",
+                  "properties": {
+                    "style": {
+                      "type": "string",
+                      "enum": [
+                        "big",
+                        "small",
+                        "hidden"
+                      ]
+                    },
+                    "lead": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "style"
+                  ],
+                  "additionalProperties": true
+                },
+                "label": {
+                  "type": "string",
+                  "description": "左下角：为什么今天给你看。"
+                },
+                "corner": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "button",
+                        "sticker"
+                      ]
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "object": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": true
+                },
+                "data": {
+                  "type": "object",
+                  "description": "这个样子的字段，照 forms.json 的 fields。",
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "layout",
+            "at"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "type": "JSONValue",
+            "decodeWith": "decodeCompose"
+          }
+        },
+        "report": {
+          "type": "boolean",
+          "description": "点开有一篇详情报告：后端按这张卡的用途定，外面发生的事（know）、替他挑（decide）、留着看的东西（keep）才写；到点要做的事（do）和他自己的数（track）点开是卡面没放下的内容块，不写报告。",
+          "x-swift": {
+            "lenient": true,
+            "default": false
+          }
+        },
+        "group": {
+          "type": "string",
+          "description": "同一轮连着出的几张卡：同一个值、在对话里挨着的卡，客户端排成能左右滑的一组，每张还是完整的一张卡。只出一张时也有，客户端照单张画。",
+          "x-swift": {
+            "lenient": true
+          }
+        },
+        "face": {
+          "description": "卡面原料：写卡时模型交的内容，后端按它排卡面（compose）。job 他拿这张卡做什么，kind 类型色，其余是卡面上的信息（两方、前后、一个数、清单……），finds 讲到的真东西，assets 取到的图。App 不直接读它，画 compose。",
+          "type": "object",
+          "properties": {
+            "job": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "job",
+            "kind"
+          ],
+          "additionalProperties": true,
+          "x-swift": {
+            "skip": true
+          }
+        },
+        "event": {
+          "$ref": "#/$defs/CardEvent",
+          "x-swift": {
+            "lenient": true
+          }
+        },
+        "remind": {
+          "description": "到点在他手机上弹一条本机通知，不用推送服务。只由系统给在追的事用：约好的下一次",
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "text": {
+              "type": "string",
+              "description": "通知里 Sofy 说的那句话"
+            }
+          },
+          "required": [
+            "at",
+            "text"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "lenient": true,
+            "name": "Remind"
+          }
+        },
+        "kind": {
+          "type": "string",
+          "description": "第一版字段，已废弃，只为读旧数据",
+          "x-swift": {
+            "skip": true
+          }
+        },
+        "meta": {
+          "type": "string",
+          "description": "第一版字段，已废弃，只为读旧数据",
+          "x-swift": {
+            "skip": true
+          }
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "第一版字段，已废弃，读到时当 detail",
+          "x-swift": {
+            "skip": true
+          }
+        }
+      },
+      "required": [
+        "type",
+        "title"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireCard",
+        "case": "card",
+        "payload": true,
+        "extra": [
+          {
+            "name": "composedAt",
+            "type": "Date?",
+            "decodeWith": "decodeComposedAt",
+            "doc": "compose 里排卡面的时间。"
+          }
+        ]
+      }
+    },
+    "CardSticker": {
+      "description": "卡片右上角的贴纸：那件事本身的样子，只留大形状。每张卡最多一张。",
+      "oneOf": [
+        {
+          "description": "一页撕下来的日历",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "calendar"
+            },
+            "date": {
+              "type": "string",
+              "format": "date",
+              "description": "哪一天，YYYY-MM-DD"
+            }
+          },
+          "required": [
+            "kind",
+            "date"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "calendar",
+            "values": [
+              {
+                "key": "date"
+              }
+            ]
+          }
+        },
+        {
+          "description": "黄色便利贴",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "note"
+            },
+            "text": {
+              "type": "string",
+              "description": "一个数或一两个字，比如 9°"
+            },
+            "caption": {
+              "type": "string",
+              "description": "第一版字段，已废弃"
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "note",
+            "values": [
+              {
+                "key": "text"
+              }
+            ]
+          }
+        },
+        {
+          "description": "吊牌",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "ticket"
+            },
+            "code": {
+              "type": "string",
+              "description": "号码，不超过 8 位"
+            },
+            "label": {
+              "type": "string",
+              "description": "第一版字段，已废弃"
+            }
+          },
+          "required": [
+            "kind",
+            "code"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "ticket",
+            "values": [
+              {
+                "key": "code"
+              }
+            ]
+          }
+        },
+        {
+          "description": "一只钟",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "clock"
+            },
+            "time": {
+              "type": "string",
+              "description": "HH:mm"
+            }
+          },
+          "required": [
+            "kind",
+            "time"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "clock",
+            "values": [
+              {
+                "key": "time"
+              }
+            ]
+          }
+        },
+        {
+          "description": "一页文件",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "doc"
+            },
+            "title": {
+              "type": "string",
+              "description": "文件上的字，两个字最好，比如 合同"
+            }
+          },
+          "required": [
+            "kind",
+            "title"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "doc",
+            "values": [
+              {
+                "key": "title"
+              }
+            ]
+          }
+        },
+        {
+          "description": "勾选清单",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "checklist"
+            },
+            "done": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "kind",
+            "done",
+            "total"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "checklist",
+            "values": [
+              {
+                "key": "done"
+              },
+              {
+                "key": "total"
+              }
+            ]
+          }
+        },
+        {
+          "description": "拍立得",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "photo"
+            },
+            "symbol": {
+              "type": "string",
+              "description": "SF Symbols 名"
+            },
+            "caption": {
+              "type": "string",
+              "description": "第一版字段，已废弃"
+            }
+          },
+          "required": [
+            "kind",
+            "symbol"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "photo",
+            "values": [
+              {
+                "key": "symbol"
+              }
+            ]
+          }
+        },
+        {
+          "description": "圆徽章",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "badge"
+            },
+            "symbol": {
+              "type": "string",
+              "description": "SF Symbols 名"
+            },
+            "tone": {
+              "enum": [
+                "ink",
+                "red",
+                "night"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "symbol",
+            "tone"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "badge",
+            "values": [
+              {
+                "key": "symbol"
+              },
+              {
+                "key": "tone"
+              }
+            ]
+          }
+        },
+        {
+          "description": "朱红印章",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "stamp"
+            },
+            "text": {
+              "type": "string",
+              "description": "2 到 3 个字"
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "stamp",
+            "values": [
+              {
+                "key": "text"
+              }
+            ]
+          }
+        }
+      ],
+      "x-swift": {
+        "name": "WireSticker"
+      }
+    },
+    "CardBlock": {
+      "description": "卡片里标题下面的内容块。",
+      "oneOf": [
+        {
+          "description": "一段话，卡片上最多 4 行",
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "text"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "text",
+            "values": [
+              {
+                "key": "text",
+                "label": "_"
+              }
+            ]
+          }
+        },
+        {
+          "description": "时间行，卡片上最多 4 行",
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "rows"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "time": {
+                    "type": "string",
+                    "description": "HH:mm，或 周六、27 日 这类短时间"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "detail": {
+                    "type": "string",
+                    "description": "一行详情，可选"
+                  }
+                },
+                "required": [
+                  "time",
+                  "title"
+                ],
+                "additionalProperties": false,
+                "x-swift": {
+                  "name": "Row"
+                }
+              }
+            }
+          },
+          "required": [
+            "type",
+            "rows"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "rows",
+            "values": [
+              {
+                "key": "rows",
+                "label": "_"
+              }
+            ]
+          }
+        },
+        {
+          "description": "列表，卡片上最多 4 条",
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "list"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "detail": {
+                    "type": "string",
+                    "description": "一行详情，可选"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "这一条配的图：卡上取到的图里同名的那张（点开的详情每条配一张小图）"
+                  }
+                },
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false,
+                "x-swift": {
+                  "name": "ListItem"
+                }
+              }
+            }
+          },
+          "required": [
+            "type",
+            "items"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "list",
+            "values": [
+              {
+                "key": "items",
+                "label": "_"
+              }
+            ]
+          }
+        },
+        {
+          "description": "步骤，做完的合成一行，接着显示没做的前 3 步",
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "steps"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "detail": {
+                    "type": "string",
+                    "description": "一行详情，可选",
+                    "x-swift": {
+                      "fallback": "when"
+                    }
+                  },
+                  "when": {
+                    "type": "string",
+                    "description": "第一版字段，读到时当 detail",
+                    "x-swift": {
+                      "skip": true
+                    }
+                  },
+                  "done": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false,
+                "x-swift": {
+                  "name": "Step"
+                }
+              }
+            }
+          },
+          "required": [
+            "type",
+            "items"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "steps",
+            "values": [
+              {
+                "key": "items",
+                "label": "_"
+              }
+            ]
+          }
+        },
+        {
+          "description": "事实，最多 5 行",
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "facts"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "description": "名目，不超过 4 字"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "additionalProperties": false,
+                "x-swift": {
+                  "name": "Fact"
+                }
+              }
+            }
+          },
+          "required": [
+            "type",
+            "rows"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "facts",
+            "values": [
+              {
+                "key": "rows",
+                "label": "_"
+              }
+            ]
+          }
+        },
+        {
+          "description": "一个大数字",
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "figure"
+            },
+            "value": {
+              "type": "string"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "caption": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "figure",
+            "values": [
+              {
+                "key": "value"
+              },
+              {
+                "key": "unit"
+              },
+              {
+                "key": "caption"
+              }
+            ]
+          }
+        },
+        {
+          "description": "别人的原话",
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "quote"
+            },
+            "who": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "who",
+            "text"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "quote",
+            "values": [
+              {
+                "key": "who"
+              },
+              {
+                "key": "text"
+              }
+            ]
+          }
+        },
+        {
+          "description": "第一版的时间行，已废弃，读到时当 rows",
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "times"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "time": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "detail": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "time",
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "rows"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "alias": "rows"
+          }
+        },
+        {
+          "description": "几本书：封面、作者、评分、页数，每本一个「选这本」。卡片上最多 3 本",
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "books"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "author": {
+                    "type": "string"
+                  },
+                  "cover": {
+                    "type": "string",
+                    "description": "封面图：https 链接，或相对后端地址的路径，比如 covers/s33828853.jpg"
+                  },
+                  "rating": {
+                    "type": "number",
+                    "description": "豆瓣评分，满分 10"
+                  },
+                  "ratingCount": {
+                    "type": "integer",
+                    "description": "多少人评过"
+                  },
+                  "pages": {
+                    "type": "integer"
+                  },
+                  "minutes": {
+                    "type": "integer",
+                    "description": "估计读完要多少分钟"
+                  },
+                  "year": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "为什么推荐给他，一两句"
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "豆瓣页面"
+                  }
+                },
+                "required": [
+                  "title"
+                ],
+                "additionalProperties": false,
+                "x-swift": {
+                  "name": "Book"
+                }
+              }
+            }
+          },
+          "required": [
+            "type",
+            "items"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "case": "books",
+            "values": [
+              {
+                "key": "items",
+                "label": "_"
+              }
+            ]
+          }
+        },
+        {
+          "description": "在追的事：倒计时、时间走了多少、约好的下一次、现在到哪了、卡在哪。只由系统给在追的事用",
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "goal"
+            },
+            "daysLeft": {
+              "type": "integer",
+              "description": "离截止还有几天，0 是今天，负数是已经过了"
+            },
+            "deadline": {
+              "type": "string",
+              "description": "截止那天给人看的说法，比如 12月6日 周六"
+            },
+            "elapsed": {
+              "type": "number",
+              "description": "从记下到截止，时间已经走了多少，0 到 1"
+            },
+            "next": {
+              "type": "object",
+              "properties": {
+                "when": {
+                  "type": "string",
+                  "description": "给人看的时间，比如 明晚 8:00"
+                },
+                "what": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "when"
+              ],
+              "additionalProperties": false,
+              "x-swift": {
+                "name": "Next"
+              }
+            },
+            "level": {
+              "type": "string",
+              "description": "现在到哪了"
+            },
+            "sticking": {
+              "type": "string",
+              "description": "卡在哪"
+            },
+            "who": {
+              "type": "string",
+              "description": "这件事是谁的：他替别人在追（孩子、家人、伴侣、学生）时写那个人的名字，和记忆里那个人的名字一致；他自己的事没有这个字段"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "name": "Goal",
+            "case": "goal",
+            "payload": true
+          }
+        }
+      ],
+      "x-swift": {
+        "name": "WireCardBlock"
+      }
+    },
+    "CardAction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "x-swift": {
+            "var": true
+          }
+        },
+        "title": {
+          "type": "string",
+          "description": "按钮上的字，不超过 6 字",
+          "x-swift": {
+            "var": true
+          }
+        },
+        "style": {
+          "enum": [
+            "primary",
+            "secondary"
+          ],
+          "description": "一张卡最多一个 primary，墨色实心",
+          "x-swift": {
+            "field": "primary",
+            "equals": "primary",
+            "default": false
+          }
+        },
+        "do": {
+          "enum": [
+            "reply",
+            "open",
+            "copy",
+            "calendar",
+            "world"
+          ],
+          "description": "reply：当作他说了 value（不给就说 title）；open：打开 value 里的链接；copy：复制 value；calendar：把卡片的 event 放进系统日历；world：打开 value 指的世界",
+          "x-swift": {
+            "field": "verb",
+            "name": "Verb",
+            "var": true
+          }
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "style",
+        "do"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireCardAction",
+        "protocols": [
+          "Identifiable"
+        ]
+      }
+    },
+    "CardEvent": {
+      "description": "卡片上可以加进系统日历的日程。按钮 do: calendar 用它，加好之后客户端发 event_added",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "description": "开始的绝对时间。全天的是他所在时区那天的零点"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "allDay": {
+          "type": "boolean"
+        },
+        "timezone": {
+          "type": "string",
+          "description": "他的时区（IANA 名）"
+        },
+        "location": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "added": {
+          "type": "boolean",
+          "description": "他已经加进日历了"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "写进他手机日历的那条日程的标识，取消时用它删掉。"
+        }
+      },
+      "required": [
+        "title",
+        "start",
+        "end",
+        "allDay",
+        "timezone",
+        "added"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "type": "WireEvent"
+      }
+    },
+    "DeviceResultMessage": {
+      "description": "手机执行完一个工具，把结果交回来。没做成时 error 写原因：permission_denied、unsupported、failed。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "device_result"
+        },
+        "callId": {
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "error": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string",
+          "description": "做成时手机交回来的东西，比如写进日历的那条日程的标识，以后改、删用它。"
+        }
+      },
+      "required": [
+        "type",
+        "callId",
+        "ok"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "deviceResult",
+        "values": [
+          {
+            "key": "callId"
+          },
+          {
+            "key": "ok"
+          },
+          {
+            "key": "error"
+          },
+          {
+            "key": "detail"
+          }
+        ]
+      }
+    },
+    "DeviceCallMessage": {
+      "description": "请这台手机执行一个工具（日历这类只有手机能做的事），执行完回 device_result。input 的形状由工具决定：calendar.add_event 是一个日程（title、start、end、allDay、timezone、location、notes）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "device_call"
+        },
+        "callId": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "input": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "callId",
+        "tool",
+        "input"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "deviceCall",
+        "values": [
+          {
+            "key": "input",
+            "label": "_",
+            "type": "DeviceCall",
+            "decodeWith": "decodeDeviceCall"
+          }
+        ]
+      }
+    },
+    "NotifyMessage": {
+      "description": "给开着但没在看的电脑版（缩在托盘里，报了 notify）：自己弹一条系统通知，代替推送。点开时打开 open 指的地方（和推送里的 open 一样）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "notify"
+        },
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "open": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "body"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "只发给报了 notify 的新客户端（网页、安卓、Windows），iPhone、Mac 收不到"
+      }
+    },
+    "ListToolsMessage": {
+      "description": "打开主控台的工具页时要能力目录。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "list_tools"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "listTools"
+      }
+    },
+    "SetToolMessage": {
+      "description": "添加或移除一项能力。服务端存下来，回一条 toolkit。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "set_tool"
+        },
+        "id": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "enabled"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "setTool",
+        "values": [
+          {
+            "key": "id"
+          },
+          {
+            "key": "enabled"
+          }
+        ]
+      }
+    },
+    "AccountAuthMessage": {
+      "description": "他点了连接一个要登录账号的插件（Notion、滴答清单）：url 是对方的登录授权页，App 用系统登录窗口打开，登录完跳回 sofy://connected?connector=<id>&ok=1|0；连不了时给 error（按他的界面语言写好的一句）。连上以后服务端照常发 toolkit。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "account_auth"
+        },
+        "connector": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "connector"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "accountAuth",
+        "values": [
+          {
+            "key": "connector"
+          },
+          {
+            "key": "url",
+            "type": "URL"
+          },
+          {
+            "key": "error"
+          }
+        ]
+      }
+    },
+    "ToolkitMessage": {
+      "description": "能力目录：Sofy 能接上的每一项能力，以及他开了哪些。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "toolkit"
+        },
+        "connectors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConnectorView"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "connectors"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "toolkit",
+        "values": [
+          {
+            "key": "connectors",
+            "label": "_"
+          }
+        ]
+      }
+    },
+    "ConnectorView": {
+      "description": "一个插件（连接器）：要连接或授权的外部能力，像 MCP。以后加新的插件只加目录，不改页面。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "blurb": {
+          "type": "string",
+          "description": "一句话说它能帮你做什么。"
+        },
+        "by": {
+          "type": "string",
+          "description": "谁提供的，比如 DeepSeek、iPhone。"
+        },
+        "symbol": {
+          "type": "string",
+          "description": "SF Symbol 名。"
+        },
+        "object": {
+          "type": "string",
+          "description": "工具页上画的黏土物件名（App 的 ClayObject）。App 认不出这个名字时按插件 id 和名字自己挑。",
+          "x-swift": {
+            "field": "objectName"
+          }
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "它能做的几件事，一条一句。"
+        },
+        "privacy": {
+          "type": "string",
+          "description": "它会碰到你的什么、碰不到什么。"
+        },
+        "status": {
+          "enum": [
+            "on",
+            "off",
+            "builtin",
+            "soon"
+          ],
+          "description": "on 已打开；off 没打开；soon 还没做好；builtin Sofy 自带、一直开着，不用连也断不开（节假日、资料库、词典）。要授权的，on 了还要看手机或账号连没连上。",
+          "x-swift": {
+            "name": "Status",
+            "var": true
+          }
+        },
+        "permission": {
+          "enum": [
+            "calendar",
+            "location"
+          ],
+          "description": "要手机授权的：手机自己查授权状态。"
+        },
+        "via": {
+          "enum": [
+            "service",
+            "device",
+            "account",
+            "link"
+          ],
+          "description": "怎么连：service 开了就能用（Sofy 接好的服务，比如联网搜索）；device 要手机系统授权；account 要登录对方的账号（OAuth，比如飞书，背后是远程 MCP）。link 配一台设备（手表），设备拿一个设备令牌把数据推上来，比如健康数据。",
+          "x-swift": {
+            "optional": true
+          }
+        },
+        "group": {
+          "enum": [
+            "time",
+            "lookup",
+            "around",
+            "accounts"
+          ],
+          "description": "按管什么分组：time 时间和安排，lookup 查资料，around 身体和身边，accounts 你的账号。工具页和插件市场按目录的先后分组排。"
+        },
+        "groupTitle": {
+          "type": "string",
+          "description": "这一组的名字，跟着手机的语言。"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "blurb",
+        "by",
+        "symbol",
+        "abilities",
+        "status",
+        "via"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireConnector",
+        "protocols": [
+          "Hashable",
+          "Identifiable"
+        ],
+        "order": [
+          "id",
+          "title",
+          "blurb",
+          "by",
+          "symbol",
+          "abilities",
+          "privacy",
+          "status",
+          "permission",
+          "via",
+          "group",
+          "groupTitle",
+          "objectName"
+        ]
+      }
+    },
+    "ScanLine": {
+      "description": "手机本机识出来的一行字。box 是这行字在照片上的位置：[x, y, 宽, 高]，都按照片宽高归一化到 0–1，原点在左上角。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "box": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "box"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "Scan/ScanWire.swift 手写：只在 iPhone 编，和识别出来的本机字段绑在一起"
+      }
+    },
+    "ScanRequest": {
+      "description": "POST /scan：拍完照，手机先用本机识字，把文字行发上来。不走聊天，回来的是一个能直接操作的界面。",
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ScanLine"
+          }
+        },
+        "locale": {
+          "type": "string",
+          "description": "设备语言，比如 zh-Hans。译文用他的语言。"
+        }
+      },
+      "required": [
+        "lines",
+        "locale"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "Scan/ScanWire.swift 手写"
+      }
+    },
+    "ScanLineResult": {
+      "description": "一行字的译文，按 id 对回照片上原来那行。role：heading 是分区标题，dish 是一道菜（dishId 指向 dishes 里那道），note 是别的说明。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "heading",
+            "dish",
+            "note"
+          ]
+        },
+        "dishId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "role"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "Scan/ScanWire.swift 手写"
+      }
+    },
+    "ScanDish": {
+      "description": "菜单上的一道菜。/scan 只交回菜名、价格和要当心的事，说明、口味、点菜的话由 /scan/dishes 补。caution 是要提醒他的事（生食、过敏原、他记忆里的忌口），没有就不填。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "original": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "tastes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "price": {
+          "type": "string"
+        },
+        "priceLocal": {
+          "type": "string"
+        },
+        "caution": {
+          "type": "string"
+        },
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "original"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "Scan/ScanWire.swift 手写"
+      }
+    },
+    "ScanResult": {
+      "description": "/scan 的结果。scene：menu 是菜单（有 dishes），text 是告示、说明这类要翻译的字，other 是认不出用途的。lines 只放需要盖在照片上的行。",
+      "type": "object",
+      "properties": {
+        "scene": {
+          "enum": [
+            "menu",
+            "text",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ScanLineResult"
+          }
+        },
+        "dishes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ScanDish"
+          }
+        },
+        "orderTitle": {
+          "type": "string",
+          "description": "给服务员看那一页的抬头，用菜单那种语言，比如 I'd like to order。"
+        }
+      },
+      "required": [
+        "scene",
+        "title",
+        "summary",
+        "lines",
+        "dishes"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "Scan/ScanWire.swift 手写"
+      }
+    },
+    "ScanDishesRequest": {
+      "description": "POST /scan/dishes：/scan 回来后马上补每道菜的说明。",
+      "type": "object",
+      "properties": {
+        "locale": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "description": "/scan 给的标题，让模型知道是什么店。"
+        },
+        "dishes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "original": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "original"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "locale",
+        "title",
+        "dishes"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "Scan/ScanWire.swift 手写"
+      }
+    },
+    "ScanDishDetail": {
+      "description": "一道菜的说明：是什么、口味、跟服务员怎么说（用菜单那种语言）。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "tastes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "tastes",
+        "order"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "Scan/ScanWire.swift 手写"
+      }
+    },
+    "ScanDishesResult": {
+      "type": "object",
+      "properties": {
+        "dishes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ScanDishDetail"
+          }
+        }
+      },
+      "required": [
+        "dishes"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "Scan/ScanWire.swift 手写"
+      }
+    },
+    "ScanDishLookupRequest": {
+      "description": "POST /scan/dish：他点了照片上的一道菜名，才去认这道菜。context 是这行附近的原文（价格、配料那几行）。",
+      "type": "object",
+      "properties": {
+        "locale": {
+          "type": "string"
+        },
+        "original": {
+          "type": "string",
+          "description": "菜名那一行识出的原文。"
+        },
+        "translated": {
+          "type": "string",
+          "description": "这一行的译文。"
+        },
+        "context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "locale",
+        "original",
+        "translated",
+        "context"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "Scan/ScanWire.swift 手写"
+      }
+    },
+    "ScanDishInfo": {
+      "description": "一道菜：他语言里的菜名、价格、要当心的事、说明、口味、跟服务员怎么说。",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "price": {
+          "type": "string"
+        },
+        "priceLocal": {
+          "type": "string"
+        },
+        "caution": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "tastes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "tastes",
+        "order"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "Scan/ScanWire.swift 手写"
+      }
+    },
+    "HistoryRequestMessage": {
+      "description": "往上翻到头了，要 beforeSeq 之前的一页。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "history"
+        },
+        "beforeSeq": {
+          "type": "integer",
+          "description": "客户端手里最早一条的序号。"
+        }
+      },
+      "required": [
+        "type",
+        "beforeSeq"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "history",
+        "values": [
+          {
+            "key": "beforeSeq"
+          }
+        ]
+      }
+    },
+    "HistoryMessage": {
+      "description": "回应 history：beforeSeq 之前的一页，按时间正序。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "history"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FeedItem"
+          }
+        },
+        "hasMore": {
+          "type": "boolean",
+          "description": "这一页前面还有更早的。"
+        }
+      },
+      "required": [
+        "type",
+        "items",
+        "hasMore"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "history",
+        "values": [
+          {
+            "key": "items",
+            "lossy": true
+          },
+          {
+            "key": "hasMore"
+          }
+        ]
+      }
+    },
+    "PageBody": {
+      "description": "Sofy 排的一张卡（卡片 1.6）：模型按模板库写的版面，App 的卡片容器用同一个引擎清洗、绘制。先出文字回复，卡随后补上：先是 making，排好了换成 ready。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "page"
+        },
+        "ask": {
+          "type": "string",
+          "description": "这张卡排的是什么事，一两句"
+        },
+        "status": {
+          "enum": [
+            "making",
+            "ready"
+          ],
+          "description": "making：还在排，App 画一块占位；ready：spec 有了",
+          "x-swift": {
+            "name": "Status"
+          }
+        },
+        "spec": {
+          "type": "object",
+          "description": "模型交回来的版面写法（模板 id、空位、改写区、从零的 HTML、可玩），原样交给卡片容器里的引擎",
+          "additionalProperties": true
+        },
+        "assets": {
+          "type": "array",
+          "description": "卡上讲到的真东西取回来的图，引擎按 key（find|q）认；网页的（page、video）另带可选的 icon：方的站点图标，行里用它，封面用 src",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "x-swift": {
+            "type": "JSONValue"
+          }
+        },
+        "mine": {
+          "type": "object",
+          "description": "用了他模板架上的模板时，那个模板的骨架",
+          "additionalProperties": true
+        },
+        "kind": {
+          "type": "string",
+          "description": "类型色：study move rest life done"
+        },
+        "version": {
+          "type": "string",
+          "description": "排这张卡时卡片 skill 的版本",
+          "x-swift": {
+            "skip": true
+          }
+        }
+      },
+      "required": [
+        "type",
+        "ask",
+        "status"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WirePage",
+        "case": "page",
+        "payload": true
+      }
+    },
+    "PageSignalMessage": {
+      "description": "他对一张卡（page）的反应。like、dislike 是长按选的「好看」「不要这样」；open 是第一次点开或动手玩，save 是收起来，dismiss 是看过没碰就划走了。服务端记下，调他的模板架。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "page_signal"
+        },
+        "itemId": {
+          "type": "string"
+        },
+        "signal": {
+          "enum": [
+            "like",
+            "dislike",
+            "open",
+            "save",
+            "dismiss"
+          ]
+        },
+        "distilled": {
+          "type": "object",
+          "description": "like 时卡片容器里的引擎从这张卡抽出来的模板（Sofy.distill），没有就不给",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "type",
+        "itemId",
+        "signal"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "pageSignal",
+        "values": [
+          {
+            "key": "itemId"
+          },
+          {
+            "key": "signal"
+          },
+          {
+            "key": "distilled"
+          }
+        ]
+      }
+    },
+    "ReactMessage": {
+      "description": "他长按 Sofy 的一条消息点了个表情，或者点同一个取消。只是个轻回应：服务端记进对话，不回话、不进已读和输入中。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "react"
+        },
+        "itemId": {
+          "type": "string"
+        },
+        "emoji": {
+          "type": "string",
+          "description": "点的表情；不给就是取消"
+        }
+      },
+      "required": [
+        "type",
+        "itemId"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "react",
+        "values": [
+          {
+            "key": "itemId"
+          },
+          {
+            "key": "emoji"
+          }
+        ]
+      }
+    },
+    "NudgeMessage": {
+      "description": "他双击顶栏的 Sofy 拍了她一下。服务端记一行「你拍了拍 Sofy」，Sofy 自己看着办：多数时候不出声，有时拍回去，偶尔回一句很短的话。不进已读和正在输入。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "nudge"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "nudge"
+      }
+    },
+    "ListLearnedMessage": {
+      "description": "打开主控台的工具页时要 Sofy 学到的东西（偏好和卡片口味）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "list_learned"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "listLearned"
+      }
+    },
+    "EditLearnedMessage": {
+      "description": "他在工具页改一条学到的东西：rewrite 改说法（只有偏好能改），confirm 认下一条猜的偏好，remove 删掉。服务端回一条 learned。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "edit_learned"
+        },
+        "id": {
+          "type": "string",
+          "description": "LearnedView.id"
+        },
+        "action": {
+          "enum": [
+            "rewrite",
+            "confirm",
+            "remove"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "description": "rewrite 时的新说法，不超过 200 字"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "action"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "editLearned",
+        "values": [
+          {
+            "key": "id"
+          },
+          {
+            "key": "action"
+          },
+          {
+            "key": "text"
+          }
+        ]
+      }
+    },
+    "EditMemoryMessage": {
+      "description": "他在记忆页改一条关于他的记忆：rewrite 改说法（改过的算他亲口说的），remove 忘掉。服务端回一条 memories，那一类的概述随后在后台重写。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "edit_memory"
+        },
+        "id": {
+          "type": "integer",
+          "description": "MemoryView.id"
+        },
+        "action": {
+          "enum": [
+            "rewrite",
+            "remove"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "description": "rewrite 时的新说法，不超过 200 字"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "action"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "editMemory",
+        "values": [
+          {
+            "key": "id"
+          },
+          {
+            "key": "action"
+          },
+          {
+            "key": "text"
+          }
+        ]
+      }
+    },
+    "SetLearningMessage": {
+      "description": "暂停或恢复学习；reset 为 true 时忘掉所有偏好和卡片口味（技能和关于他的记忆不动）。服务端回一条 learned。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "set_learning"
+        },
+        "paused": {
+          "type": "boolean"
+        },
+        "reset": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "setLearning",
+        "values": [
+          {
+            "key": "paused"
+          },
+          {
+            "key": "reset",
+            "required": true,
+            "omitWhen": false
+          }
+        ]
+      }
+    },
+    "LearnedMessage": {
+      "description": "Sofy 学到的东西，记忆页「你的偏好」那一段。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "learned"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LearnedView"
+          }
+        },
+        "paused": {
+          "type": "boolean",
+          "description": "暂停学习中：不再从反应里猜，也不再调卡片口味；他明说的照记。"
+        }
+      },
+      "required": [
+        "type",
+        "items",
+        "paused"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "learned",
+        "values": [
+          {
+            "key": "items",
+            "label": "_"
+          },
+          {
+            "key": "paused",
+            "default": false
+          }
+        ]
+      }
+    },
+    "LearnedView": {
+      "description": "学到的一条。said：他明说的偏好；guessed：Sofy 从他的话里猜的偏好，他确认之前不用；taste：从他对卡片的反应（好看、不要这样、点开、划走）里学的口味。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "偏好是 p 加记忆 id，口味是 t 加模板架 id"
+        },
+        "source": {
+          "enum": [
+            "said",
+            "guessed",
+            "taste"
+          ],
+          "x-swift": {
+            "name": "Source"
+          }
+        },
+        "scope": {
+          "enum": [
+            "chat",
+            "card"
+          ],
+          "description": "管说话做事，还是管卡片长什么样",
+          "x-swift": {
+            "name": "Scope",
+            "lenient": true,
+            "default": "chat"
+          }
+        },
+        "text": {
+          "type": "string",
+          "x-swift": {
+            "var": true
+          }
+        },
+        "detail": {
+          "type": "string",
+          "description": "一句话说从哪来，比如「你说好看的一张卡」"
+        },
+        "strength": {
+          "type": "number",
+          "description": "口味的把握，0 到 1，随时间淡掉"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "什么时候记下或最近一次被印证"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "scope",
+        "text"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireLearned",
+        "protocols": [
+          "Identifiable"
+        ]
+      }
+    },
+    "ListSkillsMessage": {
+      "description": "打开主控台的工具页时要他的技能。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "list_skills"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "listSkills"
+      }
+    },
+    "SetSkillMessage": {
+      "description": "新建或改一个技能，或者只开关它（只给 id 和 enabled）。服务端回一条 skills。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "set_skill"
+        },
+        "id": {
+          "type": "string",
+          "description": "改哪个；新建不给"
+        },
+        "name": {
+          "type": "string"
+        },
+        "when": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "cases": [
+          {
+            "case": "setSkill",
+            "values": [
+              {
+                "key": "id"
+              },
+              {
+                "key": "name",
+                "required": true
+              },
+              {
+                "key": "when",
+                "required": true
+              },
+              {
+                "key": "steps",
+                "required": true
+              },
+              {
+                "key": "enabled",
+                "required": true
+              }
+            ]
+          },
+          {
+            "case": "toggleSkill",
+            "doc": "只开关一个技能。",
+            "values": [
+              {
+                "key": "id",
+                "required": true
+              },
+              {
+                "key": "enabled",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "RemoveSkillMessage": {
+      "description": "删掉一个技能。服务端回一条 skills。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "remove_skill"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "removeSkill",
+        "values": [
+          {
+            "key": "id"
+          }
+        ]
+      }
+    },
+    "RemoveSkillNoteMessage": {
+      "description": "删掉技能账本里的一笔（记错了）。服务端回一条 skills。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "remove_skill_note"
+        },
+        "skillId": {
+          "type": "string"
+        },
+        "noteId": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "skillId",
+        "noteId"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "removeSkillNote",
+        "values": [
+          {
+            "key": "skillId"
+          },
+          {
+            "key": "noteId"
+          }
+        ]
+      }
+    },
+    "SkillsMessage": {
+      "description": "他的技能，工具页「技能」一段。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "skills"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SkillView"
+          }
+        },
+        "starters": {
+          "type": "array",
+          "description": "工具页「技能」下面摆的：他还没用过的高频模板，最多三个，点了把 prompt 写进输入框",
+          "items": {
+            "$ref": "#/$defs/SkillStarterView"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "items"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "skills",
+        "values": [
+          {
+            "key": "items",
+            "label": "_"
+          },
+          {
+            "key": "starters",
+            "lenient": true,
+            "default": []
+          }
+        ]
+      }
+    },
+    "SkillView": {
+      "description": "他的一个技能：一件事的固定做法，可以带一个小账本、可以到点自己跑（Sofy 给他拼的专属技能）。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "description": "叫什么，比如「周报」",
+          "x-swift": {
+            "var": true
+          }
+        },
+        "when": {
+          "type": "string",
+          "description": "什么时候用",
+          "x-swift": {
+            "var": true
+          }
+        },
+        "steps": {
+          "type": "string",
+          "description": "怎么做",
+          "x-swift": {
+            "var": true
+          }
+        },
+        "enabled": {
+          "type": "boolean",
+          "x-swift": {
+            "var": true
+          }
+        },
+        "schedule": {
+          "type": "string",
+          "description": "到点自己跑的时间，给人看的一句，比如「每个工作日 09:00」；没有就是不自己跑"
+        },
+        "say": {
+          "type": "string",
+          "description": "到点原样发给他的那句话（只是提醒一句的技能）"
+        },
+        "nextAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "下一次自己跑的时间",
+          "x-swift": {
+            "type": "String"
+          }
+        },
+        "lastRun": {
+          "type": "object",
+          "description": "上一次自己跑的结果",
+          "properties": {
+            "at": {
+              "type": "string",
+              "format": "date-time",
+              "x-swift": {
+                "type": "String"
+              }
+            },
+            "outcome": {
+              "enum": [
+                "said",
+                "quiet",
+                "failed",
+                "skipped"
+              ],
+              "description": "said 说了话，quiet 办了但没打扰他，failed 没办成，skipped 没去办",
+              "x-swift": {
+                "type": "String"
+              }
+            },
+            "summary": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "at",
+            "outcome",
+            "summary"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "name": "Run"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "description": "账本，新的在前，最多 30 笔",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time",
+                "x-swift": {
+                  "type": "String"
+                }
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "at",
+              "text"
+            ],
+            "additionalProperties": false,
+            "x-swift": {
+              "name": "Note",
+              "protocols": [
+                "Identifiable"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "when",
+        "steps",
+        "enabled"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireSkill",
+        "protocols": [
+          "Identifiable",
+          "Hashable"
+        ]
+      }
+    },
+    "SkillStarterView": {
+      "description": "一个技能模板摆在工具页上的样子（后端 skill-templates.ts）",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "description": "一句大白话，比如「到点提醒一件事」"
+        },
+        "detail": {
+          "type": "string",
+          "description": "一行灰字"
+        },
+        "prompt": {
+          "type": "string",
+          "description": "点了写进输入框的开头"
+        },
+        "object": {
+          "type": "string",
+          "description": "黏土物件名"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "detail",
+        "prompt",
+        "object"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireSkillStarter",
+        "protocols": [
+          "Identifiable",
+          "Hashable"
+        ]
+      }
+    },
+    "HealthSampleInput": {
+      "description": "推上来的一条健康数据（POST /v1/health/ingest）。去重的键是 source + type + start + end，重推覆盖。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "steps",
+            "heart_rate",
+            "resting_heart_rate",
+            "hrv",
+            "sleep_stage",
+            "sleep_session",
+            "active_energy",
+            "distance",
+            "floors",
+            "spo2",
+            "workout",
+            "weight",
+            "ibi",
+            "hrv_rmssd",
+            "skin_temperature",
+            "movement"
+          ],
+          "description": "ibi 是一批心跳间隔（values，毫秒）；hrv_rmssd 是一个时间窗的 RMSSD；movement 是每分钟的加速度活动计数。"
+        },
+        "start": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "带时区的 ISO 8601，或毫秒时间戳。"
+        },
+        "end": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "同 start；瞬时的数据（一次心率）可以不给，等于 start。"
+        },
+        "value": {
+          "type": "number",
+          "description": "sleep_stage、sleep_session、ibi 不用；workout 可选，是消耗的 kcal。"
+        },
+        "unit": {
+          "type": "string",
+          "description": "不给就按默认单位：steps count、heart_rate bpm、hrv ms、active_energy kcal、distance m、spo2 %、weight kg、skin_temperature c。也收 km、mi、kj、lb、f、fraction 这些，换算后存。"
+        },
+        "stage": {
+          "enum": [
+            "awake",
+            "light",
+            "deep",
+            "rem",
+            "asleep",
+            "out_of_bed",
+            "sleeping",
+            "core"
+          ],
+          "description": "sleep_stage 要给。"
+        },
+        "activity": {
+          "type": "string",
+          "description": "workout 的种类，比如 running、walking、cycling。"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "ibi 的心跳间隔，毫秒，最多 600 个。"
+        }
+      },
+      "required": [
+        "type",
+        "start"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "手表推样本用；iPhone 的请求体在 PhoneHealth.swift 里拼"
+      }
+    },
+    "HealthIngestRequest": {
+      "description": "手表、手机推健康数据。Authorization: Bearer <设备令牌>。一次最多 5000 条。",
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "来源，小写：wearos、healthkit……"
+        },
+        "device": {
+          "type": "string",
+          "description": "可选，设备名，比如 Galaxy Watch7。"
+        },
+        "timezone": {
+          "type": "string",
+          "description": "可选，设备的时区（IANA，比如 Asia/Shanghai），按它分天。没给就看时间里写的偏移，再没有用账号的时区。"
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HealthSampleInput"
+          }
+        }
+      },
+      "required": [
+        "source",
+        "samples"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "手表推样本用；iPhone 的请求体在 PhoneHealth.swift 里拼"
+      }
+    },
+    "HealthIngestResult": {
+      "type": "object",
+      "properties": {
+        "accepted": {
+          "type": "integer"
+        },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "index",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          "description": "没收的那几条：在 samples 里的下标和原因。"
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "这次动到的日期（他的本地日期）。"
+        }
+      },
+      "required": [
+        "accepted",
+        "rejected",
+        "days"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "iPhone 推完不看回执"
+      }
+    },
+    "DeviceTokenView": {
+      "description": "一个设备令牌（明文只在生成时给一次）。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "lastUsedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "createdAt",
+        "lastUsedAt"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireDeviceToken",
+        "protocols": [
+          "Hashable",
+          "Identifiable"
+        ]
+      }
+    },
+    "HealthSourceView": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "device": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastSyncAt": {
+          "type": "string"
+        },
+        "lastSampleAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "samples": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source",
+        "device",
+        "lastSyncAt",
+        "lastSampleAt",
+        "samples"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireHealthSource",
+        "protocols": [
+          "Hashable"
+        ]
+      }
+    },
+    "HealthStatus": {
+      "description": "GET /v1/health/status：连没连、最近一次同步。",
+      "type": "object",
+      "properties": {
+        "connected": {
+          "type": "boolean"
+        },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DeviceTokenView"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HealthSourceView"
+          }
+        },
+        "lastSyncAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "存着的原始数据，按类型数。"
+        }
+      },
+      "required": [
+        "connected",
+        "tokens",
+        "sources",
+        "lastSyncAt",
+        "counts"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireHealthStatus",
+        "protocols": [
+          "Hashable"
+        ],
+        "coding": "decode"
+      }
+    },
+    "HealthTokenCreated": {
+      "description": "POST /v1/health/tokens 的回应：令牌明文（只给这一次）和推数据的地址。",
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "device": {
+          "$ref": "#/$defs/DeviceTokenView"
+        },
+        "ingestUrl": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "token",
+        "device",
+        "ingestUrl"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireHealthTokenCreated",
+        "coding": "decode"
+      }
+    },
+    "HealthPairStarted": {
+      "description": "POST /v1/health/pair/start（手表调，不登录，body 可带 { device }）：手表上显示 code，拿 secret 轮询。10 分钟有效。",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "6 位，不含 0/O/1/I/L。"
+        },
+        "secret": {
+          "type": "string",
+          "description": "只有手表知道；轮询时放在 Authorization: Bearer 里。"
+        },
+        "expiresAt": {
+          "type": "string"
+        },
+        "pollIntervalSeconds": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "code",
+        "secret",
+        "expiresAt",
+        "pollIntervalSeconds"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "手表那头开配对用"
+      }
+    },
+    "HealthPairPoll": {
+      "description": "GET /v1/health/pair/poll（Authorization: Bearer <secret>）。bound 只回一次，带上设备令牌；码过期或已取走回 404 expired。",
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "bound",
+            "expired"
+          ]
+        },
+        "expiresAt": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        },
+        "ingestUrl": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "手表那头等配对用"
+      }
+    },
+    "HealthPairClaimRequest": {
+      "description": "POST /v1/health/pair/claim（App 调，带登录 token）：他输的手表上的码。",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "skip": "iPhone 的请求体在 HealthConnector.swift 里拼"
+      }
+    },
+    "HealthPairClaimed": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "$ref": "#/$defs/DeviceTokenView"
+        }
+      },
+      "required": [
+        "device"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireHealthPairClaimed",
+        "coding": "decode"
+      }
+    },
+    "ListTrackedMessage": {
+      "description": "打开主控台的长期页时要他在看的数（睡眠、步数这些）。服务端回一条 tracked。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "list_tracked"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "listTracked"
+      }
+    },
+    "ListGoalsMessage": {
+      "description": "打开主控台的长期页时要他在追的事。服务端回一条 goals。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "list_goals"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "listGoals"
+      }
+    },
+    "EditGoalMessage": {
+      "description": "他在长期页改一件在追的事：update 改给的那几格（空字符串是清掉），done 结束，remove 删掉（日历、定时一起撤）。改过的格子记成他定的，Sofy 不再改。服务端回一条 goals。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "edit_goal"
+        },
+        "id": {
+          "type": "string",
+          "description": "GoalView.id"
+        },
+        "action": {
+          "enum": [
+            "update",
+            "done",
+            "remove"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "description": "不超过 30 字"
+        },
+        "deadline": {
+          "type": "string",
+          "description": "YYYY-MM-DD 或 YYYY-MM-DDTHH:mm，他的本地时间；空字符串清掉"
+        },
+        "rhythm": {
+          "type": "string",
+          "description": "不超过 30 字；空字符串清掉"
+        },
+        "nextStep": {
+          "type": "string",
+          "description": "不超过 30 字；空字符串清掉"
+        },
+        "nextAt": {
+          "type": "string",
+          "description": "约好的下一次，他的本地时间 YYYY-MM-DDTHH:mm；空字符串取消"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "action"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "editGoal",
+        "values": [
+          {
+            "key": "id"
+          },
+          {
+            "key": "action"
+          },
+          {
+            "key": "title"
+          },
+          {
+            "key": "deadline"
+          },
+          {
+            "key": "rhythm"
+          },
+          {
+            "key": "nextStep"
+          },
+          {
+            "key": "nextAt"
+          }
+        ]
+      }
+    },
+    "EditMetricMessage": {
+      "description": "他在长期页改一块在看的数：rename 改名字（只限他自己报的数），alert 改多少算不对劲（below、above，都不给是撤掉），style 照他的话换个看法（request，不给是恢复默认），remove 不看了。服务端回一条 tracked。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "edit_metric"
+        },
+        "id": {
+          "type": "string",
+          "description": "TrackedMetricView.id"
+        },
+        "action": {
+          "enum": [
+            "rename",
+            "alert",
+            "style",
+            "remove"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "description": "rename：新名字，8 字内"
+        },
+        "below": {
+          "type": "number",
+          "description": "alert：低于多少算不对劲"
+        },
+        "above": {
+          "type": "number",
+          "description": "alert：高于多少算不对劲"
+        },
+        "request": {
+          "type": "string",
+          "description": "style：他想怎么看，80 字内"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "action"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "editMetric",
+        "values": [
+          {
+            "key": "id"
+          },
+          {
+            "key": "action"
+          },
+          {
+            "key": "name"
+          },
+          {
+            "key": "below"
+          },
+          {
+            "key": "above"
+          },
+          {
+            "key": "request"
+          }
+        ]
+      }
+    },
+    "TrackedMessage": {
+      "description": "他在长期里看的数：一个数一块方块。改了要看什么（track_metric）、手表推了新数据都会再发一次。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "tracked"
+        },
+        "connected": {
+          "type": "boolean",
+          "description": "连着手表或手机的健康数据"
+        },
+        "lastSyncAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "最近一次同步，ISO 时间",
+          "x-swift": {
+            "type": "Date"
+          }
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TrackedMetricView"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "connected",
+        "lastSyncAt",
+        "metrics"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireTracked",
+        "case": "tracked",
+        "payload": true
+      }
+    },
+    "GoalsMessage": {
+      "description": "他在追的事（还没结束的），新的在前。Sofy 记下、改了、他在页面上改了都会再发一次。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "goals"
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GoalView"
+          },
+          "x-swift": {
+            "lossy": true
+          }
+        }
+      },
+      "required": [
+        "type",
+        "goals"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "goals",
+        "values": [
+          {
+            "key": "goals",
+            "label": "_"
+          }
+        ]
+      }
+    },
+    "GoalView": {
+      "description": "他在追的一件事，长期页的「计划」一行（不再从对话流里的卡拼）。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "who": {
+          "type": "string",
+          "description": "替谁追的（孩子、爸妈）；他自己的没有"
+        },
+        "deadline": {
+          "type": "string",
+          "description": "截止，他的本地日期 YYYY-MM-DD，有钟点的 YYYY-MM-DDTHH:mm",
+          "x-swift": {
+            "type": "String"
+          }
+        },
+        "rhythm": {
+          "type": "string",
+          "description": "节奏，给人看的说法：每周 3 次，每次 20 分钟"
+        },
+        "level": {
+          "type": "string",
+          "description": "现在到哪了"
+        },
+        "nextStep": {
+          "type": "string",
+          "description": "下一次做的事"
+        },
+        "nextAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "约好的下一次，绝对时间"
+        },
+        "topic": {
+          "type": "string",
+          "description": "归哪个话题（长期页的文件夹）：study、interest、life、health、money、work、other。后端定了就照它，没有时 App 按标题猜"
+        },
+        "cards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "这件事给过他的卡（key），新的在前，最多 6 张：详情页「相关」把它们挂上。从线头来的事才有，按待办里记的线头归属",
+          "x-swift": {
+            "default": [],
+            "lenient": true
+          }
+        },
+        "status": {
+          "enum": [
+            "active",
+            "done"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "userSet": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "他自己在页面上改过的字段（title、deadline、rhythm、nextStep、nextAt）：Sofy 不再改，只能提议",
+          "x-swift": {
+            "default": [],
+            "lenient": true
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireGoal",
+        "protocols": [
+          "Identifiable",
+          "Hashable"
+        ]
+      }
+    },
+    "TrackedMetricView": {
+      "description": "长期里的一块数。value 都按 unit 存：minutes 是分钟（睡眠、运动），meters 是米，其余照字面。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "sleep、steps、resting_heart_rate 这类，和 health_daily 的类型一样；他自己报的数是 c_ 开头"
+        },
+        "title": {
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "minutes",
+            "steps",
+            "bpm",
+            "kcal",
+            "meters",
+            "floors",
+            "ms",
+            "percent",
+            "kg",
+            "custom"
+          ],
+          "description": "custom 是他自己报的数，单位写在 unitLabel",
+          "x-swift": {
+            "name": "Unit",
+            "lenient": true,
+            "default": "steps"
+          }
+        },
+        "latest": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "最新一天的值"
+        },
+        "latestDay": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "最新那天，YYYY-MM-DD，他的本地日期"
+        },
+        "usual": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "平常的样子：最新那天之前 30 天的中位数，少于 3 天是 null"
+        },
+        "days": {
+          "type": "array",
+          "description": "近 30 天每天的值，按日期先后，没数据的天不给",
+          "items": {
+            "type": "object",
+            "properties": {
+              "day": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "day",
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-swift": {
+              "name": "Day"
+            }
+          }
+        },
+        "alert": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "什么时候算不对劲",
+          "properties": {
+            "below": {
+              "type": "number"
+            },
+            "above": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "x-swift": {
+            "name": "Alert"
+          }
+        },
+        "status": {
+          "enum": [
+            "normal",
+            "low",
+            "high"
+          ],
+          "description": "最新一天（昨天或今天）有没有越过 alert",
+          "x-swift": {
+            "name": "Status",
+            "lenient": true,
+            "default": "normal"
+          }
+        },
+        "detail": {
+          "type": "object",
+          "description": "睡眠的分期（deep、light、rem、awake 分钟，bedtime、wake ISO 时间）",
+          "additionalProperties": true,
+          "x-swift": {
+            "field": "sleep",
+            "type": "Sleep",
+            "optional": true,
+            "decodeWith": "decodeSleep"
+          }
+        },
+        "kind": {
+          "enum": [
+            "total",
+            "level",
+            "reading",
+            "session",
+            "activity"
+          ],
+          "description": "哪一种数据：total 一天累加、今天还在涨；level 一段时间的平均；reading 隔一阵量一次；session 一天一整段、能拆成几部分；activity 做没做、做了多久。App 按它和数据本身挑信息形状。",
+          "x-swift": {
+            "name": "Kind",
+            "lenient": true,
+            "default": "total"
+          }
+        },
+        "parts": {
+          "type": "array",
+          "description": "最新那天能拆成的几部分（睡眠分期），值和 latest 同一个单位",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-swift": {
+              "name": "Part"
+            }
+          },
+          "x-swift": {
+            "lenient": true,
+            "default": []
+          }
+        },
+        "band": {
+          "type": "object",
+          "description": "平均类的数平常的区间：之前每天从低往高数的两成到八成",
+          "properties": {
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "name": "Span",
+            "lenient": true
+          }
+        },
+        "range": {
+          "type": "object",
+          "description": "平均类的数最新那天的最低和最高",
+          "properties": {
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "name": "Span",
+            "lenient": true
+          }
+        },
+        "tone": {
+          "enum": [
+            "study",
+            "sport",
+            "rest",
+            "life"
+          ],
+          "description": "这件事属于哪一类，和事卡的类型色同一套：作息、运动、生活、学习。App 按它配色、挑贴纸。",
+          "x-swift": {
+            "field": "toneName",
+            "type": "String",
+            "optional": true,
+            "lenient": true
+          }
+        },
+        "unitLabel": {
+          "type": "string",
+          "description": "他自己怎么数它：页、元、杯、分、天。unit 是 custom 时才有",
+          "x-swift": {
+            "lenient": true
+          }
+        },
+        "better": {
+          "enum": [
+            "up",
+            "down",
+            "none"
+          ],
+          "description": "往哪边好：越多越好、越少越好、没有好坏。决定偏少偏多怎么说、进度往哪长",
+          "x-swift": {
+            "name": "Better",
+            "lenient": true,
+            "default": "none"
+          }
+        },
+        "target": {
+          "type": "object",
+          "description": "终点：目标值，按天、周、月算一次，或一次性到 by 那天为止；current 是这一期到现在的值，share 是走到了几成（越少越好的数超过 1 是超了）",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "per": {
+              "enum": [
+                "day",
+                "week",
+                "month",
+                "once"
+              ],
+              "x-swift": {
+                "name": "Period"
+              }
+            },
+            "by": {
+              "type": "string"
+            },
+            "current": {
+              "type": "number"
+            },
+            "share": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "per",
+            "current",
+            "share"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "lenient": true,
+            "name": "Target"
+          }
+        },
+        "streak": {
+          "type": "integer",
+          "description": "做没做的数：连续做了几天",
+          "x-swift": {
+            "lenient": true
+          }
+        },
+        "object": {
+          "type": "string",
+          "description": "能一眼认出它的黏土物件名（book、cup、wallet……），App 找不到就不放",
+          "x-swift": {
+            "lenient": true
+          }
+        },
+        "line": {
+          "type": "string",
+          "description": "方块最底下那句大白话，后端按信息写好（离 3 万还差 1.8 万、连续 41 天了）。没有时 App 自己写",
+          "x-swift": {
+            "lenient": true
+          }
+        },
+        "compose": {
+          "description": "模型排的这一块的样子（见 apps/api/src/cards/compose-long.ts）：和近期卡同一套排版描述，App 用 ComposedCard 画；没有就画规则方块。at 是排的时候。",
+          "type": "object",
+          "properties": {
+            "layout": {
+              "description": "排版描述。可能带样子信封：form 是 forms.json 里的样子编号，App 有这个样子就照信封画，没有照 blocks 画。",
+              "type": "object",
+              "properties": {
+                "form": {
+                  "type": "string",
+                  "description": "样子编号（forms.json 的 id，比如 2.1.1）。"
+                },
+                "background": {
+                  "type": "string",
+                  "enum": [
+                    "black",
+                    "white",
+                    "blue",
+                    "red",
+                    "photo"
+                  ],
+                  "description": "底：四色之一，photo 是 data.image 做底。"
+                },
+                "title": {
+                  "type": "object",
+                  "properties": {
+                    "style": {
+                      "type": "string",
+                      "enum": [
+                        "big",
+                        "small",
+                        "hidden"
+                      ]
+                    },
+                    "lead": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "style"
+                  ],
+                  "additionalProperties": true
+                },
+                "label": {
+                  "type": "string",
+                  "description": "左下角：为什么今天给你看。"
+                },
+                "corner": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "button",
+                        "sticker"
+                      ]
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "object": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": true
+                },
+                "data": {
+                  "type": "object",
+                  "description": "这个样子的字段，照 forms.json 的 fields。",
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "layout",
+            "at"
+          ],
+          "additionalProperties": false,
+          "x-swift": {
+            "field": "composeData",
+            "type": "Data",
+            "optional": true,
+            "decodeWith": "decodeComposeData"
+          }
+        },
+        "request": {
+          "description": "他对这一块的样子提的要求（在对话里说的，比如「步数做详细点，看几点走得多」），排的时候照着来。",
+          "type": "string",
+          "x-swift": {
+            "lenient": true
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "unit",
+        "latest",
+        "latestDay",
+        "usual",
+        "days",
+        "alert",
+        "status",
+        "kind",
+        "tone"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireMetric",
+        "protocols": [
+          "Identifiable",
+          "Hashable"
+        ]
+      }
+    },
+    "DismissCardMessage": {
+      "description": "他在主控台上左滑划掉一张卡：收起这张卡，记一笔，Sofy 以后少给这类",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "dismiss_card"
+        },
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "dismissCard",
+        "values": [
+          {
+            "key": "key"
+          }
+        ]
+      }
+    },
+    "MediaGoneMessage": {
+      "description": "卡上的视频在手机上放不了（删了、下架了，B 站回 62002 这类）：报上这张卡和试过放不了的视频号。B 站视频服务器验不了，只有 App 知道；Sofy 记下来以后不再挑这些，卡上的视频连备选都放不了就重找、重套这张卡",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "media_gone"
+        },
+        "key": {
+          "type": "string"
+        },
+        "ids": {
+          "type": "array",
+          "description": "放不了的视频号（B 站的 BV 号、YouTube 的视频号），最多 8 个",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "key",
+        "ids"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "mediaGone",
+        "values": [
+          {
+            "key": "key"
+          },
+          {
+            "key": "ids"
+          }
+        ]
+      }
+    },
+    "CardAttentionMessage": {
+      "description": "他在小组件上看了哪些卡：每张在小组件最前面挂了多久（醒着的分钟）、点了几次、最后一次点完做了什么。App 连上或回到前台时交一份完整的，Sofy 排近期时看得到",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "card_attention"
+        },
+        "widget": {
+          "description": "桌面上放没放 Sofy 的小组件",
+          "type": "boolean"
+        },
+        "cards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CardAttention"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "widget",
+        "cards"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "cardAttention",
+        "values": [
+          {
+            "key": "widget"
+          },
+          {
+            "key": "cards"
+          }
+        ]
+      }
+    },
+    "CardAttention": {
+      "description": "一张卡在小组件上的样子",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "shownMinutes": {
+          "description": "在小组件最前面挂了多少分钟，夜里不算",
+          "type": "integer"
+        },
+        "taps": {
+          "type": "integer"
+        },
+        "flips": {
+          "description": "他在小组件上把它翻过去了几次（右边那串小点）",
+          "type": "integer",
+          "x-swift": {
+            "required": true
+          }
+        },
+        "lastTapAt": {
+          "description": "ISO 8601",
+          "type": "string",
+          "x-swift": {
+            "type": "Date",
+            "dates": "seconds"
+          }
+        },
+        "after": {
+          "description": "最后一次点完：chatted 十分钟内跟 Sofy 说了话，done 做完了",
+          "enum": [
+            "chatted",
+            "done"
+          ]
+        },
+        "leading": {
+          "description": "这会儿小组件最前面就是它",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "key",
+        "title",
+        "shownMinutes",
+        "taps",
+        "leading"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireCardAttention"
+      }
+    },
+    "DeviceContextMessage": {
+      "description": "App 连上或回到前台时交一份手机此刻的情况，不用弹权限的部分每次都有；位置只在他给过定位权限以后才有（只到城市，坐标截到 0.1 度）。Sofy 想事情时看得到他在哪、那里的天气、手机快没电了这类事",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "device_context"
+        },
+        "battery": {
+          "description": "电量 0 到 1；模拟器、拿不到时不给",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "charging": {
+          "description": "在充电或已经充满",
+          "type": "boolean"
+        },
+        "lowPower": {
+          "description": "开着低电量模式",
+          "type": "boolean"
+        },
+        "place": {
+          "$ref": "#/$defs/DevicePlace"
+        },
+        "calendar": {
+          "description": "他给了日历权限时，手机日历里接下来两周的事（最多 40 件，Sofy 自己写进去的也在里面）。每次整份换掉",
+          "type": "array",
+          "maxItems": 40,
+          "items": {
+            "$ref": "#/$defs/DeviceCalendarEvent"
+          }
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "deviceContext",
+        "values": [
+          {
+            "key": "battery"
+          },
+          {
+            "key": "charging"
+          },
+          {
+            "key": "lowPower",
+            "required": true
+          },
+          {
+            "key": "place"
+          },
+          {
+            "key": "calendar"
+          }
+        ]
+      }
+    },
+    "DevicePlace": {
+      "description": "手机报的大致位置：只到城市。location.here 做成时 detail 也是这个形状的 JSON",
+      "type": "object",
+      "properties": {
+        "lat": {
+          "description": "纬度，截到 0.1 度（约 10 公里）",
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "description": "经度，截到 0.1 度",
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "city": {
+          "description": "城市名，手机上反查的，用手机的语言",
+          "type": "string"
+        },
+        "region": {
+          "description": "省、州、都道府县",
+          "type": "string"
+        },
+        "country": {
+          "description": "国家或地区代码，比如 JP、US",
+          "type": "string"
+        },
+        "at": {
+          "description": "定位的时间（ISO 8601）",
+          "type": "string"
+        }
+      },
+      "required": [
+        "lat",
+        "lon",
+        "at"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WirePlace",
+        "coding": "codable"
+      }
+    },
+    "DeviceCalendarEvent": {
+      "description": "手机日历里的一件事",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "start": {
+          "description": "开始时间（ISO 8601）",
+          "type": "string"
+        },
+        "end": {
+          "description": "结束时间（ISO 8601）",
+          "type": "string"
+        },
+        "allDay": {
+          "type": "boolean"
+        },
+        "location": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "start",
+        "end",
+        "allDay"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireCalendarEvent"
+      }
+    },
+    "EditionItemView": {
+      "type": "object",
+      "description": "一期里的一件：卡的 key，和编这一期那一刻卡上的字（卡收了以后往回翻还看得到）。",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "pick": {
+          "type": "boolean",
+          "description": "Sofy 自己从他的兴趣和近况延伸出去挑的"
+        },
+        "thread": {
+          "$ref": "#/$defs/EditionThreadView",
+          "description": "这件来自哪条线头：App 按兴趣分组用。对话里给的卡、线头已经没了的没有",
+          "x-swift": {
+            "lenient": true
+          }
+        }
+      },
+      "required": [
+        "key",
+        "title"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireEdition.Item"
+      }
+    },
+    "EditionThreadView": {
+      "type": "object",
+      "description": "一期里一件的来处：线头的 id 和编这一期那一刻它的名字",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireEdition.Thread"
+      }
+    },
+    "EditionView": {
+      "type": "object",
+      "description": "近期的一期：Sofy 早上或晚上替他编的一份。",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "day": {
+          "type": "string",
+          "description": "他的本地日期 YYYY-MM-DD"
+        },
+        "slot": {
+          "enum": [
+            "morning",
+            "evening"
+          ],
+          "x-swift": {
+            "name": "Slot"
+          }
+        },
+        "lead": {
+          "type": "string",
+          "description": "开头一句，也是推送出去的那句"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EditionItemView"
+          },
+          "description": "按分量排好的卡，最重的在前"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "day",
+        "slot",
+        "lead",
+        "items",
+        "publishedAt"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireEdition",
+        "protocols": [
+          "Identifiable",
+          "Hashable"
+        ]
+      }
+    },
+    "EditionsMessage": {
+      "type": "object",
+      "description": "近期最近几天的各期，新的在前。连上时发一次，编好新的一期再发一次。",
+      "properties": {
+        "type": {
+          "const": "editions"
+        },
+        "editions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EditionView"
+          }
+        },
+        "watching": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Sofy 在替他留意的话题，一个一句"
+        },
+        "interests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InterestView"
+          },
+          "description": "Sofy 记下的兴趣，强的在前；记忆页「你感兴趣的」"
+        }
+      },
+      "required": [
+        "type",
+        "editions",
+        "watching"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "editions",
+        "values": [
+          {
+            "key": "editions",
+            "label": "_",
+            "lossy": true,
+            "lenient": true,
+            "default": []
+          },
+          {
+            "key": "watching",
+            "lenient": true,
+            "default": []
+          },
+          {
+            "key": "interests",
+            "lenient": true,
+            "default": []
+          }
+        ]
+      }
+    },
+    "ProfileMessage": {
+      "description": "他的名字、头像和给 Sofy 起的名字。连上时发一次，哪台设备改了再发给每一台。没设过的不带。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "profile"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sofyName": {
+          "type": "string",
+          "description": "没起过就不带，显示 Sofy"
+        },
+        "avatar": {
+          "type": "object",
+          "description": "没挑过就不带，显示素净的人形",
+          "properties": {
+            "preset": {
+              "type": "string",
+              "description": "默认头像，person-3、animal-5 这样"
+            },
+            "photo": {
+              "type": "string",
+              "description": "照片的 id，用 GET /images/<id> 取（要登录）。换一张照片 id 就变，可以按 id 缓存"
+            }
+          },
+          "additionalProperties": false,
+          "x-swift": {
+            "name": "Avatar"
+          }
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireProfile",
+        "case": "profile",
+        "payload": true
+      }
+    },
+    "EditionSeenMessage": {
+      "description": "近期页把这一期摆到他眼前了（一期一次）：Sofy 知道他在看，前几期都没看的话到点先不编，等他打开再编",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "edition_seen"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "editionSeen",
+        "values": [
+          {
+            "key": "id"
+          }
+        ]
+      }
+    },
+    "OpenCardMessage": {
+      "description": "他在近期里点开一张卡看全文：Sofy 记下来，知道这类东西他在意（她替他留意的兴趣靠这个变强变弱）",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "open_card"
+        },
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "openCard",
+        "values": [
+          {
+            "key": "key"
+          }
+        ]
+      }
+    },
+    "ReadCardMessage": {
+      "description": "他点开一张卡看详情（近期、对话、长期都算）：要这张卡的报告。写好了的直接回，没写的开始写、边写边回 card_report（见 apps/api/src/card-report.ts）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "read_card"
+        },
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "readCard",
+        "values": [
+          {
+            "key": "key"
+          }
+        ]
+      }
+    },
+    "InterestView": {
+      "type": "object",
+      "description": "Sofy 记下的一个兴趣：她照它去找东西放进近期",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string",
+          "description": "凭什么觉得他感兴趣"
+        },
+        "origin": {
+          "enum": [
+            "said",
+            "seen"
+          ],
+          "description": "said 他说过；seen Sofy 看出来的"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireInterest",
+        "protocols": [
+          "Identifiable",
+          "Hashable"
+        ]
+      }
+    },
+    "DropInterestMessage": {
+      "description": "他在记忆页说这个不感兴趣了：Sofy 不再照它去找",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "drop_interest"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "dropInterest",
+        "values": [
+          {
+            "key": "id"
+          }
+        ]
+      }
+    },
+    "ShelfMessage": {
+      "description": "连上时先发：主控台上所有还摆着的卡（每个 key 只给最新那张），不管写在多早。主控台不再只靠对话最近那一页拼。之后卡的改动照旧逐条推 item、remove。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "shelf"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FeedItem"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "items"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "case": "shelf",
+        "values": [
+          {
+            "key": "items",
+            "label": "_",
+            "lossy": true
+          }
+        ]
+      }
+    },
+    "CardReportMessage": {
+      "description": "一张卡的详情报告（Markdown）。写的时候每隔一会儿发一次到目前为止的全文（done 为 false），写完发一次 done 为 true 的；写不了时 done 为 true、带 error（按他的语言写好的一句），App 退回显示卡上的内容块。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "card_report"
+        },
+        "key": {
+          "type": "string"
+        },
+        "markdown": {
+          "type": "string",
+          "description": "到目前为止的全文。正文里用 [1] 这样的编号标出处。",
+          "x-swift": {
+            "initDefault": ""
+          }
+        },
+        "delta": {
+          "type": "string",
+          "description": "写着的时候（done 为 false）这一次比上一次多出来的那一截，接在 offset 处（App 可以只往后接、不用每次重画全文）。不认识的 App 照旧用 markdown。"
+        },
+        "offset": {
+          "type": "integer",
+          "description": "delta 接在 markdown 的第几个字（UTF-16 的长度）以后。"
+        },
+        "sources": {
+          "type": "array",
+          "description": "正文里引用到的出处，按编号排；写完那一次才齐。",
+          "items": {
+            "type": "object",
+            "properties": {
+              "n": {
+                "type": "integer"
+              },
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "x-swift": {
+                  "type": "URL"
+                }
+              },
+              "site": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "description": "发布日期 YYYY-MM-DD"
+              }
+            },
+            "required": [
+              "n",
+              "title",
+              "url"
+            ],
+            "additionalProperties": false,
+            "x-swift": {
+              "name": "Source"
+            }
+          },
+          "x-swift": {
+            "lossy": true,
+            "lenient": true,
+            "default": []
+          }
+        },
+        "plates": {
+          "type": "array",
+          "description": "正文里的图（```plate 段），按出现的顺序：每块是一张小卡面（和 CardBody.compose.layout 同一种排版描述，带自己的 assets），App 用画卡面的同一个渲染器画；排不出来、还在取图的是 null，那一处先不画。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-swift": {
+            "lenient": true,
+            "default": []
+          }
+        },
+        "done": {
+          "type": "boolean",
+          "x-swift": {
+            "initDefault": false
+          }
+        },
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "key",
+        "markdown",
+        "sources",
+        "done"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireCardReport",
+        "case": "cardReport",
+        "payload": true
+      }
+    },
+    "DiagnosticsUpload": {
+      "description": "POST /me/diagnostics 的请求体（要登录）：iPhone 用 MetricKit 收到的崩溃、卡顿、CPU 和写盘异常、启动诊断，和每天一份的指标。先存在手机上，登录后一批批交，一次最多 50 条、256 KB。回 200（不管认没认出每一条）、400、413 手机就删掉这一批；401、5xx、断网留着下次再交。",
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "description": "现在这个 App 的版本号（CFBundleShortVersionString）。每条没写自己的版本时用它。"
+        },
+        "build": {
+          "type": "string",
+          "description": "构建号（CFBundleVersion）。"
+        },
+        "os": {
+          "type": "string",
+          "description": "系统版本，比如 iPhone OS 26.1 (23B85)。"
+        },
+        "device": {
+          "type": "string",
+          "description": "机型代号，比如 iPhone17,1。"
+        },
+        "reports": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/DiagnosticReportInput"
+          }
+        }
+      },
+      "required": [
+        "reports"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireDiagnosticsUpload",
+        "coding": "encode"
+      }
+    },
+    "DiagnosticReportInput": {
+      "description": "一条诊断。crash、hang、cpu、disk、launch 带调用栈；daily 是一天的指标。不收异常的说明文字（里面可能夹着他的数据）。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "排队时起的 id（UUID），重交时服务端按它去重。"
+        },
+        "kind": {
+          "enum": [
+            "crash",
+            "hang",
+            "cpu",
+            "disk",
+            "launch",
+            "daily"
+          ]
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "MetricKit 那一包的结束时间。"
+        },
+        "app": {
+          "type": "string",
+          "description": "出事时的版本号（MetricKit 的 metaData），和现在的不一样时带。"
+        },
+        "build": {
+          "type": "string"
+        },
+        "os": {
+          "type": "string"
+        },
+        "device": {
+          "type": "string"
+        },
+        "exceptionType": {
+          "type": "integer",
+          "description": "崩溃的 Mach 异常类型（1 是 EXC_BAD_ACCESS……）。"
+        },
+        "exceptionCode": {
+          "type": "integer"
+        },
+        "signal": {
+          "type": "integer",
+          "description": "崩溃的信号（11 是 SIGSEGV……）。"
+        },
+        "exceptionName": {
+          "type": "string",
+          "description": "ObjC 异常的名字，比如 NSInvalidArgumentException。"
+        },
+        "terminationReason": {
+          "type": "string",
+          "description": "系统给的退出原因，比如 Namespace SIGNAL, Code 0x5。"
+        },
+        "durationMs": {
+          "type": "number",
+          "description": "卡了多久、启动用了多久。"
+        },
+        "cpuMs": {
+          "type": "number",
+          "description": "CPU 异常：用了多少 CPU 时间。"
+        },
+        "sampledMs": {
+          "type": "number",
+          "description": "CPU 异常：采样了多久。"
+        },
+        "writesBytes": {
+          "type": "number",
+          "description": "写盘异常：写了多少字节。"
+        },
+        "callStack": {
+          "type": "object",
+          "description": "MXCallStackTree.jsonRepresentation() 原样，只留出问题的那条线程（threadAttributed）。",
+          "additionalProperties": true,
+          "x-swift": {
+            "type": "JSONValue"
+          }
+        },
+        "daily": {
+          "$ref": "#/$defs/DailyMetricsInput"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "at"
+      ],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireDiagnosticReport"
+      }
+    },
+    "DailyMetricsInput": {
+      "description": "一天的指标（MXMetricPayload 里取的）。都是这台设备这一天的。",
+      "type": "object",
+      "properties": {
+        "day": {
+          "type": "string",
+          "description": "那一天，YYYY-MM-DD。"
+        },
+        "launchMs": {
+          "type": "number",
+          "description": "冷启动到第一帧的中位数。"
+        },
+        "resumeMs": {
+          "type": "number",
+          "description": "从后台回来的中位数。"
+        },
+        "hangs": {
+          "type": "integer",
+          "description": "卡了几次。"
+        },
+        "hangP90Ms": {
+          "type": "number",
+          "description": "卡得最久的那一成有多久。"
+        },
+        "peakMemoryMB": {
+          "type": "number",
+          "description": "峰值内存。"
+        },
+        "exitsNormal": {
+          "type": "integer",
+          "description": "前台正常退出几次。"
+        },
+        "exitsAbnormal": {
+          "type": "integer",
+          "description": "前台异常退出几次（崩溃、被系统杀掉加起来）。"
+        },
+        "exitReasons": {
+          "type": "object",
+          "description": "异常退出按原因各几次。",
+          "properties": {
+            "memoryLimit": {
+              "type": "integer"
+            },
+            "memoryPressure": {
+              "type": "integer"
+            },
+            "watchdog": {
+              "type": "integer"
+            },
+            "badAccess": {
+              "type": "integer"
+            },
+            "illegalInstruction": {
+              "type": "integer"
+            },
+            "cpuLimit": {
+              "type": "integer"
+            },
+            "lockedFile": {
+              "type": "integer"
+            },
+            "backgroundTimeout": {
+              "type": "integer"
+            },
+            "other": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false,
+          "x-swift": {
+            "name": "ExitReasons"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "WireDailyMetrics"
+      }
+    },
+    "ScreenActivityState": {
+      "description": "灵动岛和锁屏上「交给 Sofy」那个实时活动的样子（ActivityKit 推送更新里的 aps.content-state）。App 按下操作按钮时以 looking 开始，后端回完话推 answered（apps/api/src/domains/channels/service.ts），过几分钟推 end 收掉。App 的 ScreenActivityAttributes.ContentState 就是这个类型，字段只加不改：老 App 解不开新字段时这条推送会被系统丢掉，岛就停在「正在看」。",
+      "type": "object",
+      "properties": {
+        "phase": {
+          "description": "looking：截图传上去了，Sofy 正在看；answered：办完了。认不得的当 answered。",
+          "enum": ["looking", "answered"],
+          "x-swift": {
+            "name": "ScreenActivityState.Phase",
+            "default": "answered",
+            "lenient": true
+          }
+        },
+        "reply": {
+          "type": "string",
+          "description": "她的回话（没调 screen_result 时岛上只有这一句），后端截到 160 字。"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "开始看的时刻（App 开活动时写）：岛上的进度从这时候起走，系统自己动，不用推送。",
+          "x-swift": {
+            "lenient": true
+          }
+        },
+        "scene": {
+          "description": "这一屏是哪种场景（screen_result 写的），决定岛上的图标和颜色。App 存成字符串，认不得的当 other。",
+          "enum": ["bill", "translate", "pickup", "event", "travel", "shopping", "article", "chat", "code", "other"],
+          "x-swift": {
+            "type": "String"
+          }
+        },
+        "headline": {
+          "type": "string",
+          "description": "一句短标题（记了一笔午饭）。"
+        },
+        "value": {
+          "type": "string",
+          "description": "一眼要看到的数或码（¥38、A12、18:30）。"
+        },
+        "detail": {
+          "type": "string",
+          "description": "一行补充（在哪取、几点前）。"
+        },
+        "itemId": {
+          "type": "string",
+          "description": "对话里交过来的那一条。"
+        }
+      },
+      "required": ["phase", "reply"],
+      "additionalProperties": false,
+      "x-swift": {
+        "name": "ScreenActivityState",
+        "protocols": ["Hashable"],
+        "coding": "decode"
+      }
+    }
+  }
+}

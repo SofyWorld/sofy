@@ -1,0 +1,698 @@
+/*
+ * 主控台（照 iPhone ModulesView.swift、HubDesk.swift 的数）。
+ * 手机上从下面弹上来盖住对话，电脑上（宽 1024 起）常驻左栏。颜色、间距、圆角、动效只从 theme.css 取；
+ * 主控台自己的几个数（行高、字形）写在 .hub 上，各页的行都从这里拿。
+ */
+
+.hub {
+  /* 行的三种高度：管理用的行 64、浏览用的紧凑行 48、往里走的行 52 */
+  --row-manage: 64px;
+  --row-compact: 48px;
+  --row-more: var(--large);
+  /* 行左边的字形 40；细线从字开始：20 + 40 + 12 */
+  --glyph: 40px;
+  /* 时间那一栏至少多宽，几行的时间对齐 */
+  --time-column: 64px;
+  --hub-margin: var(--card-pad);
+  --hub-bg: var(--canvas);
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--hub-bg);
+}
+.hub.docked { --hub-bg: var(--panel); }
+@media (min-width: 600px) {
+  .hub.floating { --hub-margin: var(--group); }
+}
+
+/* MARK: 一页一页 */
+
+.hub-pages { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+
+.hub-page {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--hub-bg);
+  scrollbar-width: none;
+  transition: transform var(--move), opacity var(--move);
+}
+.hub-page::-webkit-scrollbar { display: none; }
+.hub.docked .hub-page { scrollbar-width: thin; }
+.hub.docked .hub-page::-webkit-scrollbar { display: initial; }
+.hub-page:focus-visible { outline: none; }
+/* 往里推一页：新的一页从右边滑进来，下面那页往左退一点（和系统的导航一样） */
+.hub-page[aria-hidden="true"] { transform: translateX(-24%); opacity: 0.4; }
+.hub-page.pushed {
+  animation: hub-push var(--move) backwards;
+  box-shadow: -12px 0 32px -22px rgb(var(--shadow-rgb) / 0.4);
+}
+@keyframes hub-push {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+
+/* 顶上一栏：滚上去的内容到栏下面才开始淡，不从按钮后面透出来（iPhone HubTopFade） */
+.hub-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--inline);
+  padding: 6px calc(var(--hub-margin) - var(--pair)) 6px;
+}
+.hub-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--row));
+  z-index: -1;
+  background: linear-gradient(to bottom, var(--hub-bg) calc(100% - var(--row)), color-mix(in srgb, var(--hub-bg) 0%, transparent));
+  pointer-events: none;
+}
+/* 没往上滚时不遮：页面最上面那一行字不该是淡的（认得滚动时间线的浏览器才这样，别的一直遮着） */
+@supports (animation-timeline: scroll()) {
+  .hub-bar::before {
+    animation: hub-bar-shade linear both;
+    animation-timeline: scroll(nearest);
+    animation-range: 0 var(--row);
+  }
+}
+@keyframes hub-bar-shade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hub.floating .hub-bar { padding-top: 14px; }
+.hub.docked .hub-bar { padding-top: calc(var(--top-safe) + 6px); }
+.hub-bar-title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hub-bar-spacer { flex: none; width: var(--button); height: var(--button); }
+.hub-bar-actions { flex: none; display: flex; align-items: center; gap: var(--row); }
+
+/* 刊头：他的头像挨着他的名字（宋体），点头像换头像，点名字改名字 */
+.hub-masthead { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--inline); }
+.hub-avatar-button { flex: none; border-radius: 50%; }
+.hub-name {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub-body {
+  width: 100%;
+  max-width: calc(640px + 2 * var(--hub-margin));
+  margin: 0 auto;
+  padding: var(--row) var(--hub-margin) calc(var(--page) + var(--bottom-safe));
+}
+/* 换一段：新的一页淡进来，旧的直接换掉，页面高度不跟着抖 */
+.hub-tab { padding-top: var(--group); animation: fade-in var(--small) both; }
+
+/* 一页里的组：组与组之间 32，组名到下面的东西 12 */
+.hub-groups { display: flex; flex-direction: column; gap: var(--group); }
+.hub-group,
+.hub-section { display: flex; flex-direction: column; gap: var(--row); min-width: 0; }
+
+/* MARK: 四段切换 */
+
+.hub-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: calc(var(--chip) + 2 * var(--pair));
+  padding: var(--pair);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  box-shadow: inset 0 1px 1.5px rgb(var(--shadow-rgb) / 0.08);
+}
+.hub-tabs-thumb {
+  position: absolute;
+  top: var(--pair);
+  bottom: var(--pair);
+  left: var(--pair);
+  width: calc((100% - 2 * var(--pair)) / 3);
+  border-radius: 999px;
+  background: var(--raised);
+  box-shadow: 0 0 0 0.5px var(--hairline), 0 2px 6px -1px rgb(var(--shadow-rgb) / 0.18);
+  transform: translateX(calc(var(--tab) * 100%));
+  transition: transform var(--move);
+}
+.hub-tabs-segment {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: 0 var(--pair);
+  border-radius: 999px;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--small);
+}
+.hub-tabs.latin .hub-tabs-segment { font-size: 14px; }
+.hub-tabs-segment[aria-selected="true"] { color: var(--ink); }
+.hub-tabs-segment:focus-visible { outline-offset: -2px; }
+
+/* MARK: 组名、白卡、行 */
+
+.hub-group-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--inline);
+  padding: 0 var(--card-pad);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.hub-group-label.solo { display: block; }
+.hub-group-label.flush { padding: 0; }
+.hub-group-trailing { flex: none; font-size: 14px; font-weight: 600; color: var(--ink); }
+
+.hub-list { padding: var(--inline) 0; overflow: hidden; }
+.hub-list-row { position: relative; }
+.hub-list-row + .hub-list-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--hub-sep);
+  right: var(--card-pad);
+  height: 0.5px;
+  background: var(--line);
+  z-index: 1;
+}
+.hub-list :focus-visible { outline-offset: -2px; }
+
+/* 包着一行的按钮、链接：整行都能点 */
+.hub-row-button,
+.hub-openable {
+  display: block;
+  width: 100%;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .hub-row-button:hover,
+  button.hub-row:hover,
+  button.hub-openable:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }
+}
+
+.hub-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--row);
+  padding: 0 var(--card-pad);
+  color: var(--ink);
+  text-align: start;
+}
+.hub-row.manage { min-height: var(--row-manage); }
+.hub-row.manage.dimmed .hub-glyph { filter: grayscale(1); opacity: 0.5; }
+.hub-row.manage.dimmed .hub-row-title { opacity: 0.5; }
+.hub-row.compact { height: var(--row-compact); }
+.hub-row.more { height: var(--row-more); gap: var(--inline); }
+.hub-row.now { min-height: var(--row-compact); padding-top: var(--row); padding-bottom: var(--row); }
+.hub-row.plan { padding-top: var(--row); padding-bottom: var(--row); }
+
+.hub-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hub-row-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hub-row-title.danger { color: var(--red); }
+.hub-row-title.two-lines {
+  font-weight: 500;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.hub-row-detail {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hub-row-time {
+  flex: none;
+  min-width: var(--time-column);
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.hub-row-line {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hub-row-end {
+  flex: none;
+  max-width: 55%;
+  font-size: 14px;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.hub-row.plan .hub-track { margin-top: var(--inline); }
+
+/* 行左边 40 的字形：物件是贴纸不垫底，系统字形是墨色，技能的字是类型色上一个宋体字 */
+.hub-glyph { flex: none; display: inline-grid; place-items: center; }
+.hub-glyph.object { object-fit: contain; user-select: none; -webkit-user-select: none; }
+.hub-glyph.symbol { color: var(--ink); }
+.hub-glyph.letter {
+  border-radius: var(--r-inset);
+  background: linear-gradient(color-mix(in srgb, var(--sc-now) 94%, #fff), var(--sc-now), color-mix(in srgb, var(--sc-now) 90%, #000));
+  color: var(--sc-on);
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 3px 8px -2px color-mix(in srgb, var(--sc-now) 30%, transparent);
+}
+.hub-glyph.letter.dimmed { background: var(--panel); color: var(--mute); box-shadow: none; }
+
+.hub-chevron { flex: none; color: color-mix(in srgb, var(--mute) 70%, transparent); }
+.hub-check {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--canvas);
+}
+.hub-chip {
+  flex: none;
+  height: var(--chip);
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hub-chip.soft { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
+.hub-chip:disabled { opacity: 0.45; }
+
+/* 开关：墨色的轨道，白色的钮 */
+.switch {
+  position: relative;
+  flex: none;
+  width: 51px;
+  height: 31px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  transition: background var(--small);
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.16), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+  transition: transform var(--small);
+}
+.switch[aria-checked="true"] { background: var(--ink); }
+/* 开着时钮换成底色：深色模式下轨道是浅的，白钮会看不见 */
+.switch[aria-checked="true"]::after { transform: translateX(20px); background: var(--canvas); }
+.switch:disabled { opacity: 0.4; }
+
+.hub-search {
+  display: flex;
+  align-items: center;
+  gap: var(--inline);
+  height: var(--button);
+  padding: 0 calc(var(--card-pad) - var(--pair));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--mute);
+}
+.hub-search:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hub-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  color: var(--ink);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.hub-search input:focus-visible { outline: none; }
+.hub-search input::placeholder { color: var(--mute); opacity: 1; }
+.hub-search input::-webkit-search-cancel-button { display: none; }
+.hub-search-clear {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--mute) 60%, transparent);
+  color: var(--canvas);
+}
+
+/* 轨道：浅墨的细条，走过的深一档，「现在」一个点是这件事的类型色 */
+.hub-track { position: relative; display: block; height: 10px; }
+.hub-track::before,
+.hub-track-done {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  height: 4px;
+  border-radius: 2px;
+}
+.hub-track::before { right: 0; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.hub-track-done { width: max(4px, calc(var(--share) * 100%)); background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.hub-track-dot {
+  position: absolute;
+  top: 0;
+  left: clamp(0px, calc(var(--share) * 100% - 5px), calc(100% - 10px));
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sc-now);
+}
+
+/* MARK: 一摞卡 */
+
+.hub-stack-wrap { display: flex; flex-direction: column; gap: var(--row); min-width: 0; }
+/* 一摞伸到页边：卡和页边对齐，翻的时候能滑到边上；上下留出影子的地方 */
+.hub-stack {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--row);
+  margin: calc(-1 * var(--row)) calc(-1 * var(--hub-margin)) calc(-1 * var(--card-pad));
+  padding: var(--row) var(--hub-margin) var(--card-pad);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--hub-margin);
+  scrollbar-width: none;
+}
+.hub-stack::-webkit-scrollbar { display: none; }
+.hub-stack.single { overflow: visible; scroll-snap-type: none; }
+.hub-stack-card {
+  position: relative;
+  flex: none;
+  height: var(--stack-height);
+  scroll-snap-align: start;
+  will-change: transform;
+}
+.hub-stack-card > * { height: 100%; }
+.hub-stack.auto { align-items: stretch; padding-top: 18px; margin-top: -18px; }
+.hub-stack.auto .hub-stack-card { height: auto; }
+.hub-stack-dots { display: flex; align-items: center; gap: var(--pair); padding: 0 var(--card-pad); }
+.hub-stack-dot {
+  width: 14px;
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  clip-path: inset(0 8px 0 0 round 3px);
+  transition: clip-path var(--small), background var(--small);
+}
+.hub-stack-dot.on { background: var(--ink); clip-path: inset(0 0 0 0 round 3px); }
+.hub-stack-count { margin-left: var(--pair); font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums; }
+
+/* MARK: 空着的一页 */
+
+.hub-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--row) var(--row) var(--group);
+}
+.hub-empty-stage { position: relative; width: 100%; height: 216px; }
+.hub-empty-headline { margin-top: var(--card-pad); font-family: var(--serif); font-weight: 800; font-size: 26px; line-height: 1.25; }
+.hub-empty-line { margin-top: var(--row); font-size: 16px; line-height: 1.6; color: var(--ink2); }
+.hub-empty-actions {
+  width: 100%;
+  max-width: 300px;
+  margin-top: calc(var(--card-pad) + var(--inline));
+  display: flex;
+  flex-direction: column;
+  gap: var(--inline);
+}
+
+/* 样例里的贴纸：按顺序落下来，之后轻轻浮动；点一下晃两下 */
+.hub-sticker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: calc(-50% + var(--x)) calc(-50% + var(--y));
+  rotate: var(--angle);
+  animation: hub-sticker-land 550ms cubic-bezier(0.34, 1.4, 0.64, 1) calc(80ms + var(--order) * 90ms) backwards;
+}
+.hub-sticker-body { display: block; animation: hub-sticker-float 4.8s ease-in-out calc(var(--order) * -1.7s) infinite; }
+.hub-sticker-body.poked { animation: hub-sticker-poke 600ms ease-out, hub-sticker-float 4.8s ease-in-out calc(var(--order) * -1.7s) infinite; }
+@keyframes hub-sticker-land {
+  from { opacity: 0; transform: translateY(-40px) scale(0.4); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hub-sticker-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(1.6deg); }
+}
+@keyframes hub-sticker-poke {
+  0% { rotate: 0deg; }
+  20% { rotate: -9deg; }
+  45% { rotate: 7deg; }
+  70% { rotate: -3deg; }
+  100% { rotate: 0deg; }
+}
+
+/* MARK: 手机上的抽屉 */
+
+.hub-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: var(--scrim);
+  animation: fade-in var(--small) both;
+}
+.hub-sheet-backdrop.closing { animation: hub-fade-out 280ms ease-in both; }
+@keyframes hub-fade-out {
+  to { opacity: 0; }
+}
+.hub-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: calc(var(--top-safe) + 10px);
+  overflow: hidden;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background: var(--canvas);
+  box-shadow: 0 -10px 40px -20px rgb(var(--shadow-rgb) / 0.4);
+  animation: hub-sheet-up 380ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  transition: transform var(--move);
+}
+.hub-sheet:focus-visible { outline: none; }
+/* 收起：从手放开的地方接着滑下去 */
+.hub-sheet.closing { animation: hub-sheet-down 280ms cubic-bezier(0.4, 0, 0.7, 1) forwards; }
+@keyframes hub-sheet-up {
+  from { transform: translateY(100%); }
+}
+@keyframes hub-sheet-down {
+  to { transform: translateY(100%); }
+}
+.hub-sheet-grabber {
+  position: absolute;
+  z-index: 10;
+  top: 6px;
+  left: 50%;
+  width: 36px;
+  height: 5px;
+  margin-left: -18px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+@media (min-width: 700px) {
+  .hub-sheet { left: 50%; right: auto; width: min(100%, 720px); translate: -50% 0; }
+}
+
+/* MARK: 电脑上常驻的左栏 */
+
+.hub-column {
+  flex: none;
+  width: clamp(380px, 34vw, 460px);
+  height: 100%;
+  border-right: 0.5px solid var(--line);
+  animation: hub-column-in var(--move) backwards;
+}
+@keyframes hub-column-in {
+  from { opacity: 0; transform: translateX(-16px); }
+}
+
+/* MARK: 确认框 */
+
+.hub-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: var(--margin);
+  background: var(--scrim);
+  animation: fade-in 160ms ease-out both;
+}
+.hub-dialog {
+  width: min(100%, 320px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--inline);
+  padding: var(--card-pad);
+  border-radius: var(--r-card);
+  background: var(--card);
+  text-align: center;
+  box-shadow: 0 0 0 0.5px var(--hairline), inset 0 1px 0 var(--sheen), 0 22px 44px -18px rgb(var(--shadow-rgb) / 0.4);
+  animation: hub-dialog-in var(--small) both;
+}
+@keyframes hub-dialog-in {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: none; }
+}
+.hub-dialog:focus-visible { outline: none; }
+.hub-dialog-title { font-size: 17px; font-weight: 600; line-height: 1.35; }
+.hub-dialog-message { font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.hub-dialog-field { margin-top: var(--pair); }
+.hub-dialog-input {
+  width: 100%;
+  height: var(--button);
+  padding: 0 var(--row);
+  border: 0;
+  border-radius: var(--r-inset);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  box-shadow: inset 0 1.5px 1.5px rgb(var(--shadow-rgb) / 0.14);
+  font-size: 17px;
+}
+.hub-dialog-input::placeholder { color: var(--mute); opacity: 1; }
+.hub-dialog-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--inline);
+  margin-top: var(--row);
+}
+.hub-dialog-buttons.stacked { grid-template-columns: minmax(0, 1fr); }
+.hub-dialog-button {
+  height: var(--button);
+  padding: 0 var(--row);
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hub-dialog-button.primary { background: var(--ink); color: var(--canvas); font-weight: 600; }
+.hub-dialog-button.danger { background: color-mix(in srgb, var(--red) 10%, transparent); color: var(--red); font-weight: 600; }
+.hub-dialog-button:disabled { opacity: 0.4; }
+
+/* MARK: 设置 */
+
+.hub-settings { display: flex; flex-direction: column; gap: var(--group); }
+.hub-note { padding: 0 var(--card-pad); font-size: 14px; line-height: 1.45; color: var(--mute); }
+.hub-settings-footer { display: flex; flex-direction: column; align-items: center; gap: var(--row); }
+.hub-settings-footer .secondary { font-variant-numeric: tabular-nums; }
+
+/* 圆形头像：照片铺满，没有照片是白底上一个灰色的人形 */
+.hub-avatar {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--card);
+  color: color-mix(in srgb, var(--mute) 60%, transparent);
+  box-shadow: 0 0 0 0.5px var(--hairline), 0 2px 6px -2px rgb(var(--shadow-rgb) / 0.2);
+}
+.hub-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hub-avatar svg { fill: currentColor; }
+.hub-avatar-page { display: flex; flex-direction: column; align-items: center; gap: var(--card-pad); padding-top: var(--group); }
+.hub-avatar-page .capsule { max-width: 300px; }
+
+/* 登录电脑 */
+.hub-computer { display: flex; flex-direction: column; gap: var(--row); }
+.hub-computer-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--inline);
+  padding: var(--row) var(--card-pad) var(--card-pad);
+  text-align: center;
+}
+.hub-computer-head .secondary { max-width: 340px; line-height: 1.55; }
+.hub-computer-glyph {
+  width: var(--large);
+  height: var(--large);
+  margin-bottom: var(--pair);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+.hub-computer-failure { font-size: 14px; line-height: 1.4; color: var(--red); }
+.hub-computer-card { display: flex; flex-direction: column; gap: var(--row); padding: var(--card-pad); }
+.hub-computer-how { font-size: 15px; line-height: 1.5; color: var(--ink2); }
+.hub-computer-code {
+  height: var(--large);
+  border: 0;
+  border-radius: var(--r-field);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  box-shadow: inset 0 1.5px 1.5px rgb(var(--shadow-rgb) / 0.14);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 24px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.hub-computer-code::placeholder { color: color-mix(in srgb, var(--mute) 60%, transparent); opacity: 1; }
+.hub-computer-go { margin-top: var(--inline); }
+
+/* 卡片详情推进主控台：主控台已经留了页边，卡自己的页边不再加一遍 */
+.hub-card-page .sc-page { padding: var(--inline) 0 0; }

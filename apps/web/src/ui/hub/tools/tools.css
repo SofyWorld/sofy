@@ -1,0 +1,195 @@
+/*
+ * 工具页（照 iPhone ToolsTab.swift、SkillViews.swift、HealthConnector.swift 的数）。
+ * 行、组名、白卡用 hub.css 的；这里只放工具页自己的：插件方块、详情页、技能编辑、底下贴着的按钮。
+ */
+
+.tools-loading { display: grid; place-items: center; padding-top: var(--card-pad); color: var(--mute); }
+
+/* 行尾的「先不用」：14 灰字 */
+.tools-row-state { flex: none; font-size: 14px; color: var(--mute); white-space: nowrap; }
+
+/* 右键、长按弹菜单的行：长按不弹系统的选字、存图 */
+.tools-holdable { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* MARK: 推进来的一页：底下一个按钮贴着页底，内容少时也在最下面 */
+
+.tools-page {
+  display: flex;
+  flex-direction: column;
+  /* 盖掉 hub-body 底下留的那一截，按钮贴到页底 */
+  margin-bottom: calc(-1 * (var(--page) + var(--bottom-safe)));
+  /* 一页的可见高度：抽屉顶上留 10、顶栏 64、hub-body 上边 12 */
+  min-height: calc(100dvh - var(--top-safe) - 86px);
+}
+.hub.docked .tools-page { min-height: calc(100dvh - var(--top-safe) - 68px); }
+.tools-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--inline);
+  padding: calc(var(--group) - var(--inline)) 0 calc(var(--inline) + var(--bottom-safe));
+  background: linear-gradient(to top, var(--hub-bg) calc(100% - var(--group) + var(--inline)), color-mix(in srgb, var(--hub-bg) 0%, transparent));
+}
+.tools-footer-note { height: var(--large); display: grid; place-items: center; font-size: 14px; color: var(--mute); text-align: center; }
+.tools-text-button { width: 100%; height: var(--button); font-size: 14px; font-weight: 500; color: var(--mute); }
+
+/* MARK: 插件市场：两列方块 */
+
+.tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--row); }
+.tools-tile-wrap { position: relative; min-width: 0; }
+.tools-tile {
+  width: 100%;
+  height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--card-pad);
+  border-radius: var(--r-tile);
+  color: var(--ink);
+  text-align: start;
+}
+.tools-tile .hub-glyph { margin-bottom: auto; }
+.tools-tile-name {
+  max-width: 100%;
+  margin-top: var(--row);
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tools-tile.soon .tools-tile-name { color: var(--mute); }
+.tools-tile-detail {
+  max-width: 100%;
+  margin-top: var(--pair);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 右上角：连上了一个小勾，能连的一个「连接」（胶囊半径 16 + 离角 12，和方块的圆角大致同心） */
+.tools-tile-check {
+  position: absolute;
+  top: var(--row);
+  right: var(--row);
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--ink);
+  pointer-events: none;
+}
+.tools-tile-corner { position: absolute; top: var(--row); right: var(--row); }
+.tools-tile-corner .hub-chip { padding: 0 var(--row); }
+.hub-glyph.tools-dimmed { filter: grayscale(1); opacity: 0.55; }
+
+/* MARK: 插件详情 */
+
+.tools-head { display: flex; flex-direction: column; align-items: flex-start; padding: 0 var(--card-pad); }
+.tools-head-title { margin-top: var(--card-pad); }
+.tools-head-line { margin-top: var(--pair); font-size: 14px; line-height: 1.45; color: var(--mute); }
+.tools-head-failure { margin-top: var(--inline); font-size: 14px; line-height: 1.45; color: var(--ink); }
+.tools-detail-section { margin-top: var(--group); }
+.tools-card { padding: var(--inline) var(--card-pad); }
+.tools-card > * + * { border-top: 0.5px solid var(--line); }
+.tools-line { display: flex; align-items: center; gap: var(--row); padding: var(--row) 0; }
+.tools-line-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tools-line-body { font-size: 15px; line-height: 1.55; color: var(--ink2); overflow-wrap: anywhere; }
+.tools-line-detail { font-size: 14px; line-height: 1.45; color: var(--mute); }
+.tools-code {
+  width: 100%;
+  padding: var(--row) 0;
+  border: 0;
+  border-top: 0.5px solid var(--line);
+  background: none;
+  font-family: var(--mono);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.tools-code::placeholder { color: color-mix(in srgb, var(--mute) 55%, transparent); opacity: 1; }
+.tools-code:focus-visible { outline: none; }
+
+/* MARK: 技能编辑 */
+
+.tools-toggle-row { min-height: var(--large); font-size: 15px; }
+.tools-toggle-row .hub-row-line { font-weight: 400; }
+.tools-danger { color: var(--red); }
+.tools-field { display: flex; flex-direction: column; align-items: flex-end; gap: var(--pair); padding: var(--card-pad); cursor: text; }
+.tools-field:has(.tools-input:focus-visible) { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ink) 22%, transparent), 0 10px 26px -16px rgb(var(--shadow-rgb) / 0.28); }
+.tools-input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  resize: none;
+}
+.tools-input:focus-visible { outline: none; }
+.tools-input::placeholder { color: var(--mute); opacity: 1; }
+textarea.tools-input { field-sizing: content; min-height: calc(6lh); max-height: calc(14lh); }
+.tools-count { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.tools-count.over { color: var(--red); }
+
+/* 自己跑、账本的一行：上面一行灰字，下面正文最多三行 */
+.tools-text-row { display: flex; flex-direction: column; gap: 2px; min-height: var(--row-compact); padding: var(--row) var(--card-pad); }
+.tools-text-eyebrow { font-size: 14px; line-height: 1.35; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tools-text-eyebrow.warns { color: var(--red); }
+.tools-text-body {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.tools-empty .hub-empty-headline,
+.tools-empty .hub-empty-line { text-wrap: balance; }
+
+/* MARK: 空态样例里的技能：这类颜色的色场，名字第一个字做水印 */
+
+.tools-sample {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--pair);
+  width: 136px;
+  height: 136px;
+  padding: calc(var(--row) + var(--pair));
+  overflow: hidden;
+  border-radius: var(--r-tile);
+  background: linear-gradient(color-mix(in srgb, var(--sc-now) 94%, #fff), var(--sc-now), color-mix(in srgb, var(--sc-now) 90%, #000));
+  color: var(--sc-on);
+  text-align: start;
+  box-shadow: 0 8px 14px -4px color-mix(in srgb, var(--sc-now) 30%, transparent);
+}
+.tools-sample-mark {
+  position: absolute;
+  top: var(--pair);
+  right: var(--inline);
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 72px;
+  line-height: 1;
+  opacity: 0.14;
+}
+.tools-sample-name { font-family: var(--serif); font-weight: 800; font-size: 20px; line-height: 1.2; }
+.tools-sample-when { font-size: 14px; font-weight: 600; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

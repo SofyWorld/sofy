@@ -1,0 +1,8 @@
+{
+  "type": "set_skill",
+  "id": "sk-1",
+  "name": "记账",
+  "when": "我说花了钱",
+  "steps": "记一笔",
+  "enabled": true
+}

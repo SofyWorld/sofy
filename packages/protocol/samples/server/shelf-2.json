@@ -1,0 +1,380 @@
+{
+  "type": "shelf",
+  "items": [
+    {
+      "id": "00000011-0000-4000-8000-000000000011",
+      "seq": 11,
+      "at": "2026-11-05T01:07:58.720Z",
+      "body": {
+        "type": "card",
+        "title": "《习惯的力量》：改了又回去，为什么",
+        "detail": "触发—重复—奖赏这套机制，全是案例和故事，当纪实书读也不闷。",
+        "key": "book-power-of-habit",
+        "face": {
+          "job": "decide",
+          "kind": "study",
+          "number": {
+            "value": "8.3",
+            "label": "豆瓣评分"
+          },
+          "finds": [
+            {
+              "find": "book",
+              "q": "习惯的力量 查尔斯·都希格",
+              "name": "习惯的力量"
+            }
+          ],
+          "assets": [
+            {
+              "key": "book|习惯的力量 查尔斯·都希格",
+              "name": "习惯的力量",
+              "type": "book",
+              "found": true,
+              "kind": "cover",
+              "src": "covers/s29451621.jpg",
+              "ratio": 0.7,
+              "from": "豆瓣"
+            }
+          ]
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": "主线是“习惯回路”：什么触发了它、做完得到什么奖赏。能直接用上的是那句——旧习惯删不掉，只能换掉中间那一段。口语断了两天想回来，这个思路比自责有用。"
+          },
+          {
+            "type": "facts",
+            "rows": [
+              {
+                "label": "作者",
+                "value": "查尔斯·都希格"
+              },
+              {
+                "label": "出版",
+                "value": "2017 年，324 页"
+              },
+              {
+                "label": "评分",
+                "value": "豆瓣 8.3"
+              }
+            ]
+          }
+        ],
+        "shelf": "memory",
+        "object": {
+          "name": "dumbbell"
+        },
+        "group": "4fe697c5",
+        "compose": {
+          "layout": {
+            "size": "wide",
+            "kind": "study",
+            "paper": "white",
+            "blocks": [
+              {
+                "type": "image",
+                "image": 0,
+                "role": "thumb"
+              },
+              {
+                "type": "title",
+                "text": "《习惯的力量》：改了又回去"
+              },
+              {
+                "type": "body",
+                "text": "触发—重复—奖赏这套机制，全是案例和故事"
+              }
+            ],
+            "assets": [
+              {
+                "key": "book|习惯的力量 查尔斯·都希格",
+                "name": "习惯的力量",
+                "kind": "cover",
+                "src": "covers/s29451621.jpg",
+                "ratio": 0.7,
+                "found": true
+              }
+            ]
+          },
+          "at": "2026-11-05T01:07:58.719Z"
+        },
+        "report": true
+      }
+    },
+    {
+      "id": "00000009-0000-4000-8000-000000000009",
+      "seq": 10,
+      "at": "2026-11-05T01:07:58.526Z",
+      "body": {
+        "type": "card",
+        "title": "《掌控习惯》：靠机制，不靠意志力",
+        "detail": "讲怎么把一件事变到小得推不掉、挂在一个已经固定的时间上。你每天那半小时口语正缺这一层。",
+        "key": "book-atomic-habits",
+        "face": {
+          "job": "decide",
+          "kind": "study",
+          "number": {
+            "value": "8.8",
+            "label": "豆瓣评分"
+          },
+          "finds": [
+            {
+              "find": "book",
+              "q": "掌控习惯 詹姆斯·克利尔",
+              "name": "掌控习惯"
+            }
+          ],
+          "assets": [
+            {
+              "key": "book|掌控习惯 詹姆斯·克利尔",
+              "name": "掌控习惯",
+              "type": "book",
+              "found": true,
+              "kind": "cover",
+              "src": "covers/s33565235.jpg",
+              "ratio": 0.7,
+              "from": "豆瓣"
+            }
+          ]
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": "核心就几条：提示要看得见（题卡压在电脑上）、第一步小到傻（今晚只说五个题，不写稿）、做完立刻给自己留个记号。用在你口语上，就是别看总目标，看今天有没有真的坐在那儿开口。"
+          },
+          {
+            "type": "facts",
+            "rows": [
+              {
+                "label": "作者",
+                "value": "詹姆斯·克利尔"
+              },
+              {
+                "label": "出版",
+                "value": "2019 年，288 页"
+              },
+              {
+                "label": "评分",
+                "value": "豆瓣 8.8"
+              }
+            ]
+          }
+        ],
+        "shelf": "memory",
+        "group": "4fe697c5",
+        "compose": {
+          "layout": {
+            "size": "wide",
+            "kind": "study",
+            "paper": "white",
+            "blocks": [
+              {
+                "type": "image",
+                "image": 0,
+                "role": "thumb"
+              },
+              {
+                "type": "title",
+                "text": "《掌控习惯》：靠机制，不靠意志力"
+              },
+              {
+                "type": "body",
+                "text": "讲怎么把一件事变到小得推不掉"
+              }
+            ],
+            "assets": [
+              {
+                "key": "book|掌控习惯 詹姆斯·克利尔",
+                "name": "掌控习惯",
+                "kind": "cover",
+                "src": "covers/s33565235.jpg",
+                "ratio": 0.7,
+                "found": true
+              }
+            ]
+          },
+          "at": "2026-11-05T01:07:58.526Z"
+        },
+        "report": true
+      }
+    },
+    {
+      "id": "00000013-0000-4000-8000-000000000013",
+      "seq": 7,
+      "at": "2026-11-05T01:07:36.877Z",
+      "body": {
+        "type": "card",
+        "title": "五周，每天半小时，把口语拉到 6.5",
+        "detail": "用当季（9–12 月）题库练，别用旧的。每天那半小时别超过三件事，宁可少练两个题也要录音回听。",
+        "key": "ielts-speaking-plan",
+        "face": {
+          "job": "do",
+          "kind": "study",
+          "sides": {
+            "a": {
+              "name": "现在",
+              "value": "5.5"
+            },
+            "b": {
+              "name": "12 月目标",
+              "value": "6.5"
+            },
+            "mid": "五周"
+          },
+          "facts": [
+            {
+              "v": "约 12 小时",
+              "label": "总量"
+            },
+            {
+              "v": "10 分钟准备",
+              "label": "每次"
+            }
+          ]
+        },
+        "blocks": [
+          {
+            "type": "steps",
+            "items": [
+              {
+                "text": "第 1 周：Part 1 摸底",
+                "detail": "每天五个高频题，不写稿直接说，录音听三处卡壳。周末看是卡在流利度还是词汇。"
+              },
+              {
+                "text": "第 2 周：Part 2 人物、地点",
+                "detail": "每天一张题卡：1 分钟记关键词，2 分钟说满。练的是撑住两分钟不断。"
+              },
+              {
+                "text": "第 3 周：Part 2 事件、物品",
+                "detail": "同法，加录音复述一遍，把上周重复用的空话换掉。"
+              },
+              {
+                "text": "第 4 周：Part 3 追问",
+                "detail": "练“观点—原因—例子”三句结构，每天五个追问；周末一次全流程模考。"
+              },
+              {
+                "text": "第 5 周：模考和复盘",
+                "detail": "两次全流程计时模考，只改错得最多的三个习惯。考前两天不学新的。"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "评分四块里，5.5 到 6.5 最常见的拦路虎是流利度（停顿、自我纠正）和词汇重复。第一周摸底就是为了看出你卡哪一块，之后按那个偏。"
+          }
+        ],
+        "shelf": "tools",
+        "actions": [
+          {
+            "id": "a1",
+            "title": "今晚就练",
+            "style": "primary",
+            "do": "reply",
+            "value": "今晚八点我开始"
+          }
+        ],
+        "at": "2026-11-04T16:00:00.000Z",
+        "group": "04634d83",
+        "compose": {
+          "layout": {
+            "size": "wide",
+            "kind": "study",
+            "paper": "field",
+            "blocks": [
+              {
+                "type": "faceoff",
+                "text": "五周",
+                "a": {
+                  "name": "现在",
+                  "num": "5.5"
+                },
+                "b": {
+                  "name": "12 月目标",
+                  "num": "6.5"
+                },
+                "mid": "vs"
+              },
+              {
+                "type": "body",
+                "text": "用当季（9–12 月）题库练，别用旧的"
+              }
+            ],
+            "stickers": [
+              {
+                "type": "ticket",
+                "top": "11月5日",
+                "bottom": "周四"
+              }
+            ]
+          },
+          "at": "2026-11-05T01:07:36.876Z"
+        },
+        "updatedAt": "2026-11-05T01:07:36.876Z",
+        "keepUntil": "2026-11-05T16:00:00.000Z"
+      }
+    },
+    {
+      "id": "00000012-0000-4000-8000-000000000012",
+      "seq": 6,
+      "at": "2026-11-05T01:07:36.875Z",
+      "body": {
+        "type": "card",
+        "key": "goal-0f67e146",
+        "title": "12 月雅思口语考到 6.5",
+        "detail": "工作日晚上半小时，每周 5 次",
+        "blocks": [
+          {
+            "type": "goal",
+            "daysLeft": 56,
+            "deadline": "12月31日 周四",
+            "elapsed": 0,
+            "next": {
+              "when": "今晚 20:00",
+              "what": "Part 1 挑五个高频题不写稿录音，听卡在哪"
+            },
+            "level": "现在 5.5，没系统练过"
+          }
+        ],
+        "actions": [
+          {
+            "id": "start",
+            "title": "现在就开始",
+            "style": "primary",
+            "do": "reply",
+            "value": "现在就开始：Part 1 挑五个高频题不写稿录音，听卡在哪"
+          }
+        ],
+        "shelf": "now",
+        "rank": 1,
+        "at": "2026-11-05T12:00:00.000Z",
+        "remind": {
+          "at": "2026-11-05T12:00:00.000Z",
+          "text": "今晚半小时：Part 1 挑五个高频题，不写稿直接说，录下来。"
+        },
+        "compose": {
+          "layout": {
+            "size": "brief",
+            "kind": "life",
+            "paper": "white",
+            "blocks": [
+              {
+                "type": "object",
+                "text": "book"
+              },
+              {
+                "type": "title",
+                "text": "12 月雅思口语考到 6.5"
+              },
+              {
+                "type": "body",
+                "text": "工作日晚上半小时，每周 5 次"
+              }
+            ]
+          },
+          "at": "2026-11-05T01:07:36.873Z"
+        },
+        "updatedAt": "2026-11-05T01:07:36.873Z"
+      }
+    }
+  ]
+}

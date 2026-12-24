@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notify_channel_name">メッセージとリマインダー</string>
+    <string name="widget_description">今日のカード、または次の予定</string>
+    <string name="widget_next_label">次の予定</string>
+    <string name="widget_next_empty">予定はありません</string>
+    <string name="widget_line_empty">Sofy を開いて話しかけてみよう</string>
+    <string name="widget_today">今日</string>
+    <string name="widget_tomorrow">明日 %1$s</string>
+    <string name="widget_tomorrow_all_day">明日</string>
+</resources>

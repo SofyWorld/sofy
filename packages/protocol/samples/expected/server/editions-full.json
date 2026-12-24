@@ -1,0 +1,39 @@
+{
+  "editions": [
+    {
+      "day": "2026-11-05",
+      "id": "2026-11-05-morning",
+      "items": [
+        {
+          "detail": "今晚走二十分钟",
+          "key": "plan-move",
+          "title": "这周动起来"
+        },
+        {
+          "key": "news-1",
+          "pick": true,
+          "title": "新上映"
+        }
+      ],
+      "lead": "早，今天有雨。",
+      "publishedAt": "2026-11-04T23:30:00.000Z",
+      "slot": "morning"
+    }
+  ],
+  "interests": [
+    {
+      "id": "i-1",
+      "origin": "said",
+      "title": "咖啡",
+      "why": "你说早上离不开"
+    },
+    {
+      "id": "i-2",
+      "title": "跑步"
+    }
+  ],
+  "type": "editions",
+  "watching": [
+    "雅思"
+  ]
+}

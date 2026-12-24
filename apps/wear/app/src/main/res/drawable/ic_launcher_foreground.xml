@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sofy 的样子：黑色的圆顶小团子，两只眼睛。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#111111"
+        android:pathData="M30,66 C30,48 40,38 54,38 C68,38 78,48 78,66 C78,70 76,72 72,72 L36,72 C32,72 30,70 30,66 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M45,56 m-3,0 a3,4 0 1,0 6,0 a3,4 0 1,0 -6,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M63,56 m-3,0 a3,4 0 1,0 6,0 a3,4 0 1,0 -6,0" />
+</vector>

@@ -1,0 +1,40 @@
+{
+  "type": "memories",
+  "items": [
+    {
+      "id": 1,
+      "kind": "fact",
+      "text": "养了只猫叫年糕",
+      "observedAt": "2026-11-05T08:00:00.000Z",
+      "section": "life"
+    },
+    {
+      "id": 2,
+      "kind": "situation",
+      "text": "女儿在准备钢琴考级",
+      "observedAt": "2026-11-01T10:00:00Z",
+      "section": "people",
+      "personId": 7
+    }
+  ],
+  "sections": [
+    {
+      "id": "life",
+      "summary": "养猫，爱喝咖啡"
+    },
+    {
+      "id": "people"
+    }
+  ],
+  "people": [
+    {
+      "id": 7,
+      "name": "朵朵",
+      "aliases": [
+        "女儿"
+      ],
+      "relation": "女儿",
+      "circle": "家人"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "push_token",
+  "token": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "environment": "sandbox",
+  "platform": "macos"
+}

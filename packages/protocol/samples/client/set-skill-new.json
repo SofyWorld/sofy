@@ -1,0 +1,7 @@
+{
+  "type": "set_skill",
+  "name": "早报",
+  "when": "每天早上",
+  "steps": "看天气",
+  "enabled": false
+}

@@ -1,0 +1,15 @@
+{
+  "item": {
+    "at": "2026-11-05T08:00:00.000Z",
+    "body": {
+      "clientId": "c-1",
+      "files": [],
+      "images": [],
+      "text": "看看",
+      "type": "user"
+    },
+    "id": "t-6",
+    "seq": 6
+  },
+  "type": "item"
+}

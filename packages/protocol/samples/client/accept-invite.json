@@ -1,0 +1,5 @@
+{
+  "type": "accept_invite",
+  "inviteId": "inv-1",
+  "requestId": "req-2"
+}

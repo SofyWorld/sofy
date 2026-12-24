@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_background">#161618</color>
+    <color name="widget_primary">#F4F4F2</color>
+    <color name="widget_secondary">#8E8E93</color>
+    <color name="widget_card_paper">#1F1F22</color>
+    <color name="widget_card_paper_text">#F4F4F2</color>
+    <color name="widget_card_paper_line">#8E8E93</color>
+</resources>

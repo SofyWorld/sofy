@@ -1,0 +1,6 @@
+{
+  "type": "edit_metric",
+  "id": "c_spending",
+  "action": "rename",
+  "name": "花销"
+}

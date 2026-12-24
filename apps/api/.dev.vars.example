@@ -1,0 +1,7 @@
+# 复制成 .dev.vars（不进 git），填上自己的值。
+DEEPSEEK_API_KEY=
+# 签匿名账号 token 用的密钥，本地随便填一串长随机字符。
+AUTH_SECRET=
+# Claude 的 key（sk-ant- 开头）。key 不属于某个工作区时，还要填工作区 ID（wrkspc_ 开头）。
+ANTHROPIC_API_KEY=
+ANTHROPIC_WORKSPACE_ID=

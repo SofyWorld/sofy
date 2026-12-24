@@ -1,0 +1,76 @@
+{
+  "type": "item",
+  "item": {
+    "id": "c-envelope",
+    "seq": 41,
+    "at": "2026-11-07T08:00:00.000Z",
+    "body": {
+      "type": "card",
+      "key": "bund-memory",
+      "title": "去年今天在外滩",
+      "detail": "那天风很大",
+      "shelf": "now",
+      "updatedAt": "2026-11-07T08:00:00.000Z",
+      "compose": {
+        "layout": {
+          "size": "square",
+          "kind": "life",
+          "paper": "ink",
+          "blocks": [
+            {
+              "type": "eyebrow",
+              "text": "去年今天"
+            },
+            {
+              "type": "title",
+              "text": "去年今天在外滩"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "label": "外滩看灯"
+                },
+                {
+                  "label": "南京路吃生煎"
+                }
+              ]
+            }
+          ],
+          "assets": [
+            {
+              "key": "place|外滩 上海",
+              "name": "外滩",
+              "kind": "photo",
+              "src": "media/aHR0cHM6Ly90aHVtYi53aWtpbWVkaWEub3JnL3dpa2lwZWRpYS9jb21tb25zL3RodW1iLzEvMWQvSHVhbmdzaGFuX3BpY180LmpwZy85NjBweC1IdWFuZ3NoYW5fcGljXzQuanBn",
+              "ratio": 1.5,
+              "found": true
+            }
+          ],
+          "form": "2.2.1",
+          "background": "photo",
+          "title": {
+            "style": "big",
+            "text": "去年今天在外滩"
+          },
+          "label": "去年今天",
+          "corner": {
+            "type": "none"
+          },
+          "data": {
+            "items": [
+              {
+                "text": "外滩看灯"
+              },
+              {
+                "text": "南京路吃生煎"
+              }
+            ],
+            "image": "media/aHR0cHM6Ly90aHVtYi53aWtpbWVkaWEub3JnL3dpa2lwZWRpYS9jb21tb25zL3RodW1iLzEvMWQvSHVhbmdzaGFuX3BpY180LmpwZy85NjBweC1IdWFuZ3NoYW5fcGljXzQuanBn"
+          }
+        },
+        "at": "2026-11-07T08:00:00.000Z"
+      }
+    }
+  }
+}

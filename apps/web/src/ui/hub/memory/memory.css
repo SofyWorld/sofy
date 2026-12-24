@@ -1,0 +1,131 @@
+/*
+ * 记忆一页（照 iPhone MemoryViews.swift、LearnedViews.swift 的数）。行、白卡、组名从 hub.css 拿，这里只放这一页自己的：
+ * 一类的卡、一条条记忆的行、偏好的行和把握条、改说法的输入框、空态样例的那张清单。
+ */
+
+.memory-loading { display: grid; place-items: center; padding-top: var(--card-pad); color: var(--mute); }
+
+/* MARK: 一类的卡：宋体名字加箭头，下面一段话（Sofy 写的）或者最新三条 */
+
+.memory-sections { display: flex; flex-direction: column; gap: var(--row); }
+.memory-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inline);
+  width: 100%;
+  padding: var(--card-pad);
+  color: var(--ink);
+  text-align: start;
+}
+.memory-section:focus-visible { outline-offset: 2px; }
+.memory-section-head { display: flex; align-items: center; gap: var(--inline); }
+.memory-section-head .card-headline { flex: 1; min-width: 0; }
+.memory-section-summary { font-size: 15px; line-height: 1.55; color: var(--ink2); }
+.memory-section-items { display: flex; flex-direction: column; gap: var(--pair); }
+.memory-section-item {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* MARK: 一条条记忆：卡上下不另留白，每行自己上下 12 */
+
+.hub-list.memory-rows { padding: 0; }
+.memory-row,
+.learned-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--row) var(--card-pad);
+}
+.memory-row-text { font-size: 15px; line-height: 1.47; color: var(--ink2); overflow-wrap: anywhere; }
+.memory-row-detail { font-size: 13px; line-height: 1.4; color: var(--mute); }
+
+.memory-page-note,
+.memory-page-gone { padding: 0 var(--card-pad); color: var(--mute); }
+.memory-page-note { font-size: 13px; line-height: 1.45; }
+.memory-page-gone { font-size: 15px; line-height: 1.5; }
+
+/* 组名下面一行灰字说明（你感兴趣的）：和组名挨着，隔 4 */
+.memory-group-head { display: flex; flex-direction: column; gap: var(--pair); }
+.memory-group-note { padding: 0 var(--card-pad); font-size: 14px; line-height: 1.45; color: var(--mute); }
+
+/* MARK: 偏好 */
+
+/* 猜的那条：一句话，右边两个浅底胶囊直接答 */
+.hub-row.learned-guess { gap: var(--inline); }
+.hub-row.learned-guess .hub-row-line { font-size: 15px; font-weight: 500; }
+
+.learned-row { display: flex; flex-direction: column; }
+.learned-strength {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  height: 4px;
+  margin-top: var(--pair);
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.learned-strength::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--share) * 100%);
+  border-radius: 2px;
+  background: var(--ink);
+}
+.learned-answers { display: flex; gap: var(--inline); padding: 0 var(--card-pad) var(--row); margin-top: calc(-1 * var(--pair)); }
+.learned-pill {
+  height: var(--chip);
+  padding: 0 var(--row);
+  border-radius: 999px;
+  /* 浅底和行尾的小胶囊同一种：深色模式下也是比卡亮一点，不是挖下去的洞 */
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.learned-pill.primary { background: var(--ink); color: var(--canvas); }
+
+.learned-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--row);
+  padding: var(--row) var(--card-pad);
+}
+.learned-toggle-title { font-size: 15px; line-height: 1.4; color: var(--ink); }
+.learned-reset {
+  min-height: var(--button);
+  padding: 0 var(--card-pad);
+  font-size: 15px;
+  color: var(--red);
+}
+
+/* MARK: 改说法的输入框：至少三行，跟着字长高 */
+
+.hub-dialog-input.memory-edit-field {
+  display: block;
+  height: auto;
+  min-height: calc(3 * 1.45em + 2 * var(--row));
+  max-height: 40vh;
+  padding: var(--row);
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: start;
+  resize: none;
+  field-sizing: content;
+}
+
+/* MARK: 空态样例里那张「关于你」的清单 */
+
+.hub-list.memory-sample { width: 252px; padding: var(--pair) 0; }
+/* 大字折行时两行匀一点，不剩一个字挂在第二行 */
+.memory-empty .hub-empty-headline { text-wrap: balance; }

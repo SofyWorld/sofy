@@ -1,0 +1,358 @@
+/*
+ * 长期（照 iPhone BodyViews.swift、ModulesView.swift 的 LongTab、PeopleViews.swift 的数）。
+ * 行、组名、白卡、一摞卡都从 hub.css 拿；这里只有长期自己的：数字方块和里面的几种形状、走势页、人物页、资料方块。
+ */
+
+/* MARK: 主角的数：宋体粗体，单位是 14 半粗的无衬线 */
+
+.long-number {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--ink);
+}
+.long-number-value {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: var(--number);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  font-synthesis: none;
+}
+.long-number-unit { margin-right: 3px; font-size: 14px; font-weight: 600; color: var(--ink2); }
+.long-number-unit:last-child { margin-right: 0; }
+
+/* MARK: 数字方块：两列，列间 12；越过线的宽块占一整行 */
+
+.long-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--row); }
+.long-tile-button { display: block; min-width: 0; color: inherit; text-align: start; border-radius: var(--r-tile); }
+.long-tile-button.wide { grid-column: 1 / -1; border-radius: 28px; }
+.long-tile-button:focus-visible { outline-offset: 2px; }
+
+.long-tile {
+  --tint: var(--tone-life);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 170px;
+  padding: 16px;
+  border-radius: var(--r-tile);
+}
+.long-tile.wide { flex-direction: row; gap: var(--row); padding: var(--row); border-radius: 28px; }
+.long-tile-top { display: flex; align-items: baseline; gap: var(--pair); min-width: 0; }
+.long-tile-eyebrow {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.long-tile.wide .long-tile-eyebrow { flex: none; }
+.long-tile-flag { flex: none; font-size: 14px; font-weight: 600; color: var(--tint); }
+.long-tile-number { margin-top: var(--inline); }
+.long-tile-spacer { flex: 1; min-height: var(--inline); }
+.long-tile-figure { display: block; height: 30px; }
+.long-tile-summary {
+  margin-top: var(--inline);
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 宽块：左边 146 宽的画布，这件事类型色的浅底（上 8% 到下 3%，走得越满顶上越深一点） */
+.long-canvas {
+  flex: none;
+  width: 146px;
+  padding: var(--row);
+  border-radius: 16px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--tint) var(--strength, 8%), transparent), color-mix(in srgb, var(--tint) 3%, transparent));
+}
+.long-tile-side { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: var(--inline) var(--inline) var(--inline) 0; }
+.long-tile-headline {
+  margin-top: var(--pair);
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.long-tile-compare {
+  margin-top: var(--pair);
+  font-size: 14px;
+  color: var(--ink2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 压在右上角、越出卡边的贴纸 */
+.long-tile .long-tile-sticker {
+  position: absolute;
+  top: calc(-1 * var(--row));
+  right: calc(-1 * var(--inline));
+  rotate: 8deg;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgb(var(--shadow-rgb) / 0.18));
+}
+
+/* 最后一块：虚线框，「添加一项」 */
+.long-add {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--pair);
+  height: 170px;
+  padding: var(--card-pad);
+  border-radius: var(--r-tile);
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.long-add-title { font-family: var(--serif); font-weight: 800; font-size: 16px; }
+.long-add-line { font-size: 14px; line-height: 1.4; color: var(--mute); }
+
+/* MARK: 形状。主角是类型色、发自己颜色的光；画布上的配角是白色小物件，白底方块上是一层平的浅墨 */
+
+.long-figure { position: relative; display: block; width: 100%; height: 100%; }
+.long-piece.lead { background: var(--tint); box-shadow: 0 6px 8px -2px color-mix(in srgb, var(--tint) 45%, transparent); }
+.long-piece.quiet { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.long-figure.on-canvas .long-piece.quiet {
+  background: var(--card);
+  box-shadow: 0 1px 1px rgb(26 25 23 / 0.06), 0 6px 10px -2px rgb(26 25 23 / 0.1);
+}
+.long-piece.ghost { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+
+/* 环（部分和整体、进度）：画布里一个正圆，中间写字 */
+.long-ring { position: relative; display: block; height: 100%; aspect-ratio: 1; max-width: 100%; margin: 0 auto; }
+.long-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 13; }
+.long-ring-quiet { stroke: var(--card); filter: drop-shadow(0 4px 5px rgb(26 25 23 / 0.08)); }
+.long-ring-lead { stroke: var(--tint); filter: drop-shadow(0 5px 4px color-mix(in srgb, var(--tint) 45%, transparent)); }
+.long-ring-lead.round { stroke-linecap: round; }
+.long-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+.long-ring-label { font-size: 14px; font-weight: 600; color: var(--ink2); }
+.long-ring-amount { font-size: 13px; color: var(--mute); white-space: nowrap; }
+.long-ring-percent { font-family: var(--serif); font-weight: 800; font-size: 24px; font-variant-numeric: tabular-nums; }
+
+/* 分段的条、进度条：贴着底边，10 高 */
+.long-parts,
+.long-progress { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 3px; height: 10px; }
+.long-parts .long-piece { min-width: 4px; border-radius: 4px; }
+.long-progress { border-radius: 5px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.long-progress .long-piece { border-radius: 5px; }
+
+/* 范围：横轴、平常的区间、今天从低到高的细线、今天落在哪的点 */
+.long-band { position: absolute; inset: 0; display: block; }
+.long-band > * { position: absolute; top: 50%; }
+.long-band-axis { left: 0; right: 0; height: 6px; margin-top: -3px; border-radius: 3px; }
+.long-band-usual { height: 18px; margin-top: -9px; border-radius: 9px; }
+.long-band-range { height: 1.5px; margin-top: -0.75px; background: color-mix(in srgb, var(--ink) 30%, transparent); }
+.long-band-dot { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; }
+
+/* 起伏：线和每次量的点 */
+.long-line { position: absolute; inset: 0; display: block; }
+.long-line svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.long-line-path { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.long-line-hint { stroke: color-mix(in srgb, var(--ink) 14%, transparent); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 2 5; }
+.long-line-dot { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; }
+.long-line-dot.last { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; }
+
+/* 打卡：一周七个点 */
+.long-week { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-around; }
+.long-week-day { width: 14px; height: 14px; border-radius: 50%; }
+.long-week-day.done { background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.long-figure.on-canvas .long-week-day.done { background: var(--card); box-shadow: 0 1px 1px rgb(26 25 23 / 0.06), 0 6px 10px -2px rgb(26 25 23 / 0.1); }
+.long-week-day.missed { box-shadow: inset 0 0 0 1.2px color-mix(in srgb, var(--ink) 18%, transparent); }
+
+/* 起伏柱：七根，没数据的那天是一截淡淡的底 */
+.long-bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 5px; }
+.long-bars .long-piece { flex: 1; border-radius: 4px; }
+
+/* MARK: 推进来的页：一个数、一个人 */
+
+.long-page { display: flex; flex-direction: column; gap: var(--group); padding-top: var(--inline); }
+.long-page-head,
+.long-person-head { display: flex; flex-direction: column; gap: var(--pair); padding: 0 var(--card-pad); }
+.long-page-title { font-family: var(--serif); font-weight: 800; font-size: 28px; line-height: 1.25; }
+.long-page-when { font-size: 14px; color: var(--mute); }
+.long-page-head .long-number { margin-top: var(--row); }
+.long-page-line { font-size: 15px; line-height: 1.45; color: var(--ink2); }
+
+.long-trend { display: flex; flex-direction: column; gap: var(--row); padding: var(--card-pad); }
+.long-trend-note { font-size: 14px; line-height: 1.45; color: var(--mute); }
+
+/* 周、月两档 */
+.long-range {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 140px;
+  height: 32px;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.long-range-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc((100% - 4px) / 2);
+  border-radius: 999px;
+  background: var(--raised);
+  box-shadow: 0 0 0 0.5px var(--hairline), 0 2px 6px -1px rgb(var(--shadow-rgb) / 0.18);
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform var(--move);
+}
+.long-range-segment { position: relative; z-index: 1; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--mute); transition: color var(--small); }
+.long-range-segment[aria-selected="true"] { color: var(--ink); }
+
+/* 走势图 */
+.long-chart { width: 100%; height: 180px; }
+.long-chart svg { display: block; overflow: visible; }
+.long-chart-grid { stroke: var(--line); stroke-width: 1; }
+.long-chart-label { fill: var(--mute); font-size: 13px; font-variant-numeric: tabular-nums; }
+.long-chart-bar.lead { fill: var(--accent); }
+.long-chart-bar.quiet { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
+.long-chart-bar.ghost { fill: color-mix(in srgb, var(--ink) 5%, transparent); }
+.long-chart-band { fill: color-mix(in srgb, var(--ink) 6%, transparent); }
+.long-chart-line { fill: none; stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.long-chart-dot { fill: color-mix(in srgb, var(--ink) 45%, transparent); }
+.long-chart-dot.lead { fill: var(--accent); }
+.long-chart-rule { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 4 4; }
+.long-chart-rule.usual { stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-dasharray: 2 3; }
+
+/* 人物页：Sofy 记着的几条，一条一行，下面写哪天说的 */
+.long-memories { padding: var(--inline) 0; overflow: hidden; }
+.long-memory {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: var(--row) var(--card-pad);
+  color: var(--ink);
+  text-align: start;
+}
+.long-memory + .long-memory::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--card-pad);
+  right: var(--card-pad);
+  height: 0.5px;
+  background: var(--line);
+}
+@media (hover: hover) {
+  .long-memory:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }
+}
+.long-memory-text { font-size: 15px; line-height: 1.45; }
+.long-memory-said { font-size: 14px; color: var(--mute); }
+.long-person-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--inline); }
+.long-person-actions .sc-btn { width: 100%; min-width: 0; }
+
+/* MARK: 资料：一摞方块 */
+
+.long-made-openable { height: 100%; border-radius: var(--r-tile); }
+.long-made {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--card-pad);
+  border-radius: var(--r-tile);
+}
+.long-made-title {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.long-made-detail { margin-top: var(--pair); font-size: 14px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.long-made-more { padding: 0 var(--card-pad); }
+.long-made-all { display: flex; flex-direction: column; gap: var(--row); padding-top: var(--inline); }
+
+/* MARK: 空态样例 */
+
+.long-sample-list { width: 250px; padding: var(--pair) 0; border-radius: var(--r-card); }
+.long-sample-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inline);
+  width: 140px;
+  padding: 16px;
+  border-radius: var(--r-tile);
+}
+.long-sample-columns { display: flex; align-items: flex-end; gap: 6px; height: 52px; }
+.long-sample-columns span { width: 10px; border-radius: 5px; background: color-mix(in srgb, var(--tone-rest) 16%, transparent); }
+.long-sample-columns span.lead { background: var(--tone-rest); }
+.long-sample-name { font-size: 14px; font-weight: 600; color: var(--mute); }
+
+/* 改一条记忆的多行输入框：沿用对话框输入框的底色，高度跟着三行字走。 */
+.long-memory-input {
+  display: block;
+  height: auto;
+  min-height: calc(var(--button) * 2);
+  padding: 10px var(--row);
+  resize: none;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* 空态大标题：在逗号处断成两行，别让最后一个字落单，也别从词中间断开。 */
+.long-empty .hub-empty-headline { text-wrap: balance; word-break: keep-all; }
+
+/* 后端排好的一块（ComposedTile.tsx）：证据只亮一处用类型色，其余一层浅墨；字 11 灰，直接标在图上。 */
+.long-answer { display: inline-flex; align-items: baseline; gap: 2px; white-space: nowrap; }
+.long-evidence { display: block; height: 34px; }
+.long-figure-box { position: relative; display: block; width: 100%; height: 100%; }
+.long-evidence-svg { display: block; overflow: visible; }
+.ev-faint { fill: color-mix(in srgb, var(--ink) 8%, transparent); }
+.ev-quiet { fill: color-mix(in srgb, var(--ink) 16%, transparent); }
+.ev-lead { fill: var(--tint); }
+.ev-soft { fill: color-mix(in srgb, var(--tint) 60%, transparent); }
+.ev-tick { fill: color-mix(in srgb, var(--ink) 55%, transparent); }
+.ev-line { fill: none; stroke: color-mix(in srgb, var(--tint) 55%, transparent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ev-now { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.ev-label { position: absolute; font-size: 11px; font-weight: 600; color: var(--mute); white-space: nowrap; line-height: 1; }
+.ev-label.end { text-align: end; }
+.ev-label.center { left: 0; right: 0; text-align: center; overflow: hidden; text-overflow: clip; }
+.ev-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; align-items: end; height: 100%; }
+.ev-day { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.ev-cell { display: block; width: 100%; aspect-ratio: 1; border-radius: 4px; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.ev-cell.done { background: var(--tint); }
+.ev-cell.today { outline: 1.2px dashed var(--mute); outline-offset: -1.2px; }
+.ev-day-label { font-size: 11px; font-weight: 600; color: var(--mute); line-height: 1; white-space: nowrap; }
+.ev-day-label.today { color: var(--ink); }
+.ev-calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; align-content: end; height: 100%; }
+.ev-calendar .ev-cell { aspect-ratio: auto; height: 5px; border-radius: 2px; }
+.ev-calendar.roomy .ev-cell { height: 14px; }
+.ev-parts { display: flex; gap: 2px; align-items: flex-end; height: 100%; }
+.ev-parts.roomy { align-items: center; }
+.ev-part { display: flex; flex-direction: column; gap: 3px; min-width: 4px; flex-basis: 0; }
+.ev-part-bar { display: block; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.ev-part-bar.lead { background: var(--tint); }

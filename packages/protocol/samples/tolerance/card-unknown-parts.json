@@ -1,0 +1,65 @@
+{
+  "type": "item",
+  "item": {
+    "id": "t-4",
+    "seq": 4,
+    "at": "2026-11-05T08:00:00.000Z",
+    "body": {
+      "type": "card",
+      "title": "新东西",
+      "size": "poster",
+      "shelf": "desk",
+      "rank": "high",
+      "sticker": {
+        "kind": "hologram",
+        "beam": 1
+      },
+      "blocks": [
+        {
+          "type": "carousel",
+          "items": []
+        },
+        {
+          "type": "text",
+          "text": "认得的这块留着"
+        },
+        {
+          "type": "rows",
+          "rows": "坏了"
+        }
+      ],
+      "actions": [
+        {
+          "id": "x",
+          "title": "飞",
+          "style": "primary",
+          "do": "fly"
+        },
+        {
+          "id": "ok",
+          "title": "好",
+          "style": "secondary",
+          "do": "reply"
+        }
+      ],
+      "at": "昨天",
+      "keepUntil": 12,
+      "updatedAt": "2026-11-05T08:00:00+08:00",
+      "hubOnly": "yes",
+      "report": 1,
+      "group": 3,
+      "object": {
+        "name": "Not An Object"
+      },
+      "layout": "坏了",
+      "compose": "坏了",
+      "event": {
+        "title": "缺时间"
+      },
+      "remind": {
+        "at": "晚上",
+        "text": "到点"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "device_result",
+  "callId": "call-1",
+  "ok": false,
+  "error": "permission_denied"
+}

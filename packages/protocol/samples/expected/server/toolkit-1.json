@@ -1,0 +1,231 @@
+{
+  "connectors": [
+    {
+      "abilities": [
+        "把面试、看病、约饭这类事加进日历",
+        "看你接下来的安排，在要紧的事之前提醒你准备",
+        "在追的事约好下一次，也写进日历；事情取消了，把那条删掉",
+        "你在 iPhone 设置里加过的 Google、Outlook、飞书、钉钉日历，也一起看得到"
+      ],
+      "blurb": "约好的事写进日历",
+      "by": "iPhone",
+      "group": "time",
+      "groupTitle": "时间和安排",
+      "id": "calendar",
+      "object": "calendar",
+      "permission": "calendar",
+      "privacy": "Sofy 会看你接下来两周的安排，好在面试、出发之前提醒你；只删 Sofy 自己加的那几条，不改你原有的日程。",
+      "status": "on",
+      "symbol": "calendar",
+      "title": "手机日历",
+      "via": "device"
+    },
+    {
+      "abilities": [
+        "「每个工作日」的提醒按法定工作日走：放假不响，调休上班的周末照响",
+        "排计划时算上假期，知道离放假还有几个工作日",
+        "知道今天农历几号、哪天是节气和传统节日"
+      ],
+      "blurb": "放假那几天提醒自动跳过",
+      "by": "公开的放假通知",
+      "group": "time",
+      "groupTitle": "时间和安排",
+      "id": "days",
+      "object": "moon",
+      "privacy": "只用公开的放假数据，不碰你的任何信息。",
+      "status": "builtin",
+      "symbol": "calendar.badge.clock",
+      "title": "节假日和农历",
+      "via": "service"
+    },
+    {
+      "abilities": [
+        "把要办的事加进提醒事项，和你别的清单放在一起"
+      ],
+      "blurb": "放进系统提醒事项",
+      "by": "iPhone",
+      "group": "time",
+      "groupTitle": "时间和安排",
+      "id": "reminders-app",
+      "object": "checklist",
+      "status": "soon",
+      "symbol": "checklist",
+      "title": "提醒事项",
+      "via": "device"
+    },
+    {
+      "abilities": [
+        "搜索网页，答案里带上出处",
+        "打开一个链接，读里面写了什么"
+      ],
+      "blurb": "查新闻、价格、链接",
+      "by": "DeepSeek",
+      "group": "lookup",
+      "groupTitle": "查资料",
+      "id": "web",
+      "object": "globe",
+      "privacy": "只把搜索词和链接发出去，不带你的名字和聊天记录。",
+      "status": "on",
+      "symbol": "globe",
+      "title": "上网查",
+      "via": "service"
+    },
+    {
+      "abilities": [
+        "推荐书、片、番剧和游戏时配上真的封面和评分",
+        "知道你追的番哪天更新、一共几集",
+        "查一本书、一张专辑的作者、出版年份和简介"
+      ],
+      "blurb": "封面、评分、什么时候更新",
+      "by": "豆瓣、Bangumi 等公开资料",
+      "group": "lookup",
+      "groupTitle": "查资料",
+      "id": "library",
+      "object": "ticket",
+      "privacy": "只把书名、片名发出去查，不带你是谁。",
+      "status": "builtin",
+      "symbol": "books.vertical",
+      "title": "书影音资料库",
+      "via": "service"
+    },
+    {
+      "abilities": [
+        "查英文、日文、中文的词义、读音和例句",
+        "备考四六级、雅思、托福时按考纲挑词出题",
+        "找一首古诗的全文和作者，陪孩子背诗"
+      ],
+      "blurb": "查词、出题、背诗有出处",
+      "by": "开源词典",
+      "group": "lookup",
+      "groupTitle": "查资料",
+      "id": "dictionary",
+      "object": "book",
+      "privacy": "词典存在 Sofy 自己这里，查词不发给别人。",
+      "status": "builtin",
+      "symbol": "character.book.closed",
+      "title": "词典和例句",
+      "via": "service"
+    },
+    {
+      "abilities": [
+        "你问天气、穿什么、附近有什么时，看你在哪个城市、那里今明两天的天气",
+        "你出门、换了城市，Sofy 想事情时会考虑进去"
+      ],
+      "blurb": "天气和当地的事",
+      "by": "iPhone",
+      "group": "around",
+      "groupTitle": "身体和身边",
+      "id": "location",
+      "object": "pin",
+      "permission": "location",
+      "privacy": "只到城市，坐标截到约 10 公里，存 60 天。天气用 MET Norway 的预报，只把这个粗坐标发过去，不带你是谁。",
+      "status": "on",
+      "symbol": "location",
+      "title": "大致位置",
+      "via": "device"
+    },
+    {
+      "abilities": [
+        "看你手表记的步数、睡眠、心率和运动",
+        "聊到你累不累、睡得怎么样、练得怎么样时，用实际的数说话",
+        "把手表的数放进长期，数不对劲时告诉你"
+      ],
+      "blurb": "步数、睡眠、心率",
+      "by": "手表",
+      "group": "around",
+      "groupTitle": "身体和身边",
+      "id": "health",
+      "object": "heart",
+      "privacy": "手表用一个单独的设备令牌把数据推给 Sofy，只能往里写，随时可以在这页作废。数据存在你自己的账号里，只在 Sofy 回话用得上时读。",
+      "status": "off",
+      "symbol": "heart.text.square",
+      "title": "健康数据",
+      "via": "link"
+    },
+    {
+      "abilities": [
+        "按你说的找附近的店和地方",
+        "算过去要多久"
+      ],
+      "blurb": "找附近的店、查路线",
+      "by": "Apple 地图",
+      "group": "around",
+      "groupTitle": "身体和身边",
+      "id": "places",
+      "object": "pin",
+      "status": "soon",
+      "symbol": "map",
+      "title": "附近的地方",
+      "via": "device"
+    },
+    {
+      "abilities": [
+        "读你记在 Notion 里的学习计划和笔记",
+        "把周报、错题和计划写回你的 Notion"
+      ],
+      "blurb": "读写你的计划和笔记",
+      "by": "Notion",
+      "group": "accounts",
+      "groupTitle": "你的账号",
+      "id": "notion",
+      "object": "document",
+      "privacy": "在 Notion 里登录授权后才能用：只碰你授权给 Sofy 的页面，随时可以在这页断开。",
+      "status": "off",
+      "symbol": "doc.text",
+      "title": "Notion",
+      "via": "account"
+    },
+    {
+      "abilities": [
+        "在 Telegram 里私聊 Sofy，她照常回你",
+        "和 App 里是同一个 Sofy，聊过的都记得"
+      ],
+      "blurb": "在 Telegram 里找 Sofy 聊",
+      "by": "Telegram",
+      "group": "accounts",
+      "groupTitle": "你的账号",
+      "id": "telegram",
+      "object": "envelope",
+      "privacy": "只看你私聊发给 Sofy 的文字，不进群。随时可以在这页断开。",
+      "status": "soon",
+      "symbol": "paperplane",
+      "title": "Telegram",
+      "via": "account"
+    },
+    {
+      "abilities": [
+        "在哪儿都能输入 /sofy 加一句话，回话只有你看得到",
+        "和 App 里是同一个 Sofy，聊过的都记得"
+      ],
+      "blurb": "在 Discord 里用 /sofy 找她",
+      "by": "Discord",
+      "group": "accounts",
+      "groupTitle": "你的账号",
+      "id": "discord",
+      "object": "gamepad",
+      "privacy": "只看你用 /sofy 发给她的话，不读频道。随时可以在这页断开。",
+      "status": "soon",
+      "symbol": "gamecontroller",
+      "title": "Discord",
+      "via": "account"
+    },
+    {
+      "abilities": [
+        "在 Slack 里给 Sofy 发私信，她照常回你",
+        "和 App 里是同一个 Sofy，聊过的都记得"
+      ],
+      "blurb": "在 Slack 里私聊 Sofy",
+      "by": "Slack",
+      "group": "accounts",
+      "groupTitle": "你的账号",
+      "id": "slack",
+      "object": "briefcase",
+      "privacy": "只看你私聊发给 Sofy 的话，不读频道。随时可以在这页断开。",
+      "status": "soon",
+      "symbol": "number",
+      "title": "Slack",
+      "via": "account"
+    }
+  ],
+  "type": "toolkit"
+}

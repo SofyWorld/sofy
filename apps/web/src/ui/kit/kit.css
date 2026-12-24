@@ -1,0 +1,104 @@
+.inline-error {
+  min-height: 1.4em;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--red);
+  text-align: start;
+  transition: opacity var(--small);
+}
+.inline-error[aria-hidden="true"] { opacity: 0; }
+.inline-error.center { text-align: center; }
+
+.clay-object { object-fit: contain; flex: none; user-select: none; }
+
+.glass-circle {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink);
+  flex: none;
+}
+
+/* 抽屉：手机上从下面弹上来，满屏宽、顶上圆角；电脑上是屏幕中间的一张 */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--scrim);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fade-in 200ms ease-out both;
+}
+@keyframes sheet-up {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.sheet {
+  position: relative;
+  width: 100%;
+  max-height: calc(100% - 24px - var(--top-safe));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--canvas);
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  padding: var(--row) var(--margin) calc(var(--card-pad) + var(--bottom-safe));
+  box-shadow: 0 -10px 40px -20px rgb(var(--shadow-rgb) / 0.4);
+  animation: sheet-up var(--move) both;
+  scrollbar-width: none;
+}
+.sheet::-webkit-scrollbar { display: none; }
+/* 打开时焦点挪进抽屉是为了读屏和键盘，不在整张抽屉外面描一圈。 */
+.sheet:focus-visible { outline: none; }
+.sheet.compact { max-width: 520px; }
+.sheet-grabber {
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  margin: 0 auto var(--row);
+}
+.sheet-close {
+  position: absolute;
+  top: var(--row);
+  right: var(--row);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+@media (min-width: 700px) {
+  .sheet-backdrop { align-items: center; padding: var(--group); }
+  .sheet {
+    max-width: 560px;
+    max-height: min(820px, calc(100% - 64px));
+    border-radius: var(--r-card);
+    padding-bottom: var(--card-pad);
+  }
+  .sheet-grabber { visibility: hidden; }
+}
+
+.toast-layer {
+  position: fixed;
+  top: calc(var(--top-safe) + 64px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 var(--margin);
+}
+.toast {
+  max-width: 420px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: center;
+  animation: rise var(--rise) both;
+}

@@ -1,0 +1,24 @@
+{
+  "type": "card_attention",
+  "widget": true,
+  "cards": [
+    {
+      "key": "plan-move",
+      "title": "这周动起来",
+      "shownMinutes": 12,
+      "taps": 1,
+      "flips": 2,
+      "lastTapAt": "2026-11-05T08:00:00Z",
+      "after": "chatted",
+      "leading": true
+    },
+    {
+      "key": "news-1",
+      "title": "新上映",
+      "shownMinutes": 3,
+      "taps": 0,
+      "flips": 0,
+      "leading": false
+    }
+  ]
+}

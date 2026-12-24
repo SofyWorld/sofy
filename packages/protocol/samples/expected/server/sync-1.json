@@ -1,0 +1,11 @@
+{
+  "flags": {
+    "billing": false,
+    "cloud_voice": false,
+    "stories": false
+  },
+  "hasMore": false,
+  "items": [],
+  "replace": true,
+  "type": "sync"
+}

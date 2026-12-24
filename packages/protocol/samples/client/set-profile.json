@@ -1,0 +1,7 @@
+{
+  "type": "set_profile",
+  "name": "小林",
+  "avatar": {
+    "preset": "animal-5"
+  }
+}

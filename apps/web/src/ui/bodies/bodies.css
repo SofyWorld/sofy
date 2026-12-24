@@ -1,0 +1,611 @@
+/*
+ * 对话里那几样不走卡片数据的东西：票根、任意门、旅程、写好的一段话、文件、阅读器、Sofy 排的卡。
+ * 数都照 iPhone（TicketPicker、GadgetCards、FeedViews、FileCards、FileReader、MarkdownDocument、PageCard）。
+ * 颜色、间距、圆角、字号从 theme.css 取；iPhone 上用了、theme.css 里没有的几个数（票的尺寸、文件块的圆角 18）
+ * 写成各自组件上的局部变量。
+ */
+
+/* MARK: 卡片骨架（CardShell：四边 12 + 字再缩 8，区与区之间 12） */
+
+.body-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--row);
+  width: 100%;
+  min-width: 0;
+  padding: var(--card-pad);
+  color: var(--ink);
+  text-align: start;
+}
+.body-card.tappable { cursor: pointer; }
+.body-card-header { display: flex; flex-direction: column; min-width: 0; }
+.body-card-eyebrow { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--mute); }
+.body-card-title {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.body-card-eyebrow + .body-card-title { margin-top: var(--inline); }
+.body-card-detail {
+  margin-top: var(--pair);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mute);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.body-card-content { min-width: 0; }
+.body-card-actions { display: flex; min-width: 0; }
+.body-actions-row { display: flex; flex-wrap: wrap; gap: var(--inline); }
+
+/* 卡里的胶囊（CardButton 的 chip）：15 半粗，左右 16，高 32；主按钮墨色实底，次按钮凹进去 */
+.body-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--inline);
+  height: var(--chip);
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.body-chip.primary { background: var(--ink); color: var(--canvas); }
+
+/* MARK: 票根（TicketPicker） */
+
+.ticket-picker,
+.ticket-flying {
+  --ticket-height: 84px;
+  --ticket-stub: 68px;
+  --ticket-radius: 16px;
+  --ticket-notch: 6px;
+}
+.ticket-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inline);
+  width: 100%;
+  padding: var(--inline);
+  /* 纸的圆角 = 票的圆角 + 两者之间的 8（同心） */
+  border-radius: calc(var(--ticket-radius) + var(--inline));
+}
+.ticket-slot { position: relative; height: var(--ticket-height); min-width: 0; }
+.ticket-slot.picked { z-index: 1; }
+.ticket {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: start;
+  color: var(--ink);
+  /* 影子挂在票的形状上：贴着时小而软，拿起来时大而软，都笔直往下 */
+  filter: drop-shadow(0 2px 4px rgb(var(--shadow-rgb) / 0.1));
+  transition: transform var(--settle), opacity var(--small), filter var(--settle);
+}
+.ticket:disabled { cursor: default; }
+.ticket.lifted {
+  transform: translateY(-6px) rotate(-3deg) scale(1.03);
+  filter: drop-shadow(0 14px 16px rgb(var(--shadow-rgb) / 0.22));
+}
+.ticket.stepped-back { opacity: 0.82; transform: scale(0.98); }
+.ticket.flown { opacity: 0; }
+.ticket-shape { position: relative; display: block; height: 100%; }
+/* 圆角矩形，存根和票身交界的上下两头各咬掉一个半圆 */
+.ticket-face {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--ticket-radius);
+  background: var(--card);
+  -webkit-mask-image:
+    radial-gradient(circle at var(--ticket-stub) 0, transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px)),
+    radial-gradient(circle at var(--ticket-stub) 100%, transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle at var(--ticket-stub) 0, transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px)),
+    radial-gradient(circle at var(--ticket-stub) 100%, transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px));
+  mask-composite: intersect;
+}
+/* 存根：任务色的色场，上面亮一档、下面暗一档，上三分之一再亮 17%，上沿一道亮线 */
+.ticket-stub {
+  --tone: var(--tone-life);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--ticket-stub);
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: #fff;
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.17) 0%, rgb(255 255 255 / 0.102) 22%, rgb(255 255 255 / 0) 36%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--tone) 94%, #fff), var(--tone) 50%, color-mix(in srgb, var(--tone) 90%, #000));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.38);
+}
+.ticket-stub.tone-study { --tone: var(--tone-study); }
+.ticket-stub.tone-sport { --tone: var(--tone-sport); }
+.ticket-stub.tone-rest { --tone: var(--tone-rest); }
+.ticket-stub.tone-done { --tone: var(--tone-done); }
+.ticket-stub.tone-life { color: var(--on-life); }
+.ticket-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--pair);
+  padding: 0 16px;
+  background: var(--card);
+}
+.ticket-title {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ticket-detail {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--mute);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+/* 撕口：存根和票身之间一道虚线，两头离缺口 2 */
+.ticket-perforation {
+  position: absolute;
+  left: calc(var(--ticket-stub) - 0.5px);
+  top: calc(var(--ticket-notch) + 2px);
+  bottom: calc(var(--ticket-notch) + 2px);
+  width: 1px;
+  background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--mute) 45%, transparent) 0 3px, transparent 3px 6px);
+}
+/* 撕走以后原位留的虚线框 */
+.ticket-outline {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: color-mix(in srgb, var(--mute) 50%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+  animation: fade-in 200ms both;
+}
+/* 飞着的那张：挂在最上层，不接手指 */
+.ticket-flying {
+  position: fixed;
+  z-index: 60;
+  margin: 0;
+  pointer-events: none;
+  transition: none;
+  transform-origin: 50% 50%;
+}
+.ticket-bump {
+  position: fixed;
+  z-index: 61;
+  height: 22px;
+  padding: 0 var(--inline);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+}
+
+/* MARK: 任意门（DoorCard、DoorArt） */
+
+.door-art-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: var(--pair);
+}
+.door-art {
+  --door-ink: var(--ink);
+  position: relative;
+  flex: none;
+  width: 176px;
+  height: 118px;
+}
+.door-art.tinted { --door-ink: var(--door-light); }
+.door-art svg { display: block; overflow: visible; }
+.door-ground { fill: var(--ink); }
+.door-glow { fill: color-mix(in srgb, var(--door-ink) 14%, transparent); }
+.door-shut { fill: var(--card); }
+.door-seam { fill: var(--ink); }
+.door-frame { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.door-leaf { fill: var(--card); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.door-figure { position: absolute; left: 59px; bottom: 4px; width: 58px; line-height: 0; }
+.door-figure canvas,
+.host-badge canvas { display: block; }
+/* 盖在卡上的章：衬线字，细边框，歪一点 */
+.door-stamp {
+  position: absolute;
+  top: var(--pair);
+  right: 0;
+  padding: 3px 8px;
+  border: 1.6px solid var(--ink);
+  border-radius: 5px;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 1.5px;
+  color: var(--ink);
+  transform: rotate(-9deg);
+  opacity: 0.85;
+}
+.door-text { display: flex; flex-direction: column; gap: var(--pair); padding-top: var(--row); min-width: 0; }
+.door-title {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.door-detail {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mute);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* MARK: 旅程（JourneyCard）、主持人的小像（HostBadge） */
+
+.host-badge { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.journey { width: 100%; padding: 0 var(--row); }
+.journey-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--inline);
+  padding: var(--card-pad);
+  border-radius: var(--r-card);
+  background: var(--panel);
+  text-align: center;
+}
+.journey-head { display: flex; align-items: center; gap: var(--inline); font-size: 14px; line-height: 1.4; color: var(--ink); }
+.journey-summary {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--mute);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+.journey-meta { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--mute); font-variant-numeric: tabular-nums; }
+
+/* MARK: 写好的一段话（DraftCard） */
+
+.draft-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* MARK: 文件（FileTile、FileRowLabel、FileGlyph、DocumentCard） */
+
+.file-tile {
+  --file-tile-radius: 18px;
+  align-self: flex-end;
+  max-width: 280px;
+  min-width: 0;
+  padding: var(--row) var(--card-pad) var(--row) var(--row);
+  border-radius: var(--file-tile-radius);
+  background: var(--panel);
+  color: var(--ink);
+  text-align: start;
+}
+.file-row { display: flex; align-items: center; gap: var(--row); min-width: 0; }
+.file-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.file-row-name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.file-row-subtitle { font-size: 14px; line-height: 1.35; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-glyph { position: relative; display: inline-grid; place-items: center; flex: none; color: var(--ink2); }
+.file-glyph-page { position: absolute; inset: 0; overflow: visible; fill: var(--card); filter: drop-shadow(0 0.5px 1.5px rgb(0 0 0 / 0.08)); }
+.file-glyph-symbol { position: relative; }
+.document-file { display: flex; align-items: center; gap: var(--row); min-width: 0; }
+.document-subtitle { font-size: 14px; line-height: 1.4; color: var(--mute); min-width: 0; }
+
+/* MARK: 阅读器（FileReader）：手机上从下面弹上来、几乎满屏；电脑上屏幕中间宽一点、高一点的一张 */
+
+.sheet:has(> .file-reader) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: calc(100% - 24px - var(--top-safe));
+  padding: var(--row) 0 0;
+}
+.sheet:has(> .file-reader) > .sheet-grabber { display: none; }
+@media (min-width: 700px) {
+  .sheet:has(> .file-reader) { max-width: 760px; height: min(860px, calc(100% - 64px)); max-height: min(860px, calc(100% - 64px)); padding-bottom: 0; }
+}
+.file-reader { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.file-reader-head { flex: none; height: 32px; margin: 0 52px; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.file-reader-title { font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-reader-action {
+  position: absolute;
+  top: var(--row);
+  left: var(--row);
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.file-reader-body { position: relative; flex: 1; min-height: 0; margin-top: var(--inline); overflow: auto; overscroll-behavior: contain; }
+.file-reader-state {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--inline);
+  padding: var(--group) var(--margin) calc(var(--page) + var(--bottom-safe));
+  text-align: center;
+}
+.file-reader-state .body-chip { margin-top: var(--row); }
+.file-reader-spinner { width: 28px; height: 28px; color: var(--mute); }
+.file-reader-alert { color: var(--mute); margin-bottom: var(--pair); }
+.file-reader-state-title { font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; }
+.file-reader-state-detail { max-width: 420px; font-size: 15px; line-height: 1.5; color: var(--mute); }
+.file-reader-empty { font-size: 16px; line-height: 1.5; color: var(--mute); }
+.file-reader-empty.padded { padding: var(--card-pad); }
+
+/* 正文一栏：两边 20，最宽 680，居中；上 20、下 52 */
+.file-column {
+  max-width: calc(680px + 2 * var(--card-pad));
+  margin: 0 auto;
+  padding: var(--card-pad) var(--card-pad) calc(var(--page) + var(--bottom-safe));
+}
+.file-text { display: flex; flex-direction: column; gap: 14px; }
+.reading-text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.file-code {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: pre;
+  tab-size: 4;
+  scrollbar-width: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.file-image { min-height: 100%; display: grid; place-items: center; padding: var(--card-pad) var(--card-pad) calc(var(--card-pad) + var(--bottom-safe)); }
+.file-image img { max-width: 100%; height: auto; }
+.file-pdf { position: absolute; inset: 0; }
+.file-pdf iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--panel); }
+.file-pdf-open {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--card-pad) + var(--bottom-safe));
+  width: max-content;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--inline);
+  height: var(--button);
+  padding: 0 var(--card-pad);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+/* 网页：和页面同一种深浅，里面的默认排版跟着换 */
+.file-html { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; color-scheme: light; }
+
+/* 表格：表头钉在上面，隔一行一道浅灰 */
+.file-csv { width: max-content; min-width: 100%; padding: 0 var(--row) calc(var(--page) + var(--bottom-safe)); }
+.file-csv table { border-collapse: collapse; table-layout: fixed; }
+.file-csv th,
+.file-csv td {
+  padding: 9px 8px;
+  text-align: start;
+  vertical-align: top;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.file-csv th { position: sticky; top: 0; z-index: 1; font-weight: 600; background: var(--canvas); box-shadow: inset 0 -0.5px 0 var(--line); }
+.file-csv tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--panel) 60%, transparent); }
+.file-csv-cell {
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.file-csv-note { max-width: 560px; padding: var(--card-pad); font-size: 14px; line-height: 1.45; color: var(--mute); }
+
+/* MARK: Markdown（MarkdownDocument） */
+
+.md { display: flex; flex-direction: column; min-width: 0; color: var(--ink); }
+.md-h { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.md-h1 { font-family: var(--serif); font-weight: 800; font-size: 28px; line-height: 1.35; }
+.md-h2 { font-family: var(--serif); font-weight: 800; font-size: 20px; line-height: 1.5; }
+.md-h3 { font-size: 17px; font-weight: 600; line-height: 1.4; }
+.md-h4 { font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--ink2); }
+.md-p {
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.md-p.quoted,
+.md-li.quoted .md-p { color: var(--ink2); }
+.md strong { font-weight: 600; }
+.md a { color: var(--accent); text-decoration: none; }
+.md a:hover { text-decoration: underline; }
+.md-inline-code { font-family: var(--mono); font-size: 0.92em; }
+/* 引用：左边一道竖线，离字 14 */
+.md-quote { position: relative; padding-inline-start: 14px; }
+.md-quote::before { content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 3px; background: var(--line); }
+/* 列表：记号灰色、等宽数字，右对齐在 18 宽里，离字 8 */
+.md-li { display: flex; align-items: baseline; gap: var(--inline); }
+.md-li .md-p { flex: 1; min-width: 0; }
+.md-marker { flex: none; min-width: 18px; text-align: end; font-size: 16px; line-height: 1.7; color: var(--mute); font-variant-numeric: tabular-nums; }
+.md-code { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 16px; border-radius: var(--r-inset); background: var(--panel); }
+.md-code-language { font-size: 14px; line-height: 1.35; color: var(--mute); }
+.md-code pre {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  scrollbar-width: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.md-table { overflow-x: auto; scrollbar-width: none; }
+/* 和 iPhone 一样：每列按内容长到最宽 260 才折行，整张表宽了就左右滑，不把格子挤窄 */
+.md-table table { width: max-content; border-collapse: collapse; }
+.md-table th,
+.md-table td { padding: 10px 20px 10px 0; text-align: start; vertical-align: top; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.md-table th { font-weight: 600; border-bottom: 0.5px solid color-mix(in srgb, var(--ink) 60%, transparent); }
+.md-table tbody tr + tr td { border-top: 0.5px solid var(--line); }
+.md-cell { min-width: 64px; max-width: 260px; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.md-rule { width: 100%; height: 0.5px; margin: 0; border: 0; background: var(--line); }
+
+/* MARK: Sofy 排的卡（PageCard） */
+
+.page-card { position: relative; margin-inline: -20px; }
+.page-card-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  transform-origin: 0 0;
+  /* 卡片网页一直是浅色的纸：和它同一种深浅，浏览器才不会在 iframe 后面垫一层不透明的底 */
+  color-scheme: light;
+  opacity: 0;
+  transition: opacity var(--small);
+}
+.page-card.drawn .page-card-frame { opacity: 1; }
+.page-card-placeholder { position: absolute; }
+.page-placeholder {
+  height: 200px;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--card);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.06), 0 12px 34px rgb(0 0 0 / 0.12);
+}
+/* 一道浅光从左往右扫过去：亮带宽是骨架宽的 0.6，1.6 秒一趟 */
+.page-placeholder-bars {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px 24px 0;
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.45) 38.46%, #000 50%, rgb(0 0 0 / 0.45) 61.54%);
+  -webkit-mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.45) 38.46%, #000 50%, rgb(0 0 0 / 0.45) 61.54%);
+  mask-size: 260% 100%;
+  mask-repeat: no-repeat;
+  animation: page-shimmer 1.6s linear infinite;
+}
+.page-placeholder-bars span { display: block; flex: none; width: 100%; max-width: 100%; border-radius: 999px; background: color-mix(in srgb, var(--line) 80%, transparent); }
+@keyframes page-shimmer {
+  from { -webkit-mask-position: 81.25% 0; mask-position: 81.25% 0; }
+  to { -webkit-mask-position: 18.75% 0; mask-position: 18.75% 0; }
+}
+/* 右键、长按卡片的小菜单 */
+.page-menu {
+  position: fixed;
+  z-index: 70;
+  min-width: 200px;
+  padding: 6px;
+  border-radius: var(--r-field);
+  display: flex;
+  flex-direction: column;
+  transform-origin: top left;
+  animation: page-menu-in 200ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.page-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--card-pad);
+  height: var(--button);
+  padding: 0 14px;
+  border-radius: 14px;
+  font-size: 16px;
+  color: var(--ink);
+  text-align: start;
+}
+.page-menu button:hover,
+.page-menu button:focus-visible { outline: none; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+@keyframes page-menu-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* MARK: 深色 */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .door-art.tinted { --door-ink: var(--door-dark); }
+  :root:not([data-theme="light"]) .file-html { color-scheme: dark; }
+}
+:root[data-theme="dark"] .door-art.tinted { --door-ink: var(--door-dark); }
+:root[data-theme="dark"] .file-html { color-scheme: dark; }

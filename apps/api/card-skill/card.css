@@ -1,0 +1,149 @@
+/* Sofy 卡片的样式：令牌、卡壳、手艺词汇（s2）、材料（s3）、发光（s4）。卡片永远在浅色的 App 表面上。 */
+:root{
+  --app-ground:#FAF9F6; --app-paper:#FFFFFF; --app-ink:#1A1917; --app-ink2:#4A4843; --app-mute:#76736B; --app-hair:#E6E2DA;
+  --ai:#002FA7; --ai-l:#1840C4; --ai-d:#00237E; --shu:#D63A16; --shu-l:#EA4E22; --shu-d:#B42C0E; --kik:#5B2BB5; --kik-l:#6E3FCC; --kik-d:#45208E;
+  --yam:#F5B800; --yam-l:#FFC81A; --yam-d:#E0A500; --wak:#00875A; --wak-l:#12A06C; --wak-d:#006B47;
+  --shadow:0 1px 0 rgba(26,25,23,.06),0 18px 34px -18px rgba(26,25,23,.42);
+  --shadow-lift:0 2px 0 rgba(26,25,23,.05),0 30px 50px -22px rgba(26,25,23,.5);
+  --serif:"New York","Newsreader",ui-serif,Georgia,serif;
+  --zh:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans","Noto Sans SC",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+/* ---------- the card shell: designed at 353 wide on the 393 grid, always on the light app surface ---------- */
+.s.gcard{width:353px;position:relative;font-family:var(--sans);color:var(--app-ink);line-height:1.5;text-align:left}
+.card{border-radius:32px;padding:12px;position:relative;background:var(--app-paper);color:var(--app-ink);box-shadow:var(--shadow)}
+.card .in{padding:20px 20px 12px}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts span,.acts button{flex:1;height:52px;border-radius:20px;display:grid;place-items:center;font:600 17px/1 var(--sans);border:0;color:inherit}
+.b-ink{background:var(--app-ink);color:#fff!important}
+.b-soft{background:rgba(26,25,23,.07)}
+.stk{position:absolute;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(26,25,23,.26))}
+.poster{color:#fff;box-shadow:var(--shadow-lift);display:flex;flex-direction:column}
+.poster .acts .pri{background:#fff;color:var(--app-ink)}
+.poster .acts .sec{background:rgba(255,255,255,.2);color:inherit}
+.f-shu{background:linear-gradient(165deg,var(--shu-l),var(--shu) 55%,var(--shu-d))}
+.f-ai{background:linear-gradient(165deg,var(--ai-l),var(--ai) 55%,var(--ai-d))}
+.f-kik{background:linear-gradient(165deg,var(--kik-l),var(--kik) 55%,var(--kik-d))}
+.f-yam{background:linear-gradient(165deg,var(--yam-l),var(--yam) 55%,var(--yam-d));color:#1A1917!important}
+.f-yam .acts .sec{background:rgba(26,25,23,.1)}
+.f-wak{background:linear-gradient(165deg,var(--wak-l),var(--wak) 55%,var(--wak-d))}
+
+/* ---------- 1.3 craft vocabulary: what the model may use, nothing else ---------- */
+.s2{width:353px;overflow:hidden}
+.s2 .in{padding:20px 20px 12px;display:flex;flex-direction:column;gap:12px;position:relative}
+.s2 .in>*{min-width:0}
+/* nothing grows past the column it was given: a grid cell or flex item never widens to its content and pushes the row off the card */
+.s2 .in *{min-width:0}
+/* except a time, date or number: it is one word, never broken across lines, and its column is as wide as the widest one (11/4–7, 10/24 起) */
+.s2 .in .t-num,.s2 .in .t-num-s,.s2 .in .t-code{white-space:nowrap;min-width:max-content}
+.s2 .t-display{font-family:var(--zh);font-weight:900;line-height:1;letter-spacing:-.02em;margin:4px 0 0 -2px}
+.s2 .t-display.lat{font-family:var(--serif);font-weight:800;line-height:.88;letter-spacing:-.045em;margin-left:-4px}
+.s2 .t-title{font-family:var(--zh);font-weight:900;font-size:20px;line-height:1.4;color:inherit}
+.s2 .t-h{font-family:var(--zh);font-weight:900;font-size:24px;line-height:1.3}
+.s2 .t-num{font-family:var(--serif);font-weight:800;font-size:28px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.s2 .t-num-s{font-family:var(--serif);font-weight:800;font-size:20px;line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
+.s2 .t-body{font-family:var(--sans);font-size:17px;line-height:1.55;color:inherit}
+.s2 .t-note{font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--app-mute)}
+.s2 .t-label{font-family:var(--sans);font-weight:600;font-size:14px;line-height:1.3;letter-spacing:.02em}
+.s2 .t-vert{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.08em}
+.s2 .c-k{color:var(--k-t)}.s2 .c-ink{color:var(--app-ink)}.s2 .c-mute{color:var(--app-mute)}.s2 .c-white{color:#fff}
+.s2 .bg-k{background:var(--k);color:#fff}.s2 .bg-k-soft{background:var(--k-soft)}.s2 .bg-ink{background:var(--app-ink);color:#fff}
+.s2 .grad-k{background:linear-gradient(165deg,var(--k-l),var(--k) 55%,var(--k-d));color:#fff}
+.s2 .bg-paper{background:#fff}.s2 .bg-ground{background:var(--app-ground)}
+.s2 .bg-k .t-note,.s2 .grad-k .t-note,.s2 .bg-ink .t-note{color:rgba(255,255,255,.82)}
+.s2 .bleed{margin-left:-20px;margin-right:-20px}
+.s2 .lift{box-shadow:0 1px 0 rgba(26,25,23,.05),0 14px 24px -14px rgba(26,25,23,.45)}
+.s2 img.m-obj{max-width:100%;height:auto;filter:drop-shadow(0 10px 12px rgba(26,25,23,.22))}
+.s2 svg{max-width:100%;height:auto;display:block;overflow:visible}
+.s2 svg text{font-family:var(--sans)}
+.s2 iframe.play{width:calc(100% + 40px);margin:0 -20px;border:0;display:block;background:transparent}
+/* 海报的高度由内容撑出来：一个时间、一句话、两个按钮不撑到 420 */
+.s2.poster .in{flex:1}
+.s2.poster .c-ink{color:inherit}
+.s2.poster .c-k{color:inherit}
+.s2.poster .c-mute,.s2.poster .t-note{color:inherit;opacity:.86}
+.s2.poster.f-yam .c-white{color:var(--app-ink)}
+.s2.cele{background:linear-gradient(170deg,#FFF6EC,#FBE3CF)}
+/* ---------- 1.4 finished materials: the model names a material, the engine supplies the craft ---------- */
+.s2{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.s2.poster,.s2 .grad-k{background:var(--grain),linear-gradient(165deg,var(--k-l),var(--k) 55%,var(--k-d))}
+.s2 .bg-k{background:var(--grain),var(--k)}
+.s2 .bg-ink{background:var(--grain),#1A1917}
+.s2 .bg-k-soft{background:linear-gradient(170deg,color-mix(in srgb,var(--k) 11%,#fff),color-mix(in srgb,var(--k) 4%,#fff));box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.s2 .bg-ground{background:linear-gradient(170deg,#F7F5F0,#F1EEE7)}
+/* paper: a real piece of paper lying on the card */
+.s2 .m-paper{background:#fff;border-radius:20px;box-shadow:0 1px 0 rgba(26,25,23,.04),0 1px 2px rgba(26,25,23,.06),0 16px 28px -16px rgba(26,25,23,.38)}
+/* sticker: white die-cut edge, a little tilt */
+.s2 .m-sticker{background:var(--grain),linear-gradient(165deg,var(--k-l),var(--k) 60%,var(--k-d));color:#fff;border-radius:16px;box-shadow:0 0 0 5px #fff,0 14px 22px -10px rgba(26,25,23,.45);transform:rotate(-4deg)}
+/* ticket: punched notches, a perforation line */
+.s2 .m-ticket{position:relative;border-radius:16px;background:var(--grain),linear-gradient(165deg,var(--k-l),var(--k) 60%,var(--k-d));color:#fff;
+  -webkit-mask:radial-gradient(circle 10px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 10px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
+  filter:drop-shadow(0 12px 14px rgba(26,25,23,.25))}
+.s2 .m-ticket::after{content:"";position:absolute;left:14px;right:14px;top:62%;border-top:2px dotted rgba(255,255,255,.45)}
+.s2 .m-ticket.ink{background:var(--grain),linear-gradient(165deg,#3A3834,#1A1917)}
+/* spine: a book, a box, a tube standing up */
+.s2 .m-spine{position:relative;border-radius:4px 4px 3px 3px;background:var(--grain),linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.12) 18%,rgba(0,0,0,0) 40%,rgba(0,0,0,.14)),var(--k);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:16px 0;box-shadow:0 12px 16px -10px rgba(26,25,23,.5)}
+.s2 .m-spine::before,.s2 .m-spine::after{content:"";position:absolute;left:0;right:0;height:3px;background:rgba(255,255,255,.55)}
+.s2 .m-spine::before{top:10px}.s2 .m-spine::after{bottom:10px}
+.s2 .m-spine.ink{background:var(--grain),linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.1) 18%,rgba(0,0,0,0) 40%,rgba(0,0,0,.2)),#1F1E1B}
+.s2 .m-spine.paper{background:var(--grain),linear-gradient(90deg,rgba(0,0,0,.08),rgba(255,255,255,.4) 18%,rgba(0,0,0,0) 40%,rgba(0,0,0,.06)),#F3EFE6;color:var(--app-ink)}
+.s2 .m-spine.paper::before,.s2 .m-spine.paper::after{background:var(--k)}
+/* numbers: the unit is always small, set by the engine */
+.s2 .u{font-family:var(--zh);font-weight:900;font-size:.34em;letter-spacing:0;margin-left:.12em;vertical-align:baseline}
+.s2 .t-num .u,.s2 .t-num-s .u{font-size:max(14px,.6em)}
+.s2 .t-display .u.pre{margin:0 .1em 0 0}
+.s2 .more{font:600 15px var(--sans);color:var(--app-mute)}
+.s2 .bg-k,.s2 .grad-k,.s2 .bg-ink,.s2 .bg-k-soft,.s2 .bg-ground{border-radius:20px}
+.s2 .t-display.lat{line-height:.92;padding-top:.05em}
+.s2 .m-ticket *,.s2 .m-ticket .c-k,.s2 .m-ticket .c-ink,.s2 .m-ticket .c-mute{color:var(--on-k,#fff)!important}
+.s2 .m-ticket.ink *{color:#fff!important}
+.s2 .m-ticket .t-note,.s2 .m-ticket .c-mute{opacity:.8}
+.s2 .m-sticker *{color:var(--on-k,#fff)!important}
+/* ---------- 1.5 evidence: real things, each kind with its own treatment ---------- */
+.s2 .ev{display:block;position:relative;flex:none}
+.s2 .ev img{display:block;width:100%;height:100%;object-fit:cover}
+.s2 .ev-cover{border-radius:3px 7px 7px 3px;box-shadow:0 2px 3px rgba(26,25,23,.18),0 22px 30px -16px rgba(26,25,23,.55)}
+.s2 .ev-cover img{border-radius:inherit}
+.s2 .ev-cover::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.22) 2.5%,rgba(0,0,0,.06) 5%,rgba(0,0,0,0) 9%),linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 30%);pointer-events:none}
+.s2 .ev-art{border-radius:8px;box-shadow:0 2px 3px rgba(26,25,23,.15),0 20px 28px -16px rgba(26,25,23,.5)}
+.s2 .ev-art img{border-radius:inherit}
+.s2 .ev-icon{border-radius:22.5%;overflow:hidden;background:#fff;box-shadow:0 12px 20px -12px rgba(26,25,23,.5)}
+.s2 .ev-logo{border-radius:22.5%;background:#fff;box-shadow:0 0 0 1px rgba(26,25,23,.06),0 12px 20px -12px rgba(26,25,23,.5)}
+.s2 .ev-logo img{object-fit:contain;padding:16%}
+.s2 .ev-photo{border-radius:20px;overflow:hidden}
+.s2 .ev-photo img{filter:saturate(.9) contrast(.95) brightness(1.04) sepia(.05)}
+.s2 .ev-photo::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.8;pointer-events:none}
+.s2 .bleed>.ev-photo,.s2 .ev-photo.bleed{border-radius:0}
+.s2 .ev-avatar{border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #fff,0 12px 20px -10px rgba(26,25,23,.45)}
+/* ---------- 1.6 yellow is a ground, never a text colour: anything standing on it is ink ---------- */
+.s2 .bg-k,.s2 .grad-k,.s2 .m-sticker,.s2 .m-ticket,.s2 .m-spine{color:var(--on-k,#fff)}
+.s2 .m-ticket.ink,.s2 .m-spine.ink{color:#fff}
+.s2 .bg-k .c-white,.s2 .grad-k .c-white,.s2 .bg-k .t-note,.s2 .grad-k .t-note{color:var(--on-k,#fff)}
+.s2 .t-code{font-family:var(--serif);font-weight:800;letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums}
+.s2 .t-display.t-code{line-height:.95}
+/* ---------- 2.0 light: a colour field glows in its own colour (界面系统 0.6). Light only ever falls on a field or the lead, never across text. ---------- */
+.s2{--ink:var(--app-ink);--ink2:var(--app-ink2);--mute:var(--app-mute);--line:var(--app-hair);--card:#FFFFFF;
+  --sheen:radial-gradient(110% 90% at 100% 0%,rgba(255,255,255,.30),transparent 52%);
+  --field:linear-gradient(160deg,color-mix(in srgb,var(--k) 84%,#fff) 0%,var(--k) 46%,color-mix(in srgb,var(--k) 80%,#000) 100%)}
+.s2.poster{background:var(--sheen),var(--grain),var(--field);box-shadow:0 26px 44px -24px var(--k),0 2px 0 rgba(26,25,23,.05),inset 0 0 0 1px rgba(255,255,255,.14)}
+.s2 .grad-k{position:relative;overflow:hidden;background:var(--sheen),var(--grain),var(--field);box-shadow:0 18px 30px -18px var(--k),inset 0 0 0 1px rgba(255,255,255,.14)}
+.s2 .m-ticket{background:var(--sheen),var(--grain),var(--field);filter:drop-shadow(0 14px 16px color-mix(in srgb,var(--k) 42%,transparent))}
+.s2 .m-ticket.ink{background:var(--sheen),var(--grain),linear-gradient(165deg,#3A3834,#1A1917);filter:drop-shadow(0 12px 14px rgba(26,25,23,.3))}
+.s2 .m-sticker{background:var(--sheen),var(--grain),var(--field)}
+.s2 .bg-k{background:var(--sheen),var(--grain),var(--k)}
+.s2.poster.f-yam,.s2 .f-yam{--sheen:radial-gradient(110% 90% at 100% 0%,rgba(255,255,255,.45),transparent 52%)}
+/* the lead: kind colour, the biggest mark, a glow of its own colour. Supporting objects sit on the card colour with a soft neutral shadow */
+.s2 svg .lead,.s2 .fz{filter:drop-shadow(0 8px 12px color-mix(in srgb,var(--k) 45%,transparent))}
+.s2 svg .sup,.s2 .dz{filter:drop-shadow(0 1px 1px rgba(26,25,23,.06)) drop-shadow(0 6px 10px rgba(26,25,23,.10))}
+/* watermark: one big character behind a colour field, never in front of words */
+.s2 .t-wm{position:absolute;right:-18px;bottom:-44px;font-family:var(--zh);font-weight:900;font-size:150px;line-height:1;color:rgba(255,255,255,.12);pointer-events:none;user-select:none}
+.s2 .in>.t-wm{right:-28px;bottom:-30px;font-size:210px}
+.s2.f-yam .t-wm,.s2[style*="--on-k:#1A1917"] .t-wm{color:rgba(26,25,23,.08)}
+.s2 .grad-k>:not(.t-wm),.s2.poster .in>:not(.t-wm){position:relative}
+/* this week: today carries a ring in the kind colour */
+.s2 .now{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--k)}
+/* diagrams from the outline engine */
+.s2 .bg-k-soft svg{overflow:visible}

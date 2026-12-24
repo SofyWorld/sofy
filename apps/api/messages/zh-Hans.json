@@ -1,0 +1,2064 @@
+{
+  "when.today": {
+    "text": "今天 {clock}",
+    "context": "提醒、日程、技能下次运行的时间：今天几点。clock 是按当地习惯写好的时刻（15:00、3:00 PM）"
+  },
+  "when.tonight": {
+    "text": "今晚 {clock}",
+    "context": "同上，今天傍晚六点以后"
+  },
+  "when.tomorrow": {
+    "text": "明天 {clock}",
+    "context": "同上，明天几点"
+  },
+  "when.tomorrowNight": {
+    "text": "明晚 {clock}",
+    "context": "同上，明天傍晚六点以后"
+  },
+  "when.dayAfterTomorrow": {
+    "text": "后天 {clock}",
+    "context": "同上，后天几点"
+  },
+  "when.weekday": {
+    "text": "{weekday} {clock}",
+    "context": "同上，这周内的某天几点。weekday 是按当地习惯写好的星期几的简写（周五、Fri、金）"
+  },
+  "when.date": {
+    "text": "{date} {clock}",
+    "context": "同上，一周以后的某天几点。date 是按当地习惯写好的日期（10月30日、Oct 30）"
+  },
+  "day.today": {
+    "text": "今天",
+    "context": "全天日程的日期：今天"
+  },
+  "day.tomorrow": {
+    "text": "明天",
+    "context": "全天日程的日期：明天"
+  },
+  "day.yesterday": {
+    "text": "昨天",
+    "context": "计划、日程里的日期：昨天。英文、西语小写开头（常接在句子中间），单独放时程序会把首字母大写"
+  },
+  "day.dayAfterTomorrow": {
+    "text": "后天",
+    "context": "全天日程的日期：后天"
+  },
+  "day.allDay": {
+    "text": "{day}全天",
+    "context": "日历卡上的全天日程：哪天全天。day 是今天、明天、周五、10月30日这种"
+  },
+  "note.reminderDue": {
+    "text": "到点了：{text}",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：他让 Sofy 设的提醒到点了。text 是提醒的内容，他自己的话"
+  },
+  "note.reminderSet": {
+    "text": "{when} 提醒你",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：设好了提醒。when 是今晚 20:00、明天 09:00 这种"
+  },
+  "note.reminderMoved": {
+    "text": "提醒改到{when}",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：提醒的时间改了。when 是今晚 20:00、明天 09:00 这种"
+  },
+  "note.reminderCanceled": {
+    "text": "不再提醒「{text}」",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：取消了一个提醒。text 是提醒的内容"
+  },
+  "note.remembered": {
+    "text": "记住了：{text}",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：Sofy 记住了关于他的一件事。text 是记下的那句话"
+  },
+  "note.forgot": {
+    "text": "忘掉了：{text}",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：他让 Sofy 忘掉一件事。text 是忘掉的那句话"
+  },
+  "note.offRecord": {
+    "text": "这段不记了",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：他说这段对话别记，Sofy 不会把这段写进记忆"
+  },
+  "note.cardRemoved": {
+    "text": "撤掉了「{title}」",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：Sofy 把主控台上的一张卡收掉了。title 是卡的标题"
+  },
+  "note.searched": {
+    "text": "查了「{query}」",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：Sofy 上网搜了一下。query 是搜的词"
+  },
+  "note.readPage": {
+    "text": "看了「{title}」",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：Sofy 打开一个网页读了。title 是网页标题"
+  },
+  "note.readHealth": {
+    "text": "看了健康数据",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：Sofy 读了他手表、健康 App 里的数据"
+  },
+  "note.readLocation": {
+    "text": "看了你大概在哪",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：Sofy 看了他手机给的大概位置"
+  },
+  "note.practiceLogged": {
+    "text": "记下了这次练习",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：他做完一次练习（背单词、做题这类），Sofy 记了一笔"
+  },
+  "note.practiceMistakes": {
+    "text": "记下了这次练习，{count} 道错题进了错题本",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：同上，还把做错的题放进了错题本，过几天会拿出来再考他"
+  },
+  "note.pace": {
+    "text": "找你的节奏：{change}",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：他让 Sofy 改了主动找他的频率或不打扰的时段。change 是改成的样子，比如「一天最多主动推送 1 次」"
+  },
+  "pace.noPush": {
+    "text": "不主动推送，有事放主控台",
+    "context": "记忆页「你的偏好」里的一条，也出现在系统小字里：他不要 Sofy 主动发推送通知，有事放在主控台（App 里的一页）上"
+  },
+  "pace.pushPerDay": {
+    "text": "一天最多主动推送 {count} 次",
+    "context": "记忆页「你的偏好」里的一条，也出现在系统小字里：Sofy 一天最多主动给他发几次推送通知"
+  },
+  "pace.quiet": {
+    "text": "{from} 到 {to} 不推送",
+    "context": "记忆页「你的偏好」里的一条，也出现在系统小字里：这段时间里 Sofy 不发推送通知。from、to 是 24 小时制的钟点（22:00）"
+  },
+  "pace.noQuiet": {
+    "text": "不再避开固定时段，按你的作息来",
+    "context": "系统小字里：他说不用再避开某段时间了，以后按他平时的作息决定什么时候推送"
+  },
+  "pace.learnedStreak": {
+    "text": "最近两次主动找你都没回，所以先少找你。想多点或少点，跟 Sofy 说一句",
+    "context": "记忆页「你的偏好」里，Sofy 自己看出来的一条（不是他说的）下面的小字：解释为什么现在少推送了"
+  },
+  "pace.learnedRate": {
+    "text": "最近两周主动找你 {asked} 次，你回了 {replied} 次，所以先少找你。想多点或少点，跟 Sofy 说一句",
+    "context": "同上，按回复率看出来的"
+  },
+  "choice.startNow": {
+    "text": "现在开始",
+    "context": "Sofy 气泡下面的选项按钮：约好的练习时间到了，问他要不要现在开始。他点了就等于他说了这句"
+  },
+  "choice.later": {
+    "text": "晚点",
+    "context": "同上那组选项的另一个：晚点再做"
+  },
+  "calendar.add": {
+    "text": "放进日历",
+    "context": "日程卡上的主按钮：把这条日程加进手机的日历"
+  },
+  "goal.ended": {
+    "text": "这件事结束了",
+    "context": "「在追的事」卡上的小字：这个目标已经结束了（做成了或者他不追了）"
+  },
+  "goal.startNow": {
+    "text": "现在就开始",
+    "context": "「在追的事」卡上的按钮：现在就做下一步。按钮，越短越好"
+  },
+  "goal.startNowSay": {
+    "text": "现在就开始：{step}",
+    "context": "点了上面那个按钮，等于他在聊天里对 Sofy 说了这句话，用他的口吻。step 是下一步要做的事（Sofy 用他的话写的，比如「背 20 个单词」）"
+  },
+  "goal.review": {
+    "text": "复习这 {count} 道错题",
+    "context": "「在追的事」卡上的按钮：错题本（他做错、要定期复习的题）里今天到期的题，点了 Sofy 就开始考他。count 是题数。按钮，越短越好"
+  },
+  "goal.reviewSay": {
+    "text": "考考我今天该复习的错题",
+    "context": "点了上面那个按钮，等于他在聊天里对 Sofy 说了这句话，用他的口吻"
+  },
+  "goal.quizFor": {
+    "text": "考{who}这 {count} 道",
+    "context": "同上，但这件事是他替别人追的（比如陪孩子背单词）：点了 Sofy 出题给那个人。who 是那个人（孩子、儿子、Mia，Sofy 用他的话写的），count 是题数。按钮，越短越好"
+  },
+  "goal.quizForSay": {
+    "text": "考考{who}今天该复习的错题",
+    "context": "点了上面那个按钮，等于他在聊天里对 Sofy 说了这句话，用他的口吻。who 同上"
+  },
+  "goal.fact.week": {
+    "text": "这周",
+    "context": "「在追的事」卡上一行事实左边的短标签，右边是内容：这周练了几次、多少分钟"
+  },
+  "goal.fact.missed": {
+    "text": "没做成",
+    "context": "同上的标签：计划里过了那天还没做的步骤"
+  },
+  "goal.fact.mistakes": {
+    "text": "错题",
+    "context": "同上的标签：错题本（他做错、要定期复习的题）的情况，右边是今天该复习几道、几道已经会了"
+  },
+  "goal.fact.plan": {
+    "text": "计划",
+    "context": "每周小结卡上一行事实的标签：上周排了几次、做了几次"
+  },
+  "goal.fact.practice": {
+    "text": "练习",
+    "context": "同上的标签：上周练了几次、多少分钟"
+  },
+  "goal.sessions": {
+    "text": "练了 {count} 次",
+    "context": "卡上事实那一行的内容：练了几次。count 是次数。后面可能接「一共 N 分钟」"
+  },
+  "goal.minutes": {
+    "text": "一共 {minutes} 分钟",
+    "context": "接在「练了 N 次」后面：这些练习一共多少分钟"
+  },
+  "goal.missedStep": {
+    "text": "{when}「{step}」",
+    "context": "「没做成」那一行里的一项：哪天的哪一步没做。when 是那天（昨天、周一、10月26日，按他的语言写好了），step 是那一步要做的事。几项之间程序会接上顿号或逗号"
+  },
+  "goal.dueToday": {
+    "text": "今天该复习 {count} 道",
+    "context": "「错题」那一行的内容：错题本里今天到期该复习的题数"
+  },
+  "goal.notMastered": {
+    "text": "还有 {count} 道没掌握",
+    "context": "「错题」那一行的内容：错题本里还没掌握的题数。后面可能接「N 道已经会了」"
+  },
+  "goal.mastered": {
+    "text": "{count} 道已经会了",
+    "context": "错题本里已经掌握的题数，接在上一句或「新记了 N 道」后面"
+  },
+  "goal.week.none": {
+    "text": "{goal}，上周一次没练",
+    "context": "每周一早上的小结卡的标题，单拿出来也要看得懂：上周这件事一次都没练。goal 是这件事的名字（他的话，比如「考雅思」）"
+  },
+  "goal.week.allDone": {
+    "text": "{goal}，上周排的都做完了",
+    "context": "同上的标题：上周计划里的步骤全做完了"
+  },
+  "goal.week.sessions": {
+    "text": "{goal}，上周练了 {count} 次",
+    "context": "同上的标题：上周练了几次（计划没全做完，或者没排计划）"
+  },
+  "goal.week.missedDay": {
+    "text": "{when}，没做成",
+    "context": "小结卡上计划步骤下面的小字：那天（周一、周三，按他的语言写好了）排的这一步没做"
+  },
+  "goal.week.planned": {
+    "text": "排了 {planned} 次，做了 {done} 次",
+    "context": "小结卡「计划」那一行：上周计划了几步，做成了几步"
+  },
+  "goal.week.added": {
+    "text": "新记了 {count} 道",
+    "context": "小结卡「错题」那一行：上周新进错题本的题数。后面可能接「N 道已经会了」"
+  },
+  "goal.week.plan": {
+    "text": "排这周",
+    "context": "小结卡上的按钮：让 Sofy 按上周的情况排这周的计划。按钮，越短越好"
+  },
+  "goal.week.planSay": {
+    "text": "按上周的情况，帮我排一下这周的「{goal}」",
+    "context": "点了上面那个按钮，等于他在聊天里对 Sofy 说了这句话，用他的口吻。goal 是这件事的名字"
+  },
+  "note.trackedEdited": {
+    "text": "改了{name}",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：改了他在长期里看的一个数的设置。name 是这个数的名字（睡眠、日语打卡）。「长期」是 App 里放他长期在看的数（睡眠、步数、自己报的打卡）的一页"
+  },
+  "note.trackedSeeded": {
+    "text": "{name}放进长期了，连续 {days} 天",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：把他说的一个打卡放进了长期，他说已经连续做了几天。「长期」是 App 里放他长期在看的数（睡眠、步数、自己报的打卡）的一页"
+  },
+  "note.trackedDoneToday": {
+    "text": "{name}今天打过了",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：他今天的这个打卡（背单词、健身）记上了"
+  },
+  "note.trackedLogged": {
+    "text": "{name}记下 {value}",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：记了他报的一个数。value 带着单位（30 分钟、2 杯）"
+  },
+  "note.weightLogged": {
+    "text": "记下体重 {value} 公斤",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：记了他说的体重，单位是公斤"
+  },
+  "note.trackedCleared": {
+    "text": "撤掉了那天的{name}",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：把他那天记错的一笔删了"
+  },
+  "note.trackedAdded": {
+    "text": "长期里加了{name}",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：「长期」是 App 里放他长期在看的数（睡眠、步数、自己报的打卡）的一页"
+  },
+  "note.trackedRemoved": {
+    "text": "长期里不放{name}了",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：「长期」是 App 里放他长期在看的数（睡眠、步数、自己报的打卡）的一页"
+  },
+  "note.trackedAlert": {
+    "text": "{name}不对劲时会告诉你",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：这个数超出他设的范围时，Sofy 会提醒他"
+  },
+  "metric.sleep": {
+    "text": "睡眠",
+    "context": "主控台「长期」里一块数的名字，也用在推送里。这块看的是苹果「健康」里的睡眠时长，名字照「健康」App 在各语言里的叫法"
+  },
+  "metric.steps": {
+    "text": "步数",
+    "context": "同上：步数"
+  },
+  "metric.restingHeartRate": {
+    "text": "静息心率",
+    "context": "同上：静息心率"
+  },
+  "metric.heartRate": {
+    "text": "心率",
+    "context": "同上：心率"
+  },
+  "metric.activeEnergy": {
+    "text": "活动消耗",
+    "context": "同上：活动消耗的热量（「健康」里的活动能量）"
+  },
+  "metric.distance": {
+    "text": "距离",
+    "context": "同上：走路加跑步的距离"
+  },
+  "metric.floors": {
+    "text": "爬楼",
+    "context": "同上：爬了几层楼"
+  },
+  "metric.hrv": {
+    "text": "心率变异",
+    "context": "同上：心率变异性（HRV）"
+  },
+  "metric.spo2": {
+    "text": "血氧",
+    "context": "同上：血氧饱和度"
+  },
+  "metric.weight": {
+    "text": "体重",
+    "context": "同上：体重"
+  },
+  "metric.workout": {
+    "text": "运动",
+    "context": "同上：体能训练，按天看有没有练"
+  },
+  "metric.sleepDeep": {
+    "text": "深睡",
+    "context": "睡眠那一块里睡眠分期的名字，照「健康」App 的叫法：深度睡眠"
+  },
+  "metric.sleepLight": {
+    "text": "浅睡",
+    "context": "同上：核心睡眠（浅睡）"
+  },
+  "metric.sleepRem": {
+    "text": "快速眼动",
+    "context": "同上：快速眼动睡眠（REM）"
+  },
+  "metric.sleepAwake": {
+    "text": "醒着",
+    "context": "同上：夜里醒着的时间"
+  },
+  "duration.minutes": {
+    "text": "{minutes} 分钟",
+    "context": "一段时长，不到一小时，用在推送里（昨晚只睡了 45 分钟）"
+  },
+  "duration.hours": {
+    "text": "{hours} 小时",
+    "context": "一段时长：整几个小时"
+  },
+  "duration.hoursMinutes": {
+    "text": "{hours} 小时 {minutes} 分",
+    "context": "一段时长：几小时几分（5 小时 15 分）"
+  },
+  "alert.sleepLow": {
+    "text": "昨晚只睡了 {duration}。",
+    "context": "推送：昨晚睡得比他定的线少。duration 是写好的时长（5 小时 15 分）"
+  },
+  "alert.sleepLowGap": {
+    "text": "昨晚只睡了 {duration}，比平常少 {gap}。",
+    "context": "同上，再说比平常少多少。gap 也是写好的时长"
+  },
+  "alert.sleepHigh": {
+    "text": "昨晚睡了 {duration}，超过你定的线。",
+    "context": "推送：昨晚睡得比他定的线多（他设了睡太久也提醒）"
+  },
+  "alert.sleepHighGap": {
+    "text": "昨晚睡了 {duration}，比平常多 {gap}。",
+    "context": "同上，再说比平常多多少"
+  },
+  "alert.low": {
+    "text": "{name}今天 {value}，低于你定的线。",
+    "context": "推送：他在看的一个数今天低于他定的线。name 是这个数的名字（步数、静息心率），value 是今天的值，只有数没有单位"
+  },
+  "alert.lowGap": {
+    "text": "{name}今天 {value}，低于你定的线，比平常少 {gap}。",
+    "context": "同上，再说比平常少多少（gap 也只有数）"
+  },
+  "alert.high": {
+    "text": "{name}今天 {value}，高于你定的线。",
+    "context": "推送：他在看的一个数今天高于他定的线"
+  },
+  "alert.highGap": {
+    "text": "{name}今天 {value}，高于你定的线，比平常多 {gap}。",
+    "context": "同上，再说比平常多多少"
+  },
+  "custom.empty": {
+    "text": "说一声我就记上",
+    "context": "主控台「长期」里他自己记的一个数（读书、花销、喝水）的方块，最底下那句话，Sofy 的口吻，短，不用句号：还没记过，跟 Sofy 说一声就记上"
+  },
+  "custom.notYetToday": {
+    "text": "今天还没做",
+    "context": "同上那句话：打卡类的事，今天还没做"
+  },
+  "custom.streak": {
+    "text": "连续 {days} 天了",
+    "context": "同上：打卡类的事连续做了几天，今天也做了"
+  },
+  "custom.streakNotToday": {
+    "text": "连续 {days} 天，今天还没做",
+    "context": "同上：连续做了几天，今天还没做"
+  },
+  "custom.per.day": {
+    "text": "今天",
+    "context": "下面几句里的 per：目标按天算"
+  },
+  "custom.per.week": {
+    "text": "这周",
+    "context": "同上：目标按周算"
+  },
+  "custom.per.month": {
+    "text": "这个月",
+    "context": "同上：目标按月算"
+  },
+  "custom.leftSpend": {
+    "text": "{per}还能花 {value}",
+    "context": "方块那句话：越少越好的钱（花销预算），这一期还剩多少能花。per 是今天、这周、这个月，也可能是空的（一次性的目标，程序会收掉多出来的空格），value 是写好的金额（46 元、$12）"
+  },
+  "custom.leftUse": {
+    "text": "{per}还能用 {value}",
+    "context": "同上，但不是钱（屏幕时间、热量这类越少越好的数）：这一期还剩多少额度"
+  },
+  "custom.over": {
+    "text": "{per}超了 {value}",
+    "context": "同上：这一期超出目标多少"
+  },
+  "custom.reachedPer": {
+    "text": "{per}的 {value}做到了",
+    "context": "方块那句话：越多越好的目标，这一期的目标值做到了。per 同上，value 是写好的目标值（30 页）"
+  },
+  "custom.reached": {
+    "text": "{value}做到了",
+    "context": "同上，一次性的目标（存到 3 万元）做到了"
+  },
+  "custom.byLeft": {
+    "text": "还差 {value}，剩 {days} 天",
+    "context": "同上：有截止日期的目标，还差多少、离截止还剩几天。value 是写好的数（1.8 万、30），不带单位"
+  },
+  "custom.toGo": {
+    "text": "离 {target}还差 {value}",
+    "context": "同上：没有截止日期的目标，离目标值还差多少。target 和 value 都是写好的、带单位的数"
+  },
+  "custom.lead": {
+    "text": "{label}最多，{value}",
+    "context": "方块那句话：能拆成几项的数（花在午饭、交通……），说最大的那一项。label 是那一项的名字（他的话），value 是写好的数"
+  },
+  "custom.usual": {
+    "text": "平常 {value}",
+    "context": "方块那句话：平常一天大概多少"
+  },
+  "custom.firstReading": {
+    "text": "记了第一次",
+    "context": "方块那句话：量出来的数（体重、心情几分）刚记了第一次"
+  },
+  "custom.readings": {
+    "text": "记了 {count} 次",
+    "context": "同上：一共记了几次"
+  },
+  "custom.firstDay": {
+    "text": "今天开始记",
+    "context": "方块那句话：累计的数（读了几页、喝了几杯）今天刚开始记"
+  },
+  "custom.days": {
+    "text": "记了 {days} 天",
+    "context": "同上：一共记了几天"
+  },
+  "error.scanUnclear": {
+    "text": "这张没看明白，再拍一次试试",
+    "context": "App 里弹出的错误提示，口语，短：他拍了菜单或一段外文让 Sofy 翻译，没认出来"
+  },
+  "error.badMessage": {
+    "text": "看不懂这条消息",
+    "context": "App 里弹出的错误提示，口语，短：App 发给服务器的请求格式不对，一般是 App 版本太旧"
+  },
+  "error.fileMissing": {
+    "text": "文件没找到，再传一次",
+    "context": "App 里弹出的错误提示，口语，短：他发给 Sofy 的文件服务器上找不到了"
+  },
+  "error.choiceExpired": {
+    "text": "这个选项已经过期了",
+    "context": "App 里弹出的错误提示，口语，短：他点了 Sofy 消息下面一个已经过期的选项按钮"
+  },
+  "error.storyFailed": {
+    "text": "故事没打开，再试一次",
+    "context": "App 里弹出的错误提示，口语，短：「故事」是 App 里和 Sofy 一起玩的互动故事，这次没能打开"
+  },
+  "error.inviteExpired": {
+    "text": "这张邀请已经失效了",
+    "context": "App 里弹出的错误提示，口语，短：别人发来的一起玩「故事」的邀请卡已经失效"
+  },
+  "error.replyFailed": {
+    "text": "这句没说出来，再说一次试试",
+    "context": "App 里弹出的错误提示，口语，短：Sofy 回话时出错了，请他再发一次。Sofy 的口吻"
+  },
+  "error.sofyUnavailable": {
+    "text": "Sofy 暂时联系不上",
+    "context": "App 里弹出的错误提示，口语，短：后台的模型服务暂时用不了"
+  },
+  "error.eventMissing": {
+    "text": "找不到这个日程",
+    "context": "App 里弹出的错误提示，口语，短：他点的日程已经删掉了"
+  },
+  "error.signedOut": {
+    "text": "登录已失效",
+    "context": "App 里弹出的错误提示，短：他的登录过期了或者在别处被退出了，要重新登录"
+  },
+  "error.tooManyAccounts": {
+    "text": "这个网络下新建的账号太多了，过一会儿再试",
+    "context": "App 第一次打开时弹出的错误提示：同一个网络（比如同一个 Wi-Fi）短时间里新建了太多账号，防刷，请他过一会儿再试"
+  },
+  "error.deleteBusy": {
+    "text": "还没删完，等会儿再试一次",
+    "context": "App 设置里点了「删除账号」后弹出的提示：数据还没删完，请他过一会儿再点一次"
+  },
+  "error.wipeBusy": {
+    "text": "还没清完，等会儿再试一次",
+    "context": "App 设置里点了「清空数据」后弹出的提示：数据还没清完，请他过一会儿再点一次"
+  },
+  "error.deviceCheckFailed": {
+    "text": "暂时没查到这台设备，等会儿再试",
+    "context": "App 里弹出的错误提示：新账号领免费试用额度前要向苹果核对这台 iPhone，这次没核对成，请他过一会儿再试"
+  },
+  "error.dishNotFound": {
+    "text": "这道菜没查到",
+    "context": "App 里弹出的错误提示，短：他拍了外文菜单，点了其中一道菜想看介绍，没查到这道菜"
+  },
+  "error.testCodeWrong": {
+    "text": "暗号不对",
+    "context": "App 登录页的错误提示，短：开发者和测试的人共用一个测试号，登录时要输一句暗号，他输错了"
+  },
+  "error.pairTooOften": {
+    "text": "登录码要得太频繁了，等一会儿再试",
+    "context": "网页版、电脑版登录页的错误提示：电脑上显示一串登录码让他用手机扫码登录，短时间里换了太多次登录码"
+  },
+  "error.codeTooManyTries": {
+    "text": "输错太多次了，等一会儿再试",
+    "context": "App 里弹出的错误提示：他在手机上输电脑或手表上显示的那串码，输错太多次了，暂时不让输"
+  },
+  "error.loginCodeWrong": {
+    "text": "这串码不对或者过期了，看看电脑上现在显示的",
+    "context": "App 里弹出的错误提示：他在手机上输（或扫）电脑上显示的登录码，码不对或者已经过期，请他对一下电脑上现在显示的码"
+  },
+  "error.loginCodeExpired": {
+    "text": "这串码刚好过期了，在电脑上重新出一个",
+    "context": "App 里弹出的错误提示：他输的电脑登录码刚好过期，请他在电脑上重新生成一个"
+  },
+  "error.newClientsClosed": {
+    "text": "这个版本还没对新用户开放，先在 iPhone 上用 Sofy，再用同一个账号登录",
+    "context": "网页版、安卓版、Windows 版登录页的错误提示：他用一个 Sofy 从没见过的邮箱或账号登录，确认了要用它开始；但这些版本还没对新用户开放，只给已经在 iPhone 上用 Sofy 的人"
+  },
+  "error.voiceOff": {
+    "text": "Sofy 的声音暂时用不了",
+    "context": "App 里弹出的错误提示，短：让 Sofy 把话念出来的语音功能暂时用不了"
+  },
+  "error.tooFast": {
+    "text": "太快了，歇一下再试",
+    "context": "App 里弹出的错误提示，短：他在很短时间里连着发了太多消息或请求（说话、拍照识别、传文件、念字），被暂时挡住了，请他稍等一下再试"
+  },
+  "error.webPushOff": {
+    "text": "浏览器推送还没开通",
+    "context": "网页版设置里的提示，短：浏览器通知这个功能还没开通"
+  },
+  "error.fileTooLarge": {
+    "text": "文件太大，最多 {max}MB",
+    "context": "App、网页版发文件给 Sofy 时的错误提示：文件太大。max 是大小上限的数字（20），单位 MB"
+  },
+  "error.fileNameBad": {
+    "text": "文件名不对",
+    "context": "App、网页版发文件给 Sofy 时的错误提示，短：文件名读不出来（编码坏了）"
+  },
+  "error.fileEmpty": {
+    "text": "文件是空的",
+    "context": "App、网页版发文件给 Sofy 时的错误提示，短：他选的文件是空的"
+  },
+  "error.tooManyDevices": {
+    "text": "连着的设备太多了，先断开一个",
+    "context": "App 里弹出的错误提示：连着 Sofy 推健康数据的设备（手表等）已经到上限，要先断开一个才能连新的"
+  },
+  "error.noSuchDevice": {
+    "text": "没有这个设备",
+    "context": "App 里弹出的错误提示，短：他要断开的那台推健康数据的设备已经不在了"
+  },
+  "error.watchCodeWrong": {
+    "text": "这串码不对或者过期了，看看手表上现在显示的",
+    "context": "App 里弹出的错误提示：他在手机上输手表上显示的配对码，码不对或者已经过期，请他对一下手表上现在显示的码"
+  },
+  "error.watchCodeExpired": {
+    "text": "这串码刚好过期了，在手表上重新开始配对",
+    "context": "App 里弹出的错误提示：他输的手表配对码刚好过期，请他在手表上重新开始配对"
+  },
+  "error.authConfig": {
+    "text": "服务端登录配置有误",
+    "context": "App 里弹出的错误提示：服务器那边登录的设置出了问题，不是他的错"
+  },
+  "device.computer": {
+    "text": "电脑",
+    "context": "设备的默认名字，显示在设备列表里：用网页版或电脑版登录的那台电脑没报自己叫什么时用"
+  },
+  "device.watch": {
+    "text": "手表",
+    "context": "设备的默认名字，显示在连着的设备列表里：给 Sofy 推健康数据的手表没报自己叫什么时用"
+  },
+  "signIn.appleIncomplete": {
+    "text": "苹果账号信息不全",
+    "context": "App 登录页的错误提示：用 Apple 账户登录时，苹果给的账户信息不完整"
+  },
+  "signIn.appleFailed": {
+    "text": "苹果登录没通过校验",
+    "context": "App 登录页的错误提示：用 Apple 账户登录没通过服务器的核验"
+  },
+  "signIn.googleOff": {
+    "text": "谷歌登录还没开通",
+    "context": "App 登录页的错误提示，短：用 Google 账号登录这个功能还没开通"
+  },
+  "signIn.googleIncomplete": {
+    "text": "谷歌账号信息不全",
+    "context": "App 登录页的错误提示：用 Google 账号登录时，谷歌给的账号信息不完整"
+  },
+  "signIn.googleFailed": {
+    "text": "谷歌登录没通过校验",
+    "context": "App 登录页的错误提示：用 Google 账号登录没通过服务器的核验"
+  },
+  "signIn.badEmail": {
+    "text": "邮箱地址好像不对",
+    "context": "App 登录页的错误提示，短：他输的邮箱地址格式不对"
+  },
+  "signIn.badPhone": {
+    "text": "手机号好像不对，只支持中国大陆的号码",
+    "context": "App 登录页的错误提示：他输的手机号格式不对；手机号登录只支持中国大陆的号码"
+  },
+  "signIn.resendIn": {
+    "text": "{count} 秒后可以重发",
+    "context": "App 登录页的提示：验证码刚发过，要等 count 秒才能再发一次"
+  },
+  "signIn.tooManyCodes": {
+    "text": "验证码发得太多了，过一会儿再试",
+    "context": "App 登录页的错误提示：短时间里要了太多次验证码"
+  },
+  "signIn.emailFailed": {
+    "text": "邮件没发出去，等会儿再试",
+    "context": "App 登录页的错误提示：发验证码的邮件没发出去"
+  },
+  "signIn.smsFailed": {
+    "text": "短信没发出去，等会儿再试",
+    "context": "App 登录页的错误提示：发验证码的短信没发出去"
+  },
+  "signIn.tooManyTries": {
+    "text": "试错太多了，过一会儿再试",
+    "context": "App 登录页的错误提示：测试号的暗号或者审核专用号的固定验证码输错太多次，暂时不让试"
+  },
+  "signIn.wrongCode": {
+    "text": "验证码不对",
+    "context": "App 登录页的错误提示，短：他输的验证码不对"
+  },
+  "signIn.codeExpired": {
+    "text": "验证码过期了，重新获取一个",
+    "context": "App 登录页的错误提示：验证码过期了（或者输错太多次作废了），请他重新要一个"
+  },
+  "signIn.pendingExpired": {
+    "text": "隔得太久了，重新登录一次",
+    "context": "电脑版、网页版登录页的错误提示：他第一次用一个 Sofy 没见过的账号登录，Sofy 先问他是用手机扫码接上原来的号还是用这个账号重新开始；他选了重新开始，但离登录已经过了十分钟，这一步失效了，要他从头再登录一次"
+  },
+  "signIn.phoneOff": {
+    "text": "手机号登录还没开通",
+    "context": "App 登录页的错误提示，短：用手机号登录这个功能还没开通"
+  },
+  "signIn.phoneCantReceive": {
+    "text": "这个手机号收不了短信，换一个试试",
+    "context": "App 登录页的错误提示：短信服务商说这个手机号收不了短信"
+  },
+  "signIn.phoneLimited": {
+    "text": "这个号码今天收的验证码太多了，明天再试，或者换邮箱登录",
+    "context": "App 登录页的错误提示：这个手机号今天收的验证码短信到上限了"
+  },
+  "email.codeSubject": {
+    "text": "{code} 是你的 Sofy 登录验证码",
+    "context": "登录验证码邮件的标题。code 是 6 位数字验证码，放在最前面，手机通知里一眼就能看到"
+  },
+  "email.codeLead": {
+    "text": "你的登录验证码",
+    "context": "登录验证码邮件正文的第一行，后面跟冒号和 6 位验证码（冒号由程序加）"
+  },
+  "email.codeValid": {
+    "text": "{minutes} 分钟内有效。",
+    "context": "登录验证码邮件：验证码多少分钟内有效。一句完整的话"
+  },
+  "email.codeIgnore": {
+    "text": "不是你本人在登录的话，不用管这封邮件。",
+    "context": "登录验证码邮件的最后一句：不是他本人在登录的话，忽略这封邮件就行"
+  },
+  "billing.off": {
+    "text": "内购还没开通",
+    "context": "App 里买订阅或加量包时弹出的错误提示，短：App 内购买这个功能还没开通"
+  },
+  "billing.appleUnreachable": {
+    "text": "苹果那边暂时没回应，等会儿再试",
+    "context": "App 里买订阅或加量包时弹出的错误提示：服务器去 App Store 核对这笔购买，苹果暂时没回应"
+  },
+  "billing.transactionNotFound": {
+    "text": "苹果那边查不到这笔交易",
+    "context": "App 里买订阅或加量包时弹出的错误提示：服务器去 App Store 核对，查不到这笔交易"
+  },
+  "billing.unreadable": {
+    "text": "交易看不懂",
+    "context": "App 里买订阅或加量包时弹出的错误提示，短：App 交来的交易记录读不出来"
+  },
+  "billing.notSofy": {
+    "text": "不是 Sofy 的交易",
+    "context": "App 里买订阅或加量包时弹出的错误提示，短：这笔交易不是在 Sofy 里买的"
+  },
+  "billing.subscriptionNotFound": {
+    "text": "苹果那边查不到这个订阅",
+    "context": "App 里买订阅时弹出的错误提示：服务器去 App Store 查不到这个订阅"
+  },
+  "billing.unknownSubscription": {
+    "text": "不认识这个订阅",
+    "context": "App 里买订阅时弹出的错误提示，短：这个订阅项目不是 Sofy Plus 的任何一档"
+  },
+  "billing.subscriptionOtherAccount": {
+    "text": "这笔订阅不是这个账号买的",
+    "context": "App 里买订阅时弹出的错误提示：这个 Apple 账户里的订阅是用另一个 Sofy 账号买的，不能记到现在登录的账号上"
+  },
+  "billing.purchaseOtherAccount": {
+    "text": "这笔购买不是这个账号的",
+    "context": "App 里买加量包时弹出的错误提示：这个加量包是用另一个 Sofy 账号买的"
+  },
+  "billing.refunded": {
+    "text": "这笔已经退款了",
+    "context": "App 里买加量包时弹出的错误提示，短：这笔购买已经退款了"
+  },
+  "billing.unknownProduct": {
+    "text": "不认识这个商品",
+    "context": "App 里买加量包时弹出的错误提示，短：买的东西不是 Sofy 的任何一种加量包"
+  },
+  "skill.field.name": {
+    "text": "名字",
+    "context": "工具页里一个技能的三格之一：技能叫什么。会放进「{field}不能空着」这类提示里。「技能」是他让 Sofy 存下的一件事的固定做法（叫什么、什么时候用、怎么做），可以到点自己运行。"
+  },
+  "skill.field.when": {
+    "text": "什么时候用",
+    "context": "同上，第二格：什么时候用这个技能（比如「我说写周报的时候」）"
+  },
+  "skill.field.steps": {
+    "text": "怎么做",
+    "context": "同上，第三格：这个技能具体怎么做"
+  },
+  "skill.error.empty": {
+    "text": "{field}不能空着",
+    "context": "工具页编辑技能时的错误提示：这一格没填。field 是那一格的名字（名字、什么时候用、怎么做）"
+  },
+  "skill.error.tooLong": {
+    "text": "{field}太长了，写短一点",
+    "context": "工具页编辑技能时的错误提示：这一格写得太长了。field 是那一格的名字"
+  },
+  "skill.error.tooMany": {
+    "text": "技能最多 {max} 个，先删掉一个不用的",
+    "context": "工具页的错误提示：技能数量到上限了。「技能」是他让 Sofy 存下的一件事的固定做法（叫什么、什么时候用、怎么做），可以到点自己运行。"
+  },
+  "skill.error.tooManyScheduled": {
+    "text": "到点自己跑的技能最多开着 {max} 个，先关掉一个",
+    "context": "工具页的错误提示：到点自己运行的技能同时最多只能开着几个"
+  },
+  "note.skillSaved": {
+    "text": "存成技能：{name}",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：把他说的做法存成了一个技能。name 是技能名。「技能」是他让 Sofy 存下的一件事的固定做法（叫什么、什么时候用、怎么做），可以到点自己运行。"
+  },
+  "note.skillSavedScheduled": {
+    "text": "存成技能：{name}，{schedule}",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：同上，这个技能到点会自己运行。schedule 是多久一次（每个工作日 09:00）"
+  },
+  "note.skillNote": {
+    "text": "记进「{name}」",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：Sofy 往一个技能的小账本里记了一笔（比如猫今天吃了半碗）。name 是技能名；记的内容不写进来"
+  },
+  "note.skillPaused": {
+    "text": "技能「{name}」先不用了",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：他让一个技能先停用。「技能」是他让 Sofy 存下的一件事的固定做法（叫什么、什么时候用、怎么做），可以到点自己运行。"
+  },
+  "note.skillResumed": {
+    "text": "技能「{name}」接着用",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：停用的技能重新开了"
+  },
+  "note.skillRemoved": {
+    "text": "删掉了技能「{name}」",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：删了一个技能"
+  },
+  "note.skillSkippedNext": {
+    "text": "「{name}」跳过一次，下次{when}",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：他让一个到点自己运行的技能跳过最近一次。name 是技能名，when 是下一次的时间（明天 09:00）"
+  },
+  "note.skillSkippedOnce": {
+    "text": "「{name}」跳过一次",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：同上，没有下一次的时间"
+  },
+  "note.skillOverBudget": {
+    "text": "技能「{name}」这次没跑：今天花到了上限",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：技能到点该自己运行，但他今天的用量到了上限，这次没运行"
+  },
+  "note.skillTooMany": {
+    "text": "技能「{name}」这次没跑：一天里技能已经跑了 {count} 次",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：技能到点该自己运行，但一天里技能自己运行的次数到了上限"
+  },
+  "note.skillFailed": {
+    "text": "技能「{name}」这次没跑成，下次到点再试",
+    "context": "聊天里 Sofy 做完一件事后的一行灰色系统小字，写清做了什么，短，不用句号：技能到点自己运行时出错了"
+  },
+  "skill.run.said": {
+    "text": "原样说了「{text}」",
+    "context": "工具页上技能的「上次运行」那一行：到点把他定好的那句话原样发给了他。text 是那句话"
+  },
+  "skill.run.overBudget": {
+    "text": "今天花到了上限，这次没跑",
+    "context": "同上：他今天的用量到了上限，这次没运行"
+  },
+  "skill.run.tooMany": {
+    "text": "一天里技能已经跑了 {count} 次，这次没跑",
+    "context": "同上：一天里技能自己运行的次数到了上限"
+  },
+  "skill.run.yielded": {
+    "text": "你正好在说话，这次让给你了",
+    "context": "同上：到点时他正在和 Sofy 聊天，这次就没运行"
+  },
+  "skill.run.logged": {
+    "text": "记了一笔，没打扰你",
+    "context": "同上：运行了，往技能的小账本里记了一笔，没发消息给他"
+  },
+  "skill.run.nothingNew": {
+    "text": "看过了，没有要告诉你的",
+    "context": "同上：运行了，没发现需要告诉他的事"
+  },
+  "skill.run.failed": {
+    "text": "没跑成，下次到点再试",
+    "context": "同上：运行时出错了"
+  },
+  "repeat.daily": {
+    "text": "每天",
+    "context": "技能、提醒多久一次：每天"
+  },
+  "repeat.weekdays": {
+    "text": "每个工作日",
+    "context": "同上：周一到周五"
+  },
+  "repeat.weekly": {
+    "text": "每周{days}",
+    "context": "同上：每周的某几天。days 是写好的星期几（一、三；Mon, Wed；月、水），直接接在后面"
+  },
+  "repeat.monthly": {
+    "text": "每月 {date} 号",
+    "context": "同上：每月的某一天。date 是 1 到 31 的数字，别写成序数词（1st）"
+  },
+  "repeat.withTime": {
+    "text": "{repeat} {clock}",
+    "context": "多久一次再加上几点：每天 09:00、每周一、三 20:00。repeat 是上面那几种说法，clock 是写好的钟点（09:00、9:00 AM）"
+  },
+  "quota.trialUsedUp": {
+    "text": "试用的额度用完了。想接着让我帮你盯着这些事，订阅 Sofy Plus 就能继续。之前记下的、排好的提醒都还在。",
+    "context": "Sofy 在聊天里说的话（Sofy 自称「我」）：他的免费试用额度用完了，引他订阅 Sofy Plus。语气平和，不催"
+  },
+  "quota.monthUsedUp": {
+    "text": "这个月的用量用完了，下个周期会自动重置。等不及的话，可以加一个加量包接着聊。我主动找你的那部分不受影响。",
+    "context": "同上：订阅用户这个月的用量用完了，下个计费周期重置，引他买加量包。Sofy 主动找他发的消息不算他的用量"
+  },
+  "quota.restToday": {
+    "text": "今天我们聊得够多了，我先歇一下，明天接着聊。你说的我都记着，排好的提醒照常会响。",
+    "context": "同上：这个号今天的用量到了每天的上限（防止花费失控的兜底，第二天自动恢复）。不提钱、不推销，只说明天接着聊，说过的都记着，提醒照常"
+  },
+  "quota.busy": {
+    "text": "今天找我的人太多，我先歇一下，明天一早接着聊。你说的我都记着，排好的提醒照常会响。",
+    "context": "同上：今天整个 Sofy 的用量到了上限，还没付费的人先停到明天（付费的不受影响）。不提钱，只说明天一早接着聊，说过的都记着，提醒照常"
+  },
+  "crisis.open": {
+    "text": "你现在说的这些我很在意。如果你有伤害自己的念头，请现在就找一个人说说，可以是身边信任的人，也可以是下面这些随时有人接的电话：",
+    "context": "他说了想伤害自己的话时，App 先替 Sofy 发的一条固定的话的开头，下面接一串 24 小时有人接的求助热线，每行一条。要真诚、稳，不说教，意思一点不能走样"
+  },
+  "crisis.close": {
+    "text": "如果已经有危险，马上打当地的急救电话（{emergency}）。我在这里，你愿意的话可以接着跟我说。",
+    "context": "同一条话的最后一句，在热线下面。emergency 是写好的几个地方的急救电话（中国大陆 120 或 110，美国 911）"
+  },
+  "learned.guessed": {
+    "text": "Sofy 从你的话里猜的，你点了对才会照做",
+    "context": "记忆页「你的偏好」里，Sofy 猜的一条偏好下面的灰字：这条是 Sofy 从他说的话里猜的，他点了「对」（英文界面是 Yes）才会照这条办"
+  },
+  "learned.likesTemplate": {
+    "text": "喜欢「{name}」这种排法",
+    "context": "记忆页「卡片口味」里的一行：他喜欢 Sofy 用某种版式排卡片。name 是版式的名字（比如「到点海报」）。主语是他，省掉了；整页都是对他说的"
+  },
+  "learned.likesThis": {
+    "text": "喜欢这一种排法",
+    "context": "同上，不知道版式叫什么时"
+  },
+  "learned.likesWhen": {
+    "text": "看{tags}这类事的时候",
+    "context": "记忆页「卡片口味」里上面那行下面的灰字：他在看哪类事的卡时喜欢这种版式。tags 是几个类别（跑步、睡眠）接起来的"
+  },
+  "learned.likedCard": {
+    "text": "你说好看的一张卡",
+    "context": "记忆页「卡片口味」里一行下面的灰字：这条口味来自他说好看的一张卡"
+  },
+  "learned.likedCardAbout": {
+    "text": "你说好看的一张卡「{card}」",
+    "context": "同上，带那张卡讲的事。card 是那张卡的主题（这周跑步），截到 24 个字"
+  },
+  "learned.avoidTemplate": {
+    "text": "少用「{name}」",
+    "context": "记忆页「卡片口味」里的一行：他说过不要某种版式，Sofy 以后少用。name 是版式的名字"
+  },
+  "learned.avoidThis": {
+    "text": "少用这一种排法",
+    "context": "同上，不知道版式叫什么时"
+  },
+  "learned.avoidCard": {
+    "text": "你对「{card}」说过不要这样",
+    "context": "上面那行下面的灰字：他对哪张卡说过不要这样排。card 是那张卡的主题，截到 24 个字"
+  },
+  "learned.avoidAny": {
+    "text": "你对一张卡说过不要这样",
+    "context": "同上，不知道是哪张卡时"
+  },
+  "learned.skelFrom": {
+    "text": "照「{card}」那张的样子排",
+    "context": "记忆页「卡片口味」里的一行：他说好看的一张卡被抽成了模板，以后照它的样子排。card 是那张卡的主题，截到 24 个字"
+  },
+  "learned.skelLiked": {
+    "text": "照你说好看的那张排",
+    "context": "同上，不知道是哪张卡时"
+  },
+  "learned.skelDetail": {
+    "text": "你说好看的卡，抽成了 {count} 个空位的模板",
+    "context": "上面那行下面的灰字：那张卡抽成了一个模板，有几个可以换内容的空位"
+  },
+  "intro.name": {
+    "text": "希望被叫作\"{name}\"",
+    "context": "记忆里的一条，来自他在新用户引导页填的称呼，记忆页上给他看，Sofy 也会读：他希望 Sofy 怎么叫他。name 是他填的称呼，原样放在引号里"
+  },
+  "intro.focuses": {
+    "text": "想在这些方面变好：{areas}",
+    "context": "记忆里的一条，来自他在新用户引导页选的几项，记忆页上给他看，Sofy 也会读。areas 是他选的几项（把作息调规律、多运动……）接起来的"
+  },
+  "intro.focus.sleep": {
+    "text": "把作息调规律",
+    "context": "新用户引导页「最近想在哪些方面变好」里的一项，写进记忆时的说法：接在「想在这些方面变好：」后面，几项之间用逗号或顿号隔开，所以译文本身不要带逗号、顿号"
+  },
+  "intro.focus.body": {
+    "text": "多运动，把身体练好",
+    "context": "同上，另一项"
+  },
+  "intro.focus.study": {
+    "text": "学东西、备考",
+    "context": "同上，另一项"
+  },
+  "intro.focus.work": {
+    "text": "工作上往前走一步",
+    "context": "同上，另一项"
+  },
+  "intro.focus.mind": {
+    "text": "情绪稳一点，少内耗",
+    "context": "同上，另一项：情绪稳定，少在心里跟自己较劲、想太多"
+  },
+  "intro.focus.money": {
+    "text": "把钱管明白",
+    "context": "同上，另一项"
+  },
+  "intro.focus.habit": {
+    "text": "养成一个好习惯",
+    "context": "同上，另一项"
+  },
+  "intro.focus.people": {
+    "text": "和身边的人处得更好",
+    "context": "同上，另一项"
+  },
+  "intro.focus.life": {
+    "text": "把日常生活打理顺",
+    "context": "同上，另一项：家里的事、出门办事这些日常"
+  },
+  "intro.focus.health": {
+    "text": "身体和作息",
+    "context": "同上，另一项：身体健康、睡眠作息"
+  },
+  "intro.focus.interest": {
+    "text": "兴趣爱好",
+    "context": "同上，另一项"
+  },
+  "intro.times": {
+    "text": "方便聊天、被提醒的时间：{when}",
+    "context": "记忆里的一条，来自他在新用户引导页选的时段，记忆页上给他看，Sofy 也会读：什么时候找他比较好。when 是他选的几个时段（早上、中午……）接起来的"
+  },
+  "intro.time.morning": {
+    "text": "早上",
+    "context": "新用户引导页「什么时候找你比较好」里的一项（7 到 9 点），写进记忆时的说法：接在「方便聊天、被提醒的时间：」后面，几项之间用逗号或顿号隔开，小写开头"
+  },
+  "intro.time.noon": {
+    "text": "中午",
+    "context": "同上，12 到 14 点"
+  },
+  "intro.time.evening": {
+    "text": "下班后到睡前",
+    "context": "同上，晚上 19 到 22 点"
+  },
+  "intro.time.late": {
+    "text": "深夜",
+    "context": "同上，晚上 22 点以后"
+  },
+  "skillTemplate.reminder.title": {
+    "text": "到点提醒一件事",
+    "context": "主控台工具页「技能」下面推荐的一类技能，一行标题：Sofy 能替他固定做的一件事。点了以后在对话里跟 Sofy 说清楚，Sofy 就建好这个技能"
+  },
+  "skillTemplate.reminder.detail": {
+    "text": "每天、工作日、每周几都行",
+    "context": "上面那行标题下面的灰字"
+  },
+  "skillTemplate.reminder.prompt": {
+    "text": "每个工作日早上 9 点提醒我",
+    "context": "他点了「到点提醒一件事」后写进输入框的开头，他自己接着打完（比如接上「点咖啡」）再发给 Sofy，所以要能顺着往下接，结尾不加句号"
+  },
+  "skillTemplate.watch.title": {
+    "text": "盯着一个会变的数",
+    "context": "主控台工具页「技能」下面推荐的一类技能，一行标题"
+  },
+  "skillTemplate.watch.detail": {
+    "text": "基金、金价、机票，过了线才叫你",
+    "context": "上面那行标题下面的灰字：比如基金、金价、机票，过了他定的线才告诉他"
+  },
+  "skillTemplate.watch.prompt": {
+    "text": "帮我盯着",
+    "context": "他点了「盯着一个会变的数」后写进输入框的开头，他自己接着打完（比如接上「金价，低于 600 告诉我」）再发给 Sofy，所以要能顺着往下接，结尾不加句号"
+  },
+  "skillTemplate.log.title": {
+    "text": "替你记一件事",
+    "context": "主控台工具页「技能」下面推荐的一类技能，一行标题"
+  },
+  "skillTemplate.log.detail": {
+    "text": "猫吃了多少、面种喂了几次，每周回看",
+    "context": "上面那行标题下面的灰字：比如猫吃了多少、酸面种喂了几次，每周回头看一次"
+  },
+  "skillTemplate.log.prompt": {
+    "text": "帮我记着",
+    "context": "他点了「替你记一件事」后写进输入框的开头，他自己接着打完（比如接上「猫每天吃了多少」）再发给 Sofy，所以要能顺着往下接，结尾不加句号"
+  },
+  "skillTemplate.digest.title": {
+    "text": "每天一份简报",
+    "context": "主控台工具页「技能」下面推荐的一类技能，一行标题"
+  },
+  "skillTemplate.digest.detail": {
+    "text": "某个圈子的新消息，或者今天穿什么",
+    "context": "上面那行标题下面的灰字：比如某个领域的新消息，或者今天的天气该穿什么"
+  },
+  "skillTemplate.digest.prompt": {
+    "text": "每天早上给我",
+    "context": "他点了「每天一份简报」后写进输入框的开头，他自己接着打完（比如接上「AI 圈昨天的三条大新闻」）再发给 Sofy，所以要能顺着往下接，结尾不加句号"
+  },
+  "skillTemplate.checkin.title": {
+    "text": "每天问你做没做",
+    "context": "主控台工具页「技能」下面推荐的一类技能，一行标题：每天到点问他一个习惯做没做"
+  },
+  "skillTemplate.checkin.detail": {
+    "text": "背单词、运动、早睡，断了会说",
+    "context": "上面那行标题下面的灰字：比如背单词、运动、早睡，连着断了 Sofy 会提一句"
+  },
+  "skillTemplate.checkin.prompt": {
+    "text": "每天晚上问我一句，",
+    "context": "他点了「每天问你做没做」后写进输入框的开头，他自己接着打完（比如接上「今天背单词了没」）再发给 Sofy，所以要能顺着往下接，结尾不加句号"
+  },
+  "skillTemplate.reminder.when": {
+    "text": "到点提醒{what}",
+    "context": "他的一个技能「什么时候用」那一格，技能页上看得到、能改：到点提醒他一件事。what 是要提醒的事（点咖啡、吃维生素），是模型按他的话写的"
+  },
+  "skillTemplate.reminder.steps": {
+    "text": "到点提醒他{what}。他说今天不用就 pause_skill 的 skip_next，说不要了就 pause。",
+    "context": "他的一个技能「怎么做」那一格：写给 Sofy 的做法，他在技能页上也看得到、能改。「他」是用 App 的人。pause_skill、skip_next、pause 是工具和参数名，原样保留。what 是要提醒的事（点咖啡）"
+  },
+  "skillTemplate.reminder.say": {
+    "text": "该{what}了",
+    "context": "到点 Sofy 发给他的一句提醒，Sofy 的口吻，越短越好。what 是要提醒的事（点咖啡、吃维生素），是模型按他的话写的，可能是动作也可能是东西"
+  },
+  "skillTemplate.whenAsked": {
+    "text": "我问起{thing}的时候",
+    "context": "他的一个技能「什么时候用」那一格，技能页上看得到、能改，用他的口吻：他问起某样东西的时候。thing 是盯着的东西或想要的简报（几只基金、AI 圈的新闻），是模型按他的话写的"
+  },
+  "skillTemplate.whenMentioned": {
+    "text": "我说起{thing}的时候",
+    "context": "他的一个技能「什么时候用」那一格，用他的口吻：他说起某件事的时候。thing 是要记的事或要打卡的习惯（猫、背单词），是模型按他的话写的"
+  },
+  "skill.whenNamed": {
+    "text": "我说起「{name}」的时候",
+    "context": "他的一个技能「什么时候用」那一格，原来那句太长时的简短说法，用他的口吻：他提起这个技能的时候。name 是技能名（周报、点咖啡）"
+  },
+  "skillTemplate.watch.steps": {
+    "text": "1. 用 search_web 查这几样最新的价格或净值和涨跌：{items}。只用带日期和出处的数；没查到当天的就照实记「还没出」或「没查到」，不估、不编。\n2. 用 skill_note 记一笔，data 里每样一个字段：最新的数、涨跌、日期。\n3. {rule}才告诉他：哪一样、多少、比上次怎么样，一两句。没到就调 stay_quiet。\n4. 只报数和变化，不给买卖建议。",
+    "context": "他的一个技能「怎么做」那一格：盯着会变的数（基金、金价、机票）。写给 Sofy 的做法，一步一行，他在技能页上也看得到、能改。「他」是用 App 的人。search_web、skill_note、data、stay_quiet 是工具和字段名，原样保留。items 是盯的几样东西，rule 是什么情况才告诉他（任何一只跌超 2%），都是模型按他的话写的"
+  },
+  "skillTemplate.log.steps": {
+    "text": "1. 他说起{subject}，用 skill_note 记一笔：一句话，加 data（{fields}，字段名前后用同一套）。想在长期里看走势的数（体重这种）用 track_metric，不用记两遍。\n2. 记完翻一眼账本，{alert}就直接提醒他该怎么办。\n3. 每周自己跑那次：翻这一周的账本，有变化（变好、变差、连着几天一样）说一两句具体的；没记过、没变化就调 stay_quiet。",
+    "context": "他的一个技能「怎么做」那一格：替他记一件事的流水（猫吃了多少、面种喂了几次）。写给 Sofy 的做法，一步一行，他在技能页上也看得到、能改。「他」是用 App 的人；「长期」是主控台的长期标签；「账本」是这个技能自己的记录。skill_note、data、track_metric、stay_quiet 是工具和字段名，原样保留。subject 是记什么（猫），fields 是每次记哪几样（吃了多少、吐没吐），alert 是什么情况要提醒他（连着两天吃不到半碗），都是模型按他的话写的"
+  },
+  "skillTemplate.log.stepsQuiet": {
+    "text": "1. 他说起{subject}，用 skill_note 记一笔：一句话，加 data（{fields}，字段名前后用同一套）。想在长期里看走势的数（体重这种）用 track_metric，不用记两遍。\n2. 记完不用多说，他问再翻账本答。\n3. 每周自己跑那次：翻这一周的账本，有变化（变好、变差、连着几天一样）说一两句具体的；没记过、没变化就调 stay_quiet。",
+    "context": "同上，他没说什么情况要提醒他时的做法（只有第 2 步不一样）"
+  },
+  "skillTemplate.digest.steps": {
+    "text": "1. 用 search_web 查{topic}，只用今天或昨天、带出处的。\n2. 挑{size}，每条一句：发生了什么、具体的数、跟他有什么关系。\n3. 用 skill_note 记下这次说了哪几条，下次别重复；和上次一样、没有新东西就调 stay_quiet。",
+    "context": "他的一个技能「怎么做」那一格：每天一份简报。写给 Sofy 的做法，一步一行，他在技能页上也看得到、能改。「他」是用 App 的人。search_web、skill_note、stay_quiet 是工具名，原样保留。topic 是要什么（AI 圈昨天的大新闻），size 是要多少（三条、一句话），都是模型按他的话写的"
+  },
+  "skillTemplate.digest.size": {
+    "text": "最要紧的三条",
+    "context": "上面简报做法第 2 步里「挑……」的默认说法，他没说要多少时用：挑最要紧的三条消息"
+  },
+  "skillTemplate.checkin.steps": {
+    "text": "1. 到点问他今天{habit}了没，一句话，用 offer_choices 给「做了」「今天不做」。\n2. 他说做了，用 track_metric 记一笔（没定义过就先 define 成 activity，名字「{habit}」）；他说不做就记一笔 skill_note，不说教。\n3. 今天已经记过做了的，到点就调 stay_quiet，不再问。",
+    "context": "他的一个技能「怎么做」那一格：每天到点问他一个习惯做没做。写给 Sofy 的做法，一步一行，他在技能页上也看得到、能改。「他」是用 App 的人。offer_choices、track_metric、define、activity、skill_note、stay_quiet 是工具和参数名，原样保留；「做了」「今天不做」是 Sofy 给他的两个选项按钮上的字，要翻。habit 是习惯（背单词、跑步），是模型按他的话写的"
+  },
+  "skillTemplate.extra": {
+    "text": "补充：{text}",
+    "context": "技能「怎么做」那一格最后一行：Sofy 在模板的做法之外另外补充的。text 是补充的内容"
+  },
+  "connector.web.title": {
+    "text": "上网查",
+    "context": "主控台工具页上一项能力（像插件，可以连上、断开）的名字：让 Sofy 上网搜索、读网页"
+  },
+  "connector.web.blurb": {
+    "text": "查新闻、价格、链接",
+    "context": "工具页上那项能力名字下面的一行灰字"
+  },
+  "connector.web.ability1": {
+    "text": "搜索网页，答案里带上出处",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了"
+  },
+  "connector.web.ability2": {
+    "text": "打开一个链接，读里面写了什么",
+    "context": "同上，另一条"
+  },
+  "connector.web.privacy": {
+    "text": "只把搜索词和链接发出去，不带你的名字和聊天记录。",
+    "context": "点开这项能力后的隐私说明"
+  },
+  "connector.calendar.title": {
+    "text": "手机日历",
+    "context": "主控台工具页上一项能力（像插件，可以连上、断开）的名字：iPhone 自带的日历 App"
+  },
+  "connector.calendar.blurb": {
+    "text": "约好的事写进日历",
+    "context": "工具页上那项能力名字下面的一行灰字"
+  },
+  "connector.calendar.ability1": {
+    "text": "把面试、看病、约饭这类事加进日历",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了"
+  },
+  "connector.calendar.ability2": {
+    "text": "看你接下来的安排，在要紧的事之前提醒你准备",
+    "context": "同上，另一条"
+  },
+  "connector.calendar.ability3": {
+    "text": "在追的事约好下一次，也写进日历；事情取消了，把那条删掉",
+    "context": "同上，另一条：他在推进的目标（在追的事）约好了下一次（比如下一节课），也写进日历；取消了就删掉那条"
+  },
+  "connector.calendar.ability4": {
+    "text": "你在 iPhone 设置里加过的 Google、Outlook、飞书、钉钉日历，也一起看得到",
+    "context": "点开「手机日历」后「能做什么」里的一条：提示用户别家的日历加进系统就能用"
+  },
+  "connector.calendar.privacy": {
+    "text": "Sofy 会看你接下来两周的安排，好在面试、出发之前提醒你；只删 Sofy 自己加的那几条，不改你原有的日程。",
+    "context": "点开这项能力后的隐私说明"
+  },
+  "connector.location.title": {
+    "text": "大致位置",
+    "context": "主控台工具页上一项能力（像插件，可以连上、断开）的名字：手机的大致位置，只到城市"
+  },
+  "connector.location.blurb": {
+    "text": "天气和当地的事",
+    "context": "工具页上那项能力名字下面的一行灰字"
+  },
+  "connector.location.ability1": {
+    "text": "你问天气、穿什么、附近有什么时，看你在哪个城市、那里今明两天的天气",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了"
+  },
+  "connector.location.ability2": {
+    "text": "你出门、换了城市，Sofy 想事情时会考虑进去",
+    "context": "同上，另一条"
+  },
+  "connector.location.privacy": {
+    "text": "只到城市，坐标截到约 10 公里，存 60 天。天气用 MET Norway 的预报，只把这个粗坐标发过去，不带你是谁。",
+    "context": "点开这项能力后的隐私说明。MET Norway 是挪威气象局，名字原样写"
+  },
+  "connector.health.title": {
+    "text": "健康数据",
+    "context": "主控台工具页上一项能力（像插件，可以连上、断开）的名字：他手表记的步数、睡眠、心率（配对的手表推过来的，不是苹果的「健康」App）"
+  },
+  "connector.health.blurb": {
+    "text": "步数、睡眠、心率",
+    "context": "工具页上那项能力名字下面的一行灰字"
+  },
+  "connector.health.ability1": {
+    "text": "看你手表记的步数、睡眠、心率和运动",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了"
+  },
+  "connector.health.ability2": {
+    "text": "聊到你累不累、睡得怎么样、练得怎么样时，用实际的数说话",
+    "context": "同上，另一条"
+  },
+  "connector.health.ability3": {
+    "text": "把手表的数放进长期，数不对劲时告诉你",
+    "context": "同上，另一条。「长期」是主控台的长期标签"
+  },
+  "connector.health.privacy": {
+    "text": "手表用一个单独的设备令牌把数据推给 Sofy，只能往里写，随时可以在这页作废。数据存在你自己的账号里，只在 Sofy 回话用得上时读。",
+    "context": "点开这项能力后的隐私说明"
+  },
+  "connector.reminders.title": {
+    "text": "提醒事项",
+    "context": "主控台工具页上一项还没上线的能力的名字：iPhone 自带的「提醒事项」App"
+  },
+  "connector.reminders.blurb": {
+    "text": "放进系统提醒事项",
+    "context": "工具页上那项能力名字下面的一行灰字：把事情放进 iPhone 自带的提醒事项"
+  },
+  "connector.reminders.ability1": {
+    "text": "把要办的事加进提醒事项，和你别的清单放在一起",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了"
+  },
+  "connector.places.title": {
+    "text": "附近的地方",
+    "context": "主控台工具页上一项还没上线的能力的名字：找附近的店和地方"
+  },
+  "connector.places.blurb": {
+    "text": "找附近的店、查路线",
+    "context": "工具页上那项能力名字下面的一行灰字"
+  },
+  "connector.places.by": {
+    "text": "Apple 地图",
+    "context": "工具页上那项能力是谁提供的：苹果的地图 App，用它在各语言里的正式名字"
+  },
+  "connector.places.ability1": {
+    "text": "按你说的找附近的店和地方",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了"
+  },
+  "connector.places.ability2": {
+    "text": "算过去要多久",
+    "context": "同上，另一条：算到那里要多久"
+  },
+  "card.template.poster": {
+    "text": "到点海报",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：到点马上要出发或开始的一件事"
+  },
+  "card.template.habit": {
+    "text": "打卡",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：每天或每周都做的一件事到点了：读书、跑步、早睡、背单词，带上这周做了几天"
+  },
+  "card.template.countdown": {
+    "text": "倒推",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：为了赶一个时间，从它往前排好几步"
+  },
+  "card.template.date": {
+    "text": "某一天",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：约好的某天要做的事，看它落在这一周的哪天"
+  },
+  "card.template.timer": {
+    "text": "计时环",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：现在就开始、要专心一段时间的事"
+  },
+  "card.template.steps": {
+    "text": "按顺序",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：要按先后做的几件事，或者「从哪开始」"
+  },
+  "card.template.phrase": {
+    "text": "拿给别人看",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：要把一句话拿给店员、司机、医生看"
+  },
+  "card.template.shelf": {
+    "text": "一摞封面",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：推荐几本书、几部电影或剧，挑一本先看"
+  },
+  "card.template.grid": {
+    "text": "四宫格",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：推荐四张专辑、四个 App、四部片，并排比"
+  },
+  "card.template.photos": {
+    "text": "照片挑选",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：推荐几个地方、几道菜、几种动物，长相就是理由"
+  },
+  "card.template.versus": {
+    "text": "二选一票根",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：两个选项比一比，选一个"
+  },
+  "card.template.rank": {
+    "text": "比高低",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：几样东西按一个数比高低：评分、价格、时长"
+  },
+  "card.template.news": {
+    "text": "一条消息",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：外面发生了一件他在意的事：一次发布、一场比赛的结果、一条新规定、一项研究。主角是发生了什么，不是里面的某个数"
+  },
+  "card.template.number": {
+    "text": "一个数",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：他要的答案本身就是一个数（睡了多久、比分、花了多少、还差几天），旁边两三个数帮它站住。版本号、日期、编号不是这种数"
+  },
+  "card.template.trend": {
+    "text": "起伏",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：一段时间里怎么变：这周睡眠、每月花销、体重"
+  },
+  "card.template.part": {
+    "text": "部分和整体",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：一个整体分成几份：钱花在哪、时间用在哪"
+  },
+  "card.template.network": {
+    "text": "一圈关系",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：一个中心和周围几个相关的：人物、概念、词族、一件事的各方"
+  },
+  "card.template.tree": {
+    "text": "一棵树",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：一个主题分成几支，每支下面几项：备考计划、一本书的结构、一个决定要考虑的几面"
+  },
+  "card.template.flow": {
+    "text": "一条流程",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：一件事要经过的几步，看懂顺序和哪一步最费劲：办签证、搬家、申请学校"
+  },
+  "card.template.quad": {
+    "text": "两个维度",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：几件事按两个标准摆开，看先做哪件或选哪个：急不急和重不重要、价格和口碑"
+  },
+  "card.template.thing": {
+    "text": "一件真东西",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：讲清楚一样具体的东西：一个品种、一个地方、一本书、一道菜、一件作品"
+  },
+  "card.template.gallery": {
+    "text": "看样子",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：要他看几样东西长什么样，样子本身就是要说的：几种风格、几件作品（画、海报、设计、地图）、几座建筑、几个人"
+  },
+  "card.template.quiz": {
+    "text": "认一认",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：认字、认词、认假名：点一下就知道对不对"
+  },
+  "card.template.adjust": {
+    "text": "拖一拖",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：一个数改了另一个数跟着变：换算、配速和完赛时间"
+  },
+  "card.template.split": {
+    "text": "分一分",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：一笔钱或一件事按人分，每个人的份可以调"
+  },
+  "card.template.streak": {
+    "text": "连续",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：连续做成一件事的里程碑"
+  },
+  "card.template.verse": {
+    "text": "一句诗",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：一句诗、俳句、名言，值得慢慢看"
+  },
+  "card.template.code": {
+    "text": "一串号码",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：要记住、到时候要出示的一串号码：取件码、柜号、预约号"
+  },
+  "card.template.outline": {
+    "text": "大纲图",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式把一份大纲画成图"
+  },
+  "card.template.empty": {
+    "text": "空了",
+    "context": "卡片版式（模板）的名字，像一个短标签，出现在记忆页「卡片口味」里（喜欢「…」这种排法、少用「…」）。这种版式用来排：今天的事都做完了，或者这里还没有东西"
+  },
+  "legal.privacy": {
+    "text": "隐私政策",
+    "context": "example.com 网页：隐私政策页的大标题，也是每页底部指向这页的链接"
+  },
+  "legal.terms": {
+    "text": "使用条款",
+    "context": "example.com 网页：使用条款页的大标题，也是每页底部指向这页的链接"
+  },
+  "legal.support": {
+    "text": "支持",
+    "context": "example.com 网页每页底部的链接，指向支持页（遇到问题怎么联系我们、怎么删号、怎么取消订阅）。像网站页脚里的 Support"
+  },
+  "legal.updated": {
+    "text": "更新于 {date}",
+    "context": "example.com 隐私政策、使用条款大标题下面的灰字：这页最后更新的日期。date 是按这种语言写好的日期（2026年10月27日、October 27, 2026）"
+  },
+  "legal.contactTitle": {
+    "text": "联系我们",
+    "context": "example.com 隐私政策、使用条款最后一节的小标题，下面是我们的邮箱"
+  },
+  "legal.home.tagline": {
+    "text": "记得你在努力什么，会在对的时候推你一把。",
+    "context": "example.com 首页大标题 Sofy 下面的一句介绍，主语是 Sofy（省掉了）：它记得你在为什么努力，会在合适的时候推你一把。口气轻松，像一句广告语"
+  },
+  "legal.privacy.pageTitle": {
+    "text": "Sofy 隐私政策",
+    "context": "example.com 隐私政策页在浏览器标签上的标题"
+  },
+  "legal.privacy.intro": {
+    "text": "Sofy 是一个帮你把想做的事做成的 AI 助手。为了记住你在努力什么、主动帮你安排，它需要用到你的一些数据。这页说清楚用了哪些、交给了谁、怎么删。",
+    "context": "example.com 隐私政策的开头一段。法务文字：清楚、平实，照各语言隐私政策的正式口气，但别写成艰涩的法律腔"
+  },
+  "legal.privacy.collectTitle": {
+    "text": "我们收集什么",
+    "context": "隐私政策的小标题，下面列出 Sofy 收集的几类数据"
+  },
+  "legal.privacy.collect.account": {
+    "text": "{b}账号信息{bEnd}：你用苹果账号登录时，苹果给我们的一个匿名标识；用邮箱登录时，你的邮箱地址。",
+    "context": "隐私政策「我们收集什么」里的一条。{b} 和 {bEnd} 之间的字加粗，是这一条的小标题，译文里把对应的说法放在这两个记号中间。苹果账号登录就是 Sign in with Apple"
+  },
+  "legal.privacy.collect.chats": {
+    "text": "{b}你和 Sofy 的对话{bEnd}，以及 Sofy 从对话里记下的事：你在追的目标、计划、偏好、提醒。",
+    "context": "隐私政策「我们收集什么」里的一条。{b} 和 {bEnd} 之间的字加粗（这一条的小标题），译文里把对应的说法放在这两个记号中间"
+  },
+  "legal.privacy.collect.phoneData": {
+    "text": "{b}你主动打开的手机数据{bEnd}：健康里的睡眠、步数、心率和运动；日历里接下来的安排；精确到城市的大致位置。每一样都要你单独打开，不打开就不收。",
+    "context": "隐私政策「我们收集什么」里的一条。{b} 和 {bEnd} 之间的字加粗（这一条的小标题），译文里把对应的说法放在这两个记号中间。健康、日历指苹果的「健康」「日历」App；运动指健康里的体能训练（workouts）"
+  },
+  "legal.privacy.collect.files": {
+    "text": "{b}你发给 Sofy 的照片和文件{bEnd}。拍照识别时，照片上的字先在手机上识别。",
+    "context": "隐私政策「我们收集什么」里的一条。{b} 和 {bEnd} 之间的字加粗（这一条的小标题），译文里把对应的说法放在这两个记号中间"
+  },
+  "legal.privacy.collect.diagnostics": {
+    "text": "{b}设备令牌和诊断数据{bEnd}：推送通知用的设备令牌；App 崩溃、卡住时系统记下的技术信息（出问题的代码位置、App 和系统版本、机型），和每天的性能数（启动多快、卡了几次、占多少内存），不含你说的话和你的内容；还有用量和出错记录。用来让服务正常运行、找出并修好问题、控制成本。",
+    "context": "隐私政策「我们收集什么」里的一条。{b} 和 {bEnd} 之间的字加粗（这一条的小标题），译文里把对应的说法放在这两个记号中间。设备令牌是发推送通知用的 device token；诊断数据是 App 崩溃、卡顿时 iPhone 系统（MetricKit）记下的技术信息和每天的性能数"
+  },
+  "legal.privacy.voice": {
+    "text": "语音：你说的话在手机上转成文字；Sofy 念给你听用的是手机自带的声音，声音不离开你的手机。",
+    "context": "隐私政策「我们收集什么」列表下面的一段，讲语音输入和朗读都在手机上完成"
+  },
+  "legal.privacy.useTitle": {
+    "text": "用来做什么",
+    "context": "隐私政策的小标题：收集的数据用来做什么"
+  },
+  "legal.privacy.use": {
+    "text": "只用来给你本人提供 Sofy 的功能：回你的话、记住你的事、安排计划、到点提醒你。我们不卖你的数据，不用它做广告，也不拿它训练我们自己的模型。",
+    "context": "隐私政策「用来做什么」一节的正文"
+  },
+  "legal.privacy.sharedTitle": {
+    "text": "交给了谁",
+    "context": "隐私政策的小标题：数据交给了哪些公司处理"
+  },
+  "legal.privacy.shared.deepseek": {
+    "text": "{b}DeepSeek（深度求索）{bEnd}：Sofy 的回话和计划由它的模型生成。发过去的是对话、你在追的事、最近两轮对话里的照片原图和文件里的文字，以及你打开了的健康、日历、位置的摘要。DeepSeek 是中国公司，这些内容在中国境内处理。Sofy 帮你查资料时，搜索词也经它的联网搜索发出。登录后、发出任何内容之前，App 会单独用一页讲清这些，你点了同意才开始发送；不同意可以直接退出登录。",
+    "context": "隐私政策「交给了谁」里的一条，讲 AI 模型服务商 DeepSeek。{b} 和 {bEnd} 之间是加粗的公司名，译文里把公司名放在这两个记号中间：英文、西语、韩文只写 DeepSeek，日文、繁体可以照写 DeepSeek（深度求索）"
+  },
+  "legal.privacy.shared.cloudflare": {
+    "text": "{b}Cloudflare{bEnd}：Sofy 的服务器和数据存储，登录验证码邮件也由它发出。",
+    "context": "隐私政策「交给了谁」里的一条。{b} 和 {bEnd} 之间是加粗的公司名，照原样放在这两个记号中间"
+  },
+  "legal.privacy.shared.apple": {
+    "text": "{b}Apple{bEnd}：苹果账号登录、推送通知、App 内购买。",
+    "context": "隐私政策「交给了谁」里的一条。{b} 和 {bEnd} 之间是加粗的公司名，照原样放在这两个记号中间。苹果账号登录就是 Sign in with Apple"
+  },
+  "legal.privacy.shared.google": {
+    "text": "{b}Google{bEnd}：只在你选择用谷歌账号登录时。",
+    "context": "隐私政策「交给了谁」里的一条。{b} 和 {bEnd} 之间是加粗的公司名，照原样放在这两个记号中间"
+  },
+  "legal.privacy.shared.weather": {
+    "text": "{b}挪威气象局（MET Norway）{bEnd}：你打开了大致位置时，Sofy 用它的预报看你那里的天气。发过去的只有截到约 10 公里的粗坐标，不带你是谁。",
+    "context": "隐私政策「交给了谁」里的一条，和上面 DeepSeek、Cloudflare 那几条一个写法：{b}…{bEnd} 是加粗的名字。MET Norway 是挪威政府的气象机构，名字照各语言常见的叫法，英文 Norwegian Meteorological Institute (MET Norway)。"
+  },
+  "legal.privacy.sharedNote": {
+    "text": "这些公司只按我们的要求处理数据，只用来提供上面这些服务，并以不低于本政策的标准保护你的数据。",
+    "context": "隐私政策「交给了谁」列表下面的一句"
+  },
+  "legal.privacy.healthTitle": {
+    "text": "健康数据",
+    "context": "隐私政策的小标题：从苹果「健康」App 读到的数据"
+  },
+  "legal.privacy.health": {
+    "text": "Sofy 只读取你在“健康”里允许的睡眠、步数、心率和运动，从不往“健康”里写。健康数据只用来帮你本人看清进展，不用于广告、营销或数据挖掘，不卖给任何人，不存进 iCloud。",
+    "context": "隐私政策「健康数据」一节的正文。“健康”指苹果的「健康」App，用它在各语言里的正式名字。这段是苹果审核对 HealthKit 的要求，意思要一条不少"
+  },
+  "legal.privacy.accessTitle": {
+    "text": "谁能看到",
+    "context": "隐私政策的小标题：谁能看到他的数据"
+  },
+  "legal.privacy.access": {
+    "text": "你的数据只属于你的账号。排查你反馈的问题时，开发者可能会查看相关的最近几条对话，只用来修复问题。你举报某条回复时，那条回复和前后几句会交给开发者审看。",
+    "context": "隐私政策「谁能看到」一节的正文"
+  },
+  "legal.privacy.retentionTitle": {
+    "text": "存多久，怎么删",
+    "context": "隐私政策的小标题：数据保存多久、怎么删除"
+  },
+  "legal.privacy.retention.account": {
+    "text": "账号在，数据就在，换手机登录同一个账号对话都还在。",
+    "context": "隐私政策「存多久，怎么删」里的一条"
+  },
+  "legal.privacy.retention.erase": {
+    "text": "在 App 的设置里选“清空数据”：对话、记忆、计划、健康数据马上全部删掉，账号留着。",
+    "context": "隐私政策「存多久，怎么删」里的一条。“清空数据”是 App 设置页上按钮的名字，照 App 里的译法写（英文 Erase Data、日文 データを消去、韩文 데이터 지우기、西语 Borrar datos、繁体 清除資料），引号用各语言的写法"
+  },
+  "legal.privacy.retention.delete": {
+    "text": "选“删除账号”：账号和所有数据马上删掉，找不回来。删号不会自动取消通过 Apple 购买的订阅，请在 iPhone 的“设置”里取消。",
+    "context": "隐私政策「存多久，怎么删」里的一条。“删除账号”是 App 设置页上按钮的名字，照 App 里的译法写（英文 Delete Account、日文 アカウントを削除、韩文 계정 삭제、西语 Eliminar cuenta、繁体 刪除帳號）；“设置”是 iPhone 的「设置」App"
+  },
+  "legal.privacy.retention.email": {
+    "text": "也可以写信到 {email} 要求删除或更正。",
+    "context": "隐私政策「存多久，怎么删」里的一条。email 是我们的邮箱地址"
+  },
+  "legal.privacy.minorsTitle": {
+    "text": "未成年人",
+    "context": "隐私政策的小标题：关于未成年人"
+  },
+  "legal.privacy.minors": {
+    "text": "Sofy 不面向 16 岁以下的人。如果你发现有未满 16 岁的人在用，请告诉我们，我们会删除相关账号。",
+    "context": "隐私政策「未成年人」一节的正文"
+  },
+  "legal.privacy.changesTitle": {
+    "text": "这页改了怎么办",
+    "context": "隐私政策的小标题：这份隐私政策有变化时怎么办"
+  },
+  "legal.privacy.changes": {
+    "text": "数据交给谁、交什么有变化时，我们会更新这页，并在 App 里重新请你确认。",
+    "context": "隐私政策「这页改了怎么办」一节的正文"
+  },
+  "legal.terms.pageTitle": {
+    "text": "Sofy 使用条款",
+    "context": "example.com 使用条款页在浏览器标签上的标题"
+  },
+  "legal.terms.intro": {
+    "text": "使用 Sofy 即表示你同意下面这些条款。除此之外，Apple 的{link}标准许可协议{linkEnd}同样适用。",
+    "context": "example.com 使用条款的开头一段。{link} 和 {linkEnd} 之间的字是链接，指向 Apple 给 App Store 应用的标准最终用户许可协议（Standard EULA），译文里把对应的说法放在这两个记号中间。法务文字：清楚、平实"
+  },
+  "legal.terms.whatTitle": {
+    "text": "Sofy 是什么",
+    "context": "使用条款的小标题"
+  },
+  "legal.terms.what": {
+    "text": "Sofy 是一个由 AI 驱动的助手，帮你把目标拆成每天能做的事、记住你在努力什么、在合适的时候提醒你。它的回话由 AI 模型生成。",
+    "context": "使用条款「Sofy 是什么」一节的正文"
+  },
+  "legal.terms.mistakesTitle": {
+    "text": "AI 会出错",
+    "context": "使用条款的小标题"
+  },
+  "legal.terms.mistakes": {
+    "text": "Sofy 说的话可能不准确、不完整。它不是医生、律师或理财顾问，涉及健康、法律、钱的事请找专业的人。睡眠、心率这类数据只帮你看趋势，不能用来诊断。如果你有伤害自己或别人的念头，请立即联系当地的紧急服务或心理援助热线。",
+    "context": "使用条款「AI 会出错」一节的正文"
+  },
+  "legal.terms.useTitle": {
+    "text": "你怎么用",
+    "context": "使用条款的小标题，下面是使用 Sofy 要守的几条规矩"
+  },
+  "legal.terms.use.rules": {
+    "text": "不用 Sofy 做违法的事，不用它生成伤害别人的内容，不尝试绕过它的限制或攻击服务。",
+    "context": "使用条款「你怎么用」里的一条"
+  },
+  "legal.terms.use.content": {
+    "text": "你发给 Sofy 的内容归你，你授权我们为提供服务而处理这些内容。",
+    "context": "使用条款「你怎么用」里的一条"
+  },
+  "legal.terms.use.report": {
+    "text": "看到不合适的回复，可以长按那条回复举报，我们会尽快处理。",
+    "context": "使用条款「你怎么用」里的一条"
+  },
+  "legal.terms.billingTitle": {
+    "text": "试用、订阅和加量包",
+    "context": "使用条款的小标题：免费试用、Sofy Plus 订阅和加量包的规则"
+  },
+  "legal.terms.billing.trial": {
+    "text": "新账号可以免费试用一定的用量，用完后需要订阅才能继续和 Sofy 对话。",
+    "context": "使用条款「试用、订阅和加量包」里的一条"
+  },
+  "legal.terms.billing.plus": {
+    "text": "Sofy Plus 是自动续订的订阅，按月或按年通过你的 Apple 账户扣费。到期前 24 小时内会自动续订，除非你在那之前关掉自动续订。你可以随时在 iPhone 的“设置 > Apple 账户 > 订阅”里管理或取消。",
+    "context": "使用条款「试用、订阅和加量包」里的一条，是苹果对自动续订订阅要求写明的说明。“设置 > Apple 账户 > 订阅”是 iPhone 设置里的路径，照各语言 iPhone 上的叫法写（英文 Settings > Apple Account > Subscriptions）"
+  },
+  "legal.terms.billing.allowance": {
+    "text": "订阅每个周期包含一定的用量，周期结束重置，不累积。用完以后可以购买加量包。",
+    "context": "使用条款「试用、订阅和加量包」里的一条"
+  },
+  "legal.terms.billing.packs": {
+    "text": "加量包买了以后长期有效，不会过期，订阅停了也能继续用完；它跟着你的 Sofy 账号，删除账号后作废。",
+    "context": "使用条款「试用、订阅和加量包」里的一条"
+  },
+  "legal.terms.billing.refunds": {
+    "text": "退款由 Apple 按它的规则处理。",
+    "context": "使用条款「试用、订阅和加量包」里的一条"
+  },
+  "legal.terms.endTitle": {
+    "text": "停止服务",
+    "context": "使用条款的小标题：账号被停用、功能停止的情况"
+  },
+  "legal.terms.end": {
+    "text": "你可以随时删除账号。如果你严重违反这些条款，我们可能暂停或关闭你的账号。我们也可能调整或停止部分功能，重大变化会提前在 App 里告诉你。",
+    "context": "使用条款「停止服务」一节的正文"
+  },
+  "legal.terms.liabilityTitle": {
+    "text": "责任",
+    "context": "使用条款的小标题：免责声明"
+  },
+  "legal.terms.liability": {
+    "text": "Sofy 按现状提供。在法律允许的范围内，我们不对因依赖 AI 生成内容造成的损失负责。",
+    "context": "使用条款「责任」一节的正文。按现状提供就是英文法务里的 as is"
+  },
+  "legal.support.pageTitle": {
+    "text": "Sofy 支持",
+    "context": "example.com 支持页在浏览器标签上的标题"
+  },
+  "legal.support.title": {
+    "text": "需要帮忙？",
+    "context": "example.com 支持页的大标题"
+  },
+  "legal.support.contact": {
+    "text": "写信到 {email}，我们一般一个工作日内回复。写上你在 App 设置里看到的账号 ID，能更快找到问题。",
+    "context": "支持页大标题下面的一段。email 是我们的邮箱地址（加粗显示）。账号 ID 照 App 设置页上的叫法写（英文 Account ID、日文 アカウントID、韩文 계정 ID、西语 ID de cuenta、繁体 帳號 ID）"
+  },
+  "legal.support.deleteTitle": {
+    "text": "怎么删除账号",
+    "context": "支持页的小标题"
+  },
+  "legal.support.delete": {
+    "text": "打开主控台右上角的“设置”，选“删除账号”。账号和所有数据会马上删掉。",
+    "context": "支持页「怎么删除账号」的正文。“设置”“删除账号”是 App 里按钮的名字，照 App 里的译法写（英文 Settings、Delete Account）"
+  },
+  "legal.support.cancelTitle": {
+    "text": "怎么取消订阅",
+    "context": "支持页的小标题"
+  },
+  "legal.support.cancel": {
+    "text": "在 iPhone 的“设置 > Apple 账户 > 订阅”里找到 Sofy，选“取消订阅”。删除账号不会自动取消订阅。",
+    "context": "支持页「怎么取消订阅」的正文。“设置 > Apple 账户 > 订阅”是 iPhone 设置里的路径，“取消订阅”是那一页上的按钮，都照各语言 iPhone 上的叫法写（英文 Settings > Apple Account > Subscriptions、Cancel Subscription）"
+  },
+  "legal.support.reportTitle": {
+    "text": "看到不合适的回复",
+    "context": "支持页的小标题：看到 Sofy 不合适的回复怎么办"
+  },
+  "legal.support.report": {
+    "text": "长按那条回复，选“举报这条”。我们会看到那条回复和前后几句，尽快处理。",
+    "context": "支持页「看到不合适的回复」的正文。“举报这条”是 App 里长按回复后菜单上的名字，照 App 里的译法写（英文 Report、日文 このメッセージを報告、韩文 신고、西语 Reportar、繁体 檢舉這則）"
+  },
+  "legal.support.privacyTitle": {
+    "text": "隐私",
+    "context": "支持页的小标题"
+  },
+  "legal.support.privacy": {
+    "text": "你的数据交给了谁、怎么删，见{link}隐私政策{linkEnd}。",
+    "context": "支持页「隐私」的正文。{link} 和 {linkEnd} 之间的字是指向隐私政策页的链接，译文里把隐私政策的名字放在这两个记号中间"
+  },
+  "invite.ended": {
+    "text": "这一段走完了",
+    "context": "故事邀请卡上的状态小字：他把这一集故事走完了。App 认这句话判断这一集结束了"
+  },
+  "invite.stoppedAt": {
+    "text": "停在{scene}",
+    "context": "故事邀请卡上的状态小字：他中途回来了，故事停在哪个场景。scene 是场景名（他的语言），比如「港口的茶馆」"
+  },
+  "connector.group.time": {
+    "text": "时间和安排",
+    "context": "主控台工具页上一组插件的名字（小号灰字组名）：日历、提醒事项、节假日这类"
+  },
+  "connector.group.lookup": {
+    "text": "查资料",
+    "context": "主控台工具页上一组插件的名字（小号灰字组名）：上网查、词典、书影音资料库"
+  },
+  "connector.group.around": {
+    "text": "身体和身边",
+    "context": "主控台工具页上一组插件的名字（小号灰字组名）：健康数据、大致位置、附近的地方"
+  },
+  "connector.group.accounts": {
+    "text": "你的账号",
+    "context": "主控台工具页上一组插件的名字（小号灰字组名）：要登录别家账号的，比如飞书、Notion"
+  },
+  "connector.days.title": {
+    "text": "节假日和农历",
+    "context": "主控台工具页上一项 Sofy 自带的能力的名字：知道法定假期、调休、农历和节气"
+  },
+  "connector.days.blurb": {
+    "text": "放假那几天提醒自动跳过",
+    "context": "工具页上那项能力名字下面的一行灰字，写它带来的效果"
+  },
+  "connector.days.by": {
+    "text": "公开的放假通知",
+    "context": "这项能力由谁提供：各国政府公布的放假安排（中国按国务院通知，其他地方按公开的公众假期数据）"
+  },
+  "connector.days.ability1": {
+    "text": "「每个工作日」的提醒按法定工作日走：放假不响，调休上班的周末照响",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了"
+  },
+  "connector.days.ability2": {
+    "text": "排计划时算上假期，知道离放假还有几个工作日",
+    "context": "同上，另一条"
+  },
+  "connector.days.ability3": {
+    "text": "知道今天农历几号、哪天是节气和传统节日",
+    "context": "同上，另一条"
+  },
+  "connector.days.privacy": {
+    "text": "只用公开的放假数据，不碰你的任何信息。",
+    "context": "点开这项能力后的隐私说明"
+  },
+  "connector.library.title": {
+    "text": "书影音资料库",
+    "context": "主控台工具页上一项 Sofy 自带的能力的名字：查书、电影、剧、动画、游戏、专辑的资料"
+  },
+  "connector.library.blurb": {
+    "text": "封面、评分、什么时候更新",
+    "context": "工具页上那项能力名字下面的一行灰字，写它带来的效果"
+  },
+  "connector.library.by": {
+    "text": "豆瓣、Bangumi 等公开资料",
+    "context": "这项能力由谁提供：豆瓣、Bangumi 番组计划、Open Library、MusicBrainz 这些公开的资料库"
+  },
+  "connector.library.ability1": {
+    "text": "推荐书、片、番剧和游戏时配上真的封面和评分",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了"
+  },
+  "connector.library.ability2": {
+    "text": "知道你追的番哪天更新、一共几集",
+    "context": "同上，另一条"
+  },
+  "connector.library.ability3": {
+    "text": "查一本书、一张专辑的作者、出版年份和简介",
+    "context": "同上，另一条"
+  },
+  "connector.library.privacy": {
+    "text": "只把书名、片名发出去查，不带你是谁。",
+    "context": "点开这项能力后的隐私说明"
+  },
+  "connector.dictionary.title": {
+    "text": "词典和例句",
+    "context": "主控台工具页上一项 Sofy 自带的能力的名字：英汉、日英、汉英词典，例句和古诗词"
+  },
+  "connector.dictionary.blurb": {
+    "text": "查词、出题、背诗有出处",
+    "context": "工具页上那项能力名字下面的一行灰字，写它带来的效果"
+  },
+  "connector.dictionary.by": {
+    "text": "开源词典",
+    "context": "这项能力由谁提供：ECDICT、JMdict、CC-CEDICT、Tatoeba、chinese-poetry 这些开源的词典和例句库"
+  },
+  "connector.dictionary.ability1": {
+    "text": "查英文、日文、中文的词义、读音和例句",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了"
+  },
+  "connector.dictionary.ability2": {
+    "text": "备考四六级、雅思、托福时按考纲挑词出题",
+    "context": "同上，另一条"
+  },
+  "connector.dictionary.ability3": {
+    "text": "找一首古诗的全文和作者，陪孩子背诗",
+    "context": "同上，另一条"
+  },
+  "connector.dictionary.privacy": {
+    "text": "词典存在 Sofy 自己这里，查词不发给别人。",
+    "context": "点开这项能力后的隐私说明"
+  },
+  "connector.notion.title": {
+    "text": "Notion",
+    "context": "主控台工具页上一项要登录账号的能力的名字：笔记软件 Notion，品牌名不翻"
+  },
+  "connector.notion.blurb": {
+    "text": "读写你的计划和笔记",
+    "context": "工具页上那项能力名字下面的一行灰字"
+  },
+  "connector.notion.ability1": {
+    "text": "读你记在 Notion 里的学习计划和笔记",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了"
+  },
+  "connector.notion.ability2": {
+    "text": "把周报、错题和计划写回你的 Notion",
+    "context": "同上，另一条"
+  },
+  "connector.notion.privacy": {
+    "text": "在 Notion 里登录授权后才能用：只碰你授权给 Sofy 的页面，随时可以在这页断开。",
+    "context": "点开 Notion 这项能力后的隐私说明"
+  },
+  "connector.account.failed": {
+    "text": "这会儿没连上，过一会儿再试",
+    "context": "工具页上点连接一个要登录账号的插件，打开登录页失败时弹出的一句"
+  },
+  "connector.telegram.title": {
+    "text": "Telegram",
+    "context": "主控台工具页上一项插件的名字：聊天软件 Telegram，品牌名不翻。连上以后可以在 Telegram 里和 Sofy 聊天"
+  },
+  "connector.telegram.blurb": {
+    "text": "在 Telegram 里找 Sofy 聊",
+    "context": "工具页上那项插件名字下面的一行灰字"
+  },
+  "connector.telegram.ability1": {
+    "text": "在 Telegram 里私聊 Sofy，她照常回你",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了"
+  },
+  "connector.telegram.ability2": {
+    "text": "和 App 里是同一个 Sofy，聊过的都记得",
+    "context": "同上，另一条：在别的软件里聊和在 App 里聊，记忆是一份"
+  },
+  "connector.telegram.privacy": {
+    "text": "只看你私聊发给 Sofy 的文字，不进群。随时可以在这页断开。",
+    "context": "点开 Telegram 这项插件后的隐私说明"
+  },
+  "connector.discord.title": {
+    "text": "Discord",
+    "context": "主控台工具页上一项插件的名字：聊天软件 Discord，品牌名不翻"
+  },
+  "connector.discord.blurb": {
+    "text": "在 Discord 里用 /sofy 找她",
+    "context": "工具页上那项插件名字下面的一行灰字；/sofy 是 Discord 的斜杠命令，原样保留"
+  },
+  "connector.discord.ability1": {
+    "text": "在哪儿都能输入 /sofy 加一句话，回话只有你看得到",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了；/sofy 原样保留"
+  },
+  "connector.discord.ability2": {
+    "text": "和 App 里是同一个 Sofy，聊过的都记得",
+    "context": "同上，另一条"
+  },
+  "connector.discord.privacy": {
+    "text": "只看你用 /sofy 发给她的话，不读频道。随时可以在这页断开。",
+    "context": "点开 Discord 这项插件后的隐私说明；/sofy 原样保留"
+  },
+  "connector.slack.title": {
+    "text": "Slack",
+    "context": "主控台工具页上一项插件的名字：聊天软件 Slack，品牌名不翻"
+  },
+  "connector.slack.blurb": {
+    "text": "在 Slack 里私聊 Sofy",
+    "context": "工具页上那项插件名字下面的一行灰字"
+  },
+  "connector.slack.ability1": {
+    "text": "在 Slack 里给 Sofy 发私信，她照常回你",
+    "context": "点开这项能力后「能做什么」里的一条，主语是 Sofy，省掉了"
+  },
+  "connector.slack.ability2": {
+    "text": "和 App 里是同一个 Sofy，聊过的都记得",
+    "context": "同上，另一条"
+  },
+  "connector.slack.privacy": {
+    "text": "只看你私聊发给 Sofy 的话，不读频道。随时可以在这页断开。",
+    "context": "点开 Slack 这项插件后的隐私说明"
+  },
+  "channel.notLinked": {
+    "text": "我还不认识这个账号。先在 Sofy App 的工具页里连接 {name}，再来找我。",
+    "context": "Sofy 在 Telegram、Discord 这类聊天软件里回给还没连接的人的一句话；{name} 是那个软件的名字"
+  },
+  "channel.linked": {
+    "text": "连上了。以后在这里跟我说话就行，和在 App 里是同一个我。",
+    "context": "在 Telegram、Slack 里刚连接好时 Sofy 发的第一句话"
+  },
+  "channel.codeExpired": {
+    "text": "这个连接过期了。回到 Sofy App 的工具页，再点一次连接。",
+    "context": "在 Telegram 里点了「开始」但连接码过期或用过了时 Sofy 回的话"
+  },
+  "channel.textOnly": {
+    "text": "这里我暂时只看得懂文字。图片和语音回到 App 里发给我吧。",
+    "context": "他在 Telegram 里发了图片、语音这类非文字消息时 Sofy 回的话"
+  },
+  "channel.done": {
+    "text": "好了。",
+    "context": "在聊天软件里，Sofy 做完了事（比如设好提醒）但没说话时补的一句，很短"
+  },
+  "channel.telegram.title": {
+    "text": "连接 Telegram",
+    "context": "Telegram 连接页的大标题（在 App 的登录小窗里打开）"
+  },
+  "channel.telegram.steps": {
+    "text": "在 Telegram 里点「开始」，再回到这里，就连上了。",
+    "context": "Telegram 连接页标题下面的说明；「开始」是 Telegram 机器人页面上的按钮，日文、韩文等用 Telegram 在那个语言里的叫法"
+  },
+  "channel.telegram.open": {
+    "text": "打开 Telegram",
+    "context": "Telegram 连接页上的主按钮"
+  },
+  "channel.telegram.web": {
+    "text": "没装 Telegram？用网页版",
+    "context": "Telegram 连接页主按钮下面的小链接"
+  },
+  "channel.link.done": {
+    "text": "连上了，回到 Sofy 就行。",
+    "context": "连接页上连好以后显示的一句"
+  },
+  "channel.link.expired": {
+    "text": "这个连接过期了。回到 Sofy 的工具页再点一次连接。",
+    "context": "连接页上连接码过期时显示的一句"
+  },
+  "note.trackedStyled": {
+    "text": "长期里的{name}按你说的重新排",
+    "context": "对话里的一行小字：他要求改长期里某一块的样子，Sofy 记下了，正在重排。name 是那个数的名字"
+  },
+  "note.trackedUnstyled": {
+    "text": "长期里的{name}换回原来的样子",
+    "context": "同上：他要求恢复默认的样子"
+  },
+  "report.capped": {
+    "text": "今天的用量到了，这篇明天再写，先看卡上的内容",
+    "context": "点开卡片详情时：今天的用量上限到了，详情报告先不写"
+  },
+  "report.failed": {
+    "text": "这篇没写成，过一会儿再点开试试",
+    "context": "点开卡片详情时：详情报告没写出来"
+  },
+  "goalTemplate.exam.title": {
+    "text": "备一场考试",
+    "context": "新用户引导页选的那件事，记成在追的事以后，目标卡的标题。要短，像一件事的名字"
+  },
+  "goalTemplate.exam.step1": {
+    "text": "列出要考的范围，圈出最没底的三块",
+    "context": "新用户引导页选了「备一场考试」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.exam.step2": {
+    "text": "做一套真题摸底，只看错在哪",
+    "context": "新用户引导页选了「备一场考试」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.exam.step3": {
+    "text": "把最没底的那块的基础过一遍",
+    "context": "新用户引导页选了「备一场考试」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.exam.step4": {
+    "text": "限时做十道题，错的记下来",
+    "context": "新用户引导页选了「备一场考试」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.exam.step5": {
+    "text": "把这几天的错题再做一遍",
+    "context": "新用户引导页选了「备一场考试」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.language.title": {
+    "text": "学一门外语",
+    "context": "新用户引导页选的那件事，记成在追的事以后，目标卡的标题。要短，像一件事的名字"
+  },
+  "goalTemplate.language.step1": {
+    "text": "背 15 个最常用的词",
+    "context": "新用户引导页选了「学一门外语」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.language.step2": {
+    "text": "跟读一段两分钟的音频",
+    "context": "新用户引导页选了「学一门外语」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.language.step3": {
+    "text": "用新学的词写三句话",
+    "context": "新用户引导页选了「学一门外语」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.language.step4": {
+    "text": "把前两天的词再过一遍",
+    "context": "新用户引导页选了「学一门外语」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.language.step5": {
+    "text": "听一段慢速新闻，记下听懂的词",
+    "context": "新用户引导页选了「学一门外语」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.fitness.title": {
+    "text": "把身体练起来",
+    "context": "新用户引导页选的那件事，记成在追的事以后，目标卡的标题。要短，像一件事的名字"
+  },
+  "goalTemplate.fitness.step1": {
+    "text": "快走或慢跑，微微出汗就好",
+    "context": "新用户引导页选了「把身体练起来」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.fitness.step2": {
+    "text": "深蹲、俯卧撑、平板支撑各一组",
+    "context": "新用户引导页选了「把身体练起来」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.fitness.step3": {
+    "text": "拉伸全身，把紧的地方松开",
+    "context": "新用户引导页选了「把身体练起来」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.fitness.step4": {
+    "text": "快走或慢跑，比上次多五分钟",
+    "context": "新用户引导页选了「把身体练起来」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.fitness.step5": {
+    "text": "深蹲、俯卧撑、平板支撑各两组",
+    "context": "新用户引导页选了「把身体练起来」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.sleep.title": {
+    "text": "把作息调规律",
+    "context": "新用户引导页选的那件事，记成在追的事以后，目标卡的标题。要短，像一件事的名字"
+  },
+  "goalTemplate.sleep.step1": {
+    "text": "定一个上床时间，提前半小时放下手机",
+    "context": "新用户引导页选了「把作息调规律」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.sleep.step2": {
+    "text": "早上固定时间起床，先晒晒太阳",
+    "context": "新用户引导页选了「把作息调规律」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.sleep.step3": {
+    "text": "下午三点以后不喝咖啡和浓茶",
+    "context": "新用户引导页选了「把作息调规律」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.sleep.step4": {
+    "text": "睡前把明天要做的写下来，脑子放空",
+    "context": "新用户引导页选了「把作息调规律」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.sleep.step5": {
+    "text": "照定好的时间上床，记下几点睡着",
+    "context": "新用户引导页选了「把作息调规律」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.reading.title": {
+    "text": "读完一本书",
+    "context": "新用户引导页选的那件事，记成在追的事以后，目标卡的标题。要短，像一件事的名字"
+  },
+  "goalTemplate.reading.step1": {
+    "text": "挑一本想读的，读完第一章",
+    "context": "新用户引导页选了「读完一本书」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.reading.step2": {
+    "text": "接着读，抄下一句最喜欢的",
+    "context": "新用户引导页选了「读完一本书」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.reading.step3": {
+    "text": "接着读，用一句话说说读到了什么",
+    "context": "新用户引导页选了「读完一本书」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.reading.step4": {
+    "text": "接着读，记下一个想问的问题",
+    "context": "新用户引导页选了「读完一本书」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.reading.step5": {
+    "text": "接着读，翻回前面划的那句再看看",
+    "context": "新用户引导页选了「读完一本书」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.habit.title": {
+    "text": "养成一个好习惯",
+    "context": "新用户引导页选的那件事，记成在追的事以后，目标卡的标题。要短，像一件事的名字"
+  },
+  "goalTemplate.habit.step1": {
+    "text": "想清楚要养成哪一个，写下来",
+    "context": "新用户引导页选了「养成一个好习惯」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.habit.step2": {
+    "text": "做一次，哪怕只做两分钟",
+    "context": "新用户引导页选了「养成一个好习惯」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.habit.step3": {
+    "text": "把它挂在每天一件固定的事后面",
+    "context": "新用户引导页选了「养成一个好习惯」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.habit.step4": {
+    "text": "再做一次，记下做完的感觉",
+    "context": "新用户引导页选了「养成一个好习惯」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.habit.step5": {
+    "text": "回头看看这几天，哪天最容易做到",
+    "context": "新用户引导页选了「养成一个好习惯」以后，Sofy 先排的一周里某一天的一小步，写在目标卡的计划里，也是卡上的「下一步」。十几二十分钟能做完，祈使句，不超过 20 个字",
+    "maxLength": 40
+  },
+  "goalTemplate.rhythm": {
+    "text": "每天 {minutes} 分钟",
+    "context": "新用户引导页记下的那件事的节奏，写在目标卡标题下面。minutes 是他选的每天多少分钟（10、20、30）"
+  }
+}

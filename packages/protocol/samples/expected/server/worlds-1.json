@@ -1,0 +1,300 @@
+{
+  "catalog": [
+    {
+      "description": "你初到长安，揣着一封举荐信进了宰相府。宰相只肯见你一面，你只有三句话的工夫让他把你留下。",
+      "genreId": "changan",
+      "genreName": "唐代长安",
+      "host": {
+        "color": "#1f6f78",
+        "costume": "li-bai",
+        "id": "li-bai",
+        "identity": "唐代诗人，Sofy 的老朋友，在长安住过三年，对这座城的每条街都熟",
+        "name": "李白",
+        "outfit": {
+          "hat": "futou",
+          "prop": "lantern"
+        }
+      },
+      "presetTitle": "宰相府的三句话",
+      "tags": [
+        "求职",
+        "面谈",
+        "权谋"
+      ],
+      "title": "宰相府的三句话"
+    },
+    {
+      "description": "粟特商人康六托你替他收一笔旧账，欠账的是东市一家背景很硬的绸缎庄。钱要回来，人还不能得罪。",
+      "genreId": "changan",
+      "genreName": "唐代长安",
+      "host": {
+        "color": "#1f6f78",
+        "costume": "li-bai",
+        "id": "li-bai",
+        "identity": "唐代诗人，Sofy 的老朋友，在长安住过三年，对这座城的每条街都熟",
+        "name": "李白",
+        "outfit": {
+          "hat": "futou",
+          "prop": "lantern"
+        }
+      },
+      "presetTitle": "西市的一笔账",
+      "tags": [
+        "谈判",
+        "生意",
+        "人情"
+      ],
+      "title": "西市的一笔账"
+    },
+    {
+      "description": "新科进士的曲江宴，你混在宾客里，谁也不认识。今晚有一个人你必须认识上，但你不知道该怎么开口。",
+      "genreId": "changan",
+      "genreName": "唐代长安",
+      "host": {
+        "color": "#1f6f78",
+        "costume": "li-bai",
+        "id": "li-bai",
+        "identity": "唐代诗人，Sofy 的老朋友，在长安住过三年，对这座城的每条街都熟",
+        "name": "李白",
+        "outfit": {
+          "hat": "futou",
+          "prop": "lantern"
+        }
+      },
+      "presetTitle": "曲江宴上",
+      "tags": [
+        "社交",
+        "宴会",
+        "诗会"
+      ],
+      "title": "曲江宴上"
+    },
+    {
+      "description": "离省试只剩十天，你的行卷还没写完，可这十天里长安偏偏什么热闹都有。",
+      "genreId": "changan",
+      "genreName": "唐代长安",
+      "host": {
+        "color": "#1f6f78",
+        "costume": "li-bai",
+        "id": "li-bai",
+        "identity": "唐代诗人，Sofy 的老朋友，在长安住过三年，对这座城的每条街都熟",
+        "name": "李白",
+        "outfit": {
+          "hat": "futou",
+          "prop": "lantern"
+        }
+      },
+      "presetTitle": "放榜前十日",
+      "tags": [
+        "拖延",
+        "取舍",
+        "备考"
+      ],
+      "title": "放榜前十日"
+    },
+    {
+      "description": "上元节，长安三天不夜禁。满城灯火里，有个人托你把一样东西送到城的另一头，天亮前必须送到。",
+      "genreId": "changan",
+      "genreName": "唐代长安",
+      "host": {
+        "color": "#1f6f78",
+        "costume": "li-bai",
+        "id": "li-bai",
+        "identity": "唐代诗人，Sofy 的老朋友，在长安住过三年，对这座城的每条街都熟",
+        "name": "李白",
+        "outfit": {
+          "hat": "futou",
+          "prop": "lantern"
+        }
+      },
+      "presetTitle": "上元夜",
+      "tags": [
+        "冒险",
+        "悬疑",
+        "节庆"
+      ],
+      "title": "上元夜"
+    },
+    {
+      "description": "武林至尊，宝刀屠龙。号令天下，莫敢不从。倚天不出，谁与争锋。",
+      "genreId": "wuxia",
+      "genreName": "武侠江湖",
+      "host": {
+        "color": "#8b3a2f",
+        "costume": "generic",
+        "id": "sima-qian",
+        "identity": "太史公，写过《游侠列传》，Sofy 的朋友，见过太多江湖人的生死",
+        "name": "司马迁",
+        "outfit": {
+          "hat": "douli",
+          "prop": "sword"
+        }
+      },
+      "presetTitle": "倚天屠龙记",
+      "tags": [
+        "经典",
+        "门派",
+        "大义"
+      ],
+      "title": "倚天屠龙记"
+    },
+    {
+      "description": "盗帅夜留香，威名震江湖。一个风流倜傥的侠盗，一场错综复杂的江湖阴谋。",
+      "genreId": "wuxia",
+      "genreName": "武侠江湖",
+      "host": {
+        "color": "#8b3a2f",
+        "costume": "generic",
+        "id": "sima-qian",
+        "identity": "太史公，写过《游侠列传》，Sofy 的朋友，见过太多江湖人的生死",
+        "name": "司马迁",
+        "outfit": {
+          "hat": "douli",
+          "prop": "sword"
+        }
+      },
+      "presetTitle": "楚留香传奇",
+      "tags": [
+        "悬疑",
+        "侠盗",
+        "智斗"
+      ],
+      "title": "楚留香传奇"
+    },
+    {
+      "description": "百年恩怨，一夕分明。宝藏之谜，何去何从。",
+      "genreId": "wuxia",
+      "genreName": "武侠江湖",
+      "host": {
+        "color": "#8b3a2f",
+        "costume": "generic",
+        "id": "sima-qian",
+        "identity": "太史公，写过《游侠列传》，Sofy 的朋友，见过太多江湖人的生死",
+        "name": "司马迁",
+        "outfit": {
+          "hat": "douli",
+          "prop": "sword"
+        }
+      },
+      "presetTitle": "雪山飞狐",
+      "tags": [
+        "悬疑",
+        "恩怨",
+        "宝藏"
+      ],
+      "title": "雪山飞狐"
+    },
+    {
+      "description": "老董事长突然离世，千亿商业帝国的一纸遗嘱不翼而飞。私生子、职业经理人、野心勃勃的遗孀，所有人都在觊觎那张最高权力的椅子。",
+      "genreId": "modern-urban",
+      "genreName": "现代都市",
+      "host": {
+        "color": "#3a4a5c",
+        "costume": "generic",
+        "id": "holmes",
+        "identity": "贝克街的侦探，Sofy 的朋友，对现代城市的一切细节都有兴趣",
+        "name": "福尔摩斯",
+        "outfit": {
+          "prop": "umbrella"
+        }
+      },
+      "presetTitle": "财阀风云：继承之战",
+      "tags": [
+        "商战",
+        "悬疑",
+        "权谋"
+      ],
+      "title": "财阀风云：继承之战"
+    },
+    {
+      "description": "城市地下的暗网中流传着一种能实现愿望的「电子神明」代码。你是隶属于「第9科」的调查员，还是试图利用神明的黑客？",
+      "genreId": "modern-urban",
+      "genreName": "现代都市",
+      "host": {
+        "color": "#3a4a5c",
+        "costume": "generic",
+        "id": "holmes",
+        "identity": "贝克街的侦探，Sofy 的朋友，对现代城市的一切细节都有兴趣",
+        "name": "福尔摩斯",
+        "outfit": {
+          "prop": "umbrella"
+        }
+      },
+      "presetTitle": "赛博异闻：霓虹神明",
+      "tags": [
+        "赛博朋克",
+        "科幻",
+        "惊悚"
+      ],
+      "title": "赛博异闻：霓虹神明"
+    },
+    {
+      "description": "被未婚夫和闺蜜联手陷害致死，再次睁眼，你回到了订婚典礼的前一天。这一次，你要夺回属于你的一切。",
+      "genreId": "modern-urban",
+      "genreName": "现代都市",
+      "host": {
+        "color": "#3a4a5c",
+        "costume": "generic",
+        "id": "holmes",
+        "identity": "贝克街的侦探，Sofy 的朋友，对现代城市的一切细节都有兴趣",
+        "name": "福尔摩斯",
+        "outfit": {
+          "prop": "umbrella"
+        }
+      },
+      "presetTitle": "豪门惊梦：重生复仇",
+      "tags": [
+        "重生",
+        "复仇",
+        "豪门"
+      ],
+      "title": "豪门惊梦：重生复仇"
+    },
+    {
+      "description": "看似平静的城市角落，潜藏着不可名状的异常事物。你作为异常事务管理局（S.C.P）的特工，日常就是处理这些「麻烦」。",
+      "genreId": "modern-urban",
+      "genreName": "现代都市",
+      "host": {
+        "color": "#3a4a5c",
+        "costume": "generic",
+        "id": "holmes",
+        "identity": "贝克街的侦探，Sofy 的朋友，对现代城市的一切细节都有兴趣",
+        "name": "福尔摩斯",
+        "outfit": {
+          "prop": "umbrella"
+        }
+      },
+      "presetTitle": "诡秘档案：异常收容",
+      "tags": [
+        "克苏鲁",
+        "都市怪谈",
+        "惊悚"
+      ],
+      "title": "诡秘档案：异常收容"
+    },
+    {
+      "description": "原本是普通的上班族，却意外目击了帮派交易现场。为了活命，你不得不与一位同样亡命天涯的神秘杀手结伴同行。",
+      "genreId": "modern-urban",
+      "genreName": "现代都市",
+      "host": {
+        "color": "#3a4a5c",
+        "costume": "generic",
+        "id": "holmes",
+        "identity": "贝克街的侦探，Sofy 的朋友，对现代城市的一切细节都有兴趣",
+        "name": "福尔摩斯",
+        "outfit": {
+          "prop": "umbrella"
+        }
+      },
+      "presetTitle": "末路狂花：绝命逃亡",
+      "tags": [
+        "逃亡",
+        "动作",
+        "公路"
+      ],
+      "title": "末路狂花：绝命逃亡"
+    }
+  ],
+  "type": "worlds",
+  "worlds": []
+}

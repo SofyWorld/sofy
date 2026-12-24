@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sofy</string>
+    <string name="title_activity_main">Sofy</string>
+    <string name="package_name">com.example.sofy</string>
+    <string name="custom_url_scheme">com.example.sofy</string>
+    <!-- 系统通知频道名；桌面小组件（SofyWidget）。默认（values）是英文，其他语言没有的就用它。 -->
+    <string name="notify_channel_name">Messages and reminders</string>
+    <string name="widget_description">Today\'s cards, or what\'s next</string>
+    <string name="widget_next_label">Up next</string>
+    <string name="widget_next_empty">Nothing planned</string>
+    <string name="widget_line_empty">Open Sofy and say hi</string>
+    <string name="widget_today">Today</string>
+    <string name="widget_tomorrow">Tomorrow %1$s</string>
+    <string name="widget_tomorrow_all_day">Tomorrow</string>
+</resources>

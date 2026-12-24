@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 桌面小组件的黑白：浅色是网页 canvas 的底、墨色字；深色见 values-night。 -->
+    <color name="widget_background">#FBFBFA</color>
+    <color name="widget_primary">#111113</color>
+    <color name="widget_secondary">#8A8A8E</color>
+    <!-- 今天的卡的四种底（和网页 main.css 的 ground-* 一样）：白纸跟着深浅变，另外三种不变。 -->
+    <color name="widget_card_ink">#111114</color>
+    <color name="widget_card_paper">#FFFFFF</color>
+    <color name="widget_card_paper_text">#111114</color>
+    <color name="widget_card_paper_line">#8B8C94</color>
+    <color name="widget_card_klein">#002FA7</color>
+    <color name="widget_card_cadmium">#D63A16</color>
+    <color name="widget_card_text">#FFFFFF</color>
+    <color name="widget_card_line">#B3FFFFFF</color>
+</resources>

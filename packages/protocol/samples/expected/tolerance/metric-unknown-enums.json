@@ -1,0 +1,24 @@
+{
+  "connected": true,
+  "metrics": [
+    {
+      "better": "none",
+      "days": [
+        {
+          "day": "2026-11-04",
+          "value": 3
+        }
+      ],
+      "id": "c_mood",
+      "kind": "total",
+      "latest": 3,
+      "latestDay": "2026-11-04",
+      "parts": [],
+      "status": "normal",
+      "title": "心情",
+      "tone": "party",
+      "unit": "steps"
+    }
+  ],
+  "type": "tracked"
+}

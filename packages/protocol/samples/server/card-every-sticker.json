@@ -1,0 +1,151 @@
+{
+  "type": "sync",
+  "replace": true,
+  "hasMore": false,
+  "state": {
+    "mode": "reality"
+  },
+  "items": [
+    {
+      "id": "st-0",
+      "seq": 50,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "card",
+        "title": "贴纸 0",
+        "subtitle": "第一版的说明",
+        "kind": "info",
+        "meta": "第一版",
+        "sticker": {
+          "kind": "note",
+          "text": "9°",
+          "caption": "第一版"
+        },
+        "size": "tile"
+      }
+    },
+    {
+      "id": "st-1",
+      "seq": 51,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "card",
+        "title": "贴纸 1",
+        "subtitle": "第一版的说明",
+        "kind": "info",
+        "meta": "第一版",
+        "sticker": {
+          "kind": "ticket",
+          "code": "A123",
+          "label": "第一版"
+        },
+        "size": "tile"
+      }
+    },
+    {
+      "id": "st-2",
+      "seq": 52,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "card",
+        "title": "贴纸 2",
+        "subtitle": "第一版的说明",
+        "kind": "info",
+        "meta": "第一版",
+        "sticker": {
+          "kind": "clock",
+          "time": "07:30"
+        },
+        "size": "tile"
+      }
+    },
+    {
+      "id": "st-3",
+      "seq": 53,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "card",
+        "title": "贴纸 3",
+        "subtitle": "第一版的说明",
+        "kind": "info",
+        "meta": "第一版",
+        "sticker": {
+          "kind": "doc",
+          "title": "合同"
+        },
+        "size": "tile"
+      }
+    },
+    {
+      "id": "st-4",
+      "seq": 54,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "card",
+        "title": "贴纸 4",
+        "subtitle": "第一版的说明",
+        "kind": "info",
+        "meta": "第一版",
+        "sticker": {
+          "kind": "checklist",
+          "done": 1,
+          "total": 3
+        },
+        "size": "tile"
+      }
+    },
+    {
+      "id": "st-5",
+      "seq": 55,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "card",
+        "title": "贴纸 5",
+        "subtitle": "第一版的说明",
+        "kind": "info",
+        "meta": "第一版",
+        "sticker": {
+          "kind": "photo",
+          "symbol": "camera",
+          "caption": "第一版"
+        },
+        "size": "tile"
+      }
+    },
+    {
+      "id": "st-6",
+      "seq": 56,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "card",
+        "title": "贴纸 6",
+        "subtitle": "第一版的说明",
+        "kind": "info",
+        "meta": "第一版",
+        "sticker": {
+          "kind": "badge",
+          "symbol": "star.fill",
+          "tone": "red"
+        },
+        "size": "tile"
+      }
+    },
+    {
+      "id": "st-7",
+      "seq": 57,
+      "at": "2026-11-05T08:00:00.000Z",
+      "body": {
+        "type": "card",
+        "title": "贴纸 7",
+        "subtitle": "第一版的说明",
+        "kind": "info",
+        "meta": "第一版",
+        "sticker": {
+          "kind": "stamp",
+          "text": "完成"
+        },
+        "size": "tile"
+      }
+    }
+  ]
+}

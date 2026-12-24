@@ -1,0 +1,22 @@
+{
+  "type": "device_context",
+  "battery": 0.5,
+  "charging": false,
+  "lowPower": false,
+  "place": {
+    "lat": 31.2,
+    "lon": 121.5,
+    "city": "上海",
+    "country": "CN",
+    "at": "2026-11-05T08:00:00Z"
+  },
+  "calendar": [
+    {
+      "title": "站会",
+      "start": "2026-11-05T01:00:00Z",
+      "end": "2026-11-05T01:15:00Z",
+      "allDay": false,
+      "location": "三楼"
+    }
+  ]
+}

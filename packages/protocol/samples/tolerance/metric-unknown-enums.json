@@ -1,0 +1,38 @@
+{
+  "type": "tracked",
+  "connected": true,
+  "lastSyncAt": "很久以前",
+  "metrics": [
+    {
+      "id": "c_mood",
+      "title": "心情",
+      "unit": "smiles",
+      "latest": 3,
+      "latestDay": "2026-11-04",
+      "usual": null,
+      "days": [
+        {
+          "day": "2026-11-04",
+          "value": 3
+        }
+      ],
+      "alert": null,
+      "status": "weird",
+      "kind": "vibe",
+      "tone": "party",
+      "better": "sideways",
+      "parts": "坏了",
+      "band": {
+        "low": "坏"
+      },
+      "target": {
+        "value": 1
+      },
+      "streak": "很多",
+      "unitLabel": 5,
+      "object": 1,
+      "line": [],
+      "request": {}
+    }
+  ]
+}

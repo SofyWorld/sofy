@@ -1,0 +1,101 @@
+{
+  "type": "tracked",
+  "connected": true,
+  "lastSyncAt": "2026-11-05T08:00:00.000Z",
+  "metrics": [
+    {
+      "id": "sleep",
+      "title": "睡眠",
+      "unit": "minutes",
+      "latest": 412,
+      "latestDay": "2026-11-04",
+      "usual": 430,
+      "days": [
+        {
+          "day": "2026-11-03",
+          "value": 450
+        },
+        {
+          "day": "2026-11-04",
+          "value": 412
+        }
+      ],
+      "alert": {
+        "below": 360
+      },
+      "status": "normal",
+      "detail": {
+        "deep": 80,
+        "light": 250,
+        "rem": 70,
+        "awake": 12,
+        "bedtime": "2026-11-03T15:40:00.000Z",
+        "wake": "2026-11-03T22:32:00.000Z"
+      },
+      "kind": "session",
+      "parts": [
+        {
+          "label": "深睡",
+          "value": 80
+        },
+        {
+          "label": "浅睡",
+          "value": 250
+        }
+      ],
+      "band": {
+        "low": 400,
+        "high": 470
+      },
+      "range": {
+        "low": 380,
+        "high": 480
+      },
+      "tone": "rest",
+      "better": "up",
+      "target": {
+        "value": 450,
+        "per": "day",
+        "current": 412,
+        "share": 0.92
+      },
+      "streak": 3,
+      "object": "moon",
+      "line": "比平常少睡了 18 分钟",
+      "compose": {
+        "layout": {
+          "size": "tile",
+          "blocks": [
+            {
+              "type": "display",
+              "text": "6.9"
+            }
+          ]
+        },
+        "at": "2026-11-05T08:00:00.000Z"
+      },
+      "request": "看几点睡的"
+    },
+    {
+      "id": "c_reading",
+      "title": "读书",
+      "unit": "custom",
+      "latest": null,
+      "latestDay": null,
+      "usual": null,
+      "days": [],
+      "alert": null,
+      "status": "low",
+      "kind": "activity",
+      "tone": "study",
+      "unitLabel": "页",
+      "target": {
+        "value": 300,
+        "per": "month",
+        "by": "2026-11-30",
+        "current": 120,
+        "share": 0.4
+      }
+    }
+  ]
+}

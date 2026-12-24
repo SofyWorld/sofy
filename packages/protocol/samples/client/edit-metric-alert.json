@@ -1,0 +1,6 @@
+{
+  "type": "edit_metric",
+  "id": "sleep",
+  "action": "alert",
+  "below": 360
+}

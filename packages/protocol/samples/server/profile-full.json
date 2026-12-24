@@ -1,0 +1,9 @@
+{
+  "type": "profile",
+  "name": "小林",
+  "sofyName": "小苏",
+  "avatar": {
+    "preset": "animal-5",
+    "photo": "img-avatar"
+  }
+}

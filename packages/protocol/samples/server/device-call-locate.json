@@ -1,0 +1,6 @@
+{
+  "type": "device_call",
+  "callId": "call-2",
+  "tool": "location.here",
+  "input": {}
+}

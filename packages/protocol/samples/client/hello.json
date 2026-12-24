@@ -1,0 +1,10 @@
+{
+  "type": "hello",
+  "lastSeq": 7,
+  "timezone": "Asia/Shanghai",
+  "locale": "zh-Hans-CN",
+  "tools": [
+    "calendar.add",
+    "location.here"
+  ]
+}

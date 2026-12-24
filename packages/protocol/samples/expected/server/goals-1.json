@@ -1,0 +1,28 @@
+{
+  "goals": [
+    {
+      "cards": [],
+      "createdAt": "2026-10-27T12:00:00.000Z",
+      "id": "cf9877a8",
+      "level": "零起步",
+      "nextAt": "2026-11-07T02:00:00.000Z",
+      "nextStep": "从五个片段砍到两个",
+      "rhythm": "一周一期，周六上午，20 分钟",
+      "status": "active",
+      "title": "录第一期读书会，20 分钟",
+      "userSet": [
+        "title"
+      ]
+    },
+    {
+      "cards": [],
+      "deadline": "2027-01-15",
+      "id": "a1b2c3d4",
+      "status": "active",
+      "title": "小雨三年级数学",
+      "userSet": [],
+      "who": "小雨"
+    }
+  ],
+  "type": "goals"
+}

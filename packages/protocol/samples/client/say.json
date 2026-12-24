@@ -1,0 +1,17 @@
+{
+  "type": "say",
+  "text": "看这张",
+  "clientId": "c-1",
+  "images": [
+    {
+      "data": "AAAA",
+      "width": 2,
+      "height": 1
+    }
+  ],
+  "files": [
+    "f-1"
+  ],
+  "card": "plan-move",
+  "voiceSeconds": 4
+}

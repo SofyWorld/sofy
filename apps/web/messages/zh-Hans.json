@@ -1,0 +1,2672 @@
+{
+  "chat.notSent": "没连上，这句没发出去",
+  "chat.choiceNotSent": "没连上，再点一次试试",
+  "chat.offlineRetry": "没连上，等会儿再试",
+  "chat.unfinished": "Sofy 这句没说完，可以再问一次",
+  "chat.photoLimit": "一次最多发 4 张",
+  "chat.fileLimit": "一次最多发 4 个文件",
+  "chat.fileTooBig": "文件太大了，最多 20MB",
+  "chat.fileUploading": "文件还在传，等一下",
+  "chat.fileFailed": "有个文件没传上去，拿掉再发",
+  "chat.fileOffline": "没连上 Sofy，文件发不了",
+  "common.close": "关闭",
+  "common.back": {
+    "text": "返回",
+    "context": "左上角返回上一页的按钮，读屏用"
+  },
+  "common.cancel": "取消",
+  "common.networkDown": "没连上网络，等会儿再试",
+  "welcome.hello": "你好，我是 Sofy",
+  "welcome.tagline": "一起看见更完整的自己",
+  "signIn.scan": {
+    "text": "用手机扫码登录",
+    "context": "网页版欢迎页的主按钮：用已经登录的手机扫电脑屏幕上的码"
+  },
+  "signIn.email": "通过邮箱继续",
+  "signIn.agreement": {
+    "text": "继续即表示你同意{terms}使用条款{termsEnd}和{privacy}隐私政策{privacyEnd}，也同意把你的话交给 DeepSeek 的模型来生成回话。",
+    "context": "欢迎页登录按钮下面的一段小灰字：点登录就算同意。{terms}…{termsEnd} 和 {privacy}…{privacyEnd} 包着的字是链接，标记原样保留、包住对应的词"
+  },
+  "email.title": "输入邮箱",
+  "email.detail": "我们会发一个 6 位验证码到这个邮箱。",
+  "email.placeholder": "邮箱地址",
+  "email.send": "获取验证码",
+  "code.title": "输入验证码",
+  "code.sentTo": "已发送至 {address}。没收到的话，看看垃圾邮件。",
+  "code.label": "验证码",
+  "code.resendIn": {
+    "text": "{count} 秒后可以重新获取",
+    "context": "输验证码页：倒数几秒以后才能再要一个码"
+  },
+  "code.resend": "重新获取验证码",
+  "pair.title": {
+    "text": "用手机扫码登录",
+    "context": "网页版扫码登录页的标题"
+  },
+  "pair.detail": {
+    "text": "用手机相机扫这个码，在 Sofy 里点一下，这里就登进同一个账号。扫不了的话，在手机 Sofy 的设置里点「登录电脑」，输下面这 6 位。",
+    "context": "网页版扫码登录页的说明。「登录电脑」是 iPhone 设置里那一项的名字，要和 iPhone 上的译法一致"
+  },
+  "pair.codeLabel": {
+    "text": "登录码",
+    "context": "读屏：二维码下面那 6 位码"
+  },
+  "pair.expired": {
+    "text": "码过期了",
+    "context": "扫码登录：10 分钟没扫，码作废了"
+  },
+  "pair.renew": {
+    "text": "换一个码",
+    "context": "扫码登录：码过期以后重新要一个"
+  },
+  "pair.landing": {
+    "text": "用手机上的 Sofy 扫这个码",
+    "context": "有人用浏览器打开了扫码登录的链接（没装 Sofy 或者没用相机扫）：告诉他要用手机上的 Sofy 扫"
+  },
+  "pair.landingDetail": {
+    "text": "电脑屏幕上的码要用装了 Sofy 的手机相机扫，扫到以后在 Sofy 里点一下就登好了。",
+    "context": "同上，下面一行说明"
+  },
+  "newAccount.title": {
+    "text": "这个邮箱还没用过 Sofy",
+    "context": "输完验证码，发现这个邮箱没有 Sofy 账号"
+  },
+  "newAccount.detail": {
+    "text": "手机上的 Sofy 要是用别的方式登录的（比如 Apple），用扫码登录就能进同一个账号。也可以用这个邮箱新开一个账号。",
+    "context": "同上的说明"
+  },
+  "newAccount.create": {
+    "text": "用这个邮箱新开一个账号",
+    "context": "同上：确认用这个邮箱从头开始"
+  },
+  "consent.line": {
+    "text": "Sofy 会把你的话交给 DeepSeek 的模型来生成回话。",
+    "context": "登录后同意那一步的说明，灰字一行"
+  },
+  "consent.more": {
+    "text": "了解更多",
+    "context": "登录后同意那一步：打开数据说明"
+  },
+  "consent.agree": "同意并继续",
+  "consent.failed": "没记上，再点一次",
+  "consent.title": "你的数据会去哪",
+  "consent.detail": "Sofy 要把下面这些交给别的公司的模型处理，才能回你的话、替你安排。",
+  "consent.words": "你说的话和你在追的事",
+  "consent.wordsDetail": "发给 DeepSeek（深度求索）的模型，由它生成 Sofy 的回话和每天的安排。",
+  "consent.photos": {
+    "text": "你发的照片和文件",
+    "context": "数据说明的一项：照片和文件也交给模型"
+  },
+  "consent.photosDetail": {
+    "text": "最近两轮对话里的照片原图、文件里的文字，也一起发给这个模型，它才看得懂。",
+    "context": "数据说明：照片和文件交给模型的范围"
+  },
+  "consent.health": "你打开了的健康、日历、位置",
+  "consent.healthDetail": "只发一段摘要给同一个模型，比如昨晚睡了几个小时、明早有什么安排。不用来做广告，也不卖给谁。",
+  "consent.where": {
+    "text": "在哪处理",
+    "context": "数据说明的一项：模型在哪个国家处理数据"
+  },
+  "consent.whereDetail": {
+    "text": "DeepSeek 是一家中国公司，这些内容在中国境内的服务器上处理。",
+    "context": "数据说明：DeepSeek 在中国处理数据"
+  },
+  "consent.stored": {
+    "text": "存在哪",
+    "context": "数据说明页的一项：数据存在什么地方"
+  },
+  "consent.storedDetail": "对话和 Sofy 记得的事存在 Sofy 的服务器上（Cloudflare）。删号就全部删掉。",
+  "consent.privacy": "隐私政策",
+  "consent.terms": "使用条款",
+  "consent.decline": "不同意，退出登录",
+  "common.failed": "没成功，等会儿再试",
+  "common.ok": {
+    "text": "好",
+    "context": "确认、知道了的按钮"
+  },
+  "pair.device": {
+    "text": "{system} 上的 {browser}",
+    "context": "扫码登录时报给手机的这台电脑的名字，手机上显示「…已经登进你的账号」。system 是 Mac、Windows 这类系统名，browser 是 Chrome、Safari 这类浏览器名，都不翻译"
+  },
+  "pair.openWeb": {
+    "text": "打开网页版",
+    "context": "有人用浏览器打开了扫码登录的链接：不扫了，直接用网页版的 Sofy"
+  },
+  "claim.title": {
+    "text": "登录电脑",
+    "context": "登录电脑页的标题：用这台已经登录的设备帮电脑登进同一个账号"
+  },
+  "claim.detail": {
+    "text": "电脑上会登进你现在这个账号，对话和 Sofy 记得的事都在。",
+    "context": "登录电脑页的说明"
+  },
+  "claim.warning": {
+    "text": "这个码要不是你自己刚扫的，别点登录。",
+    "context": "登录电脑页：防止被别人骗着扫码"
+  },
+  "claim.confirm": {
+    "text": "登录这台电脑",
+    "context": "登录电脑页：确认帮电脑登录的按钮"
+  },
+  "claim.done": {
+    "text": "电脑上登好了",
+    "context": "登录电脑页：电脑已经登进他的账号"
+  },
+  "claim.doneDetail": {
+    "text": "{device}已经登进你的账号，过几秒就能在那边接着聊。",
+    "context": "登录电脑页登好以后：device 是电脑报的设备名，比如 Windows 上的 Chrome"
+  },
+  "card.shape.text": {
+    "text": "备忘",
+    "context": "卡片眉上的形状名：一段文字"
+  },
+  "card.shape.rows": {
+    "text": "日程",
+    "context": "卡片眉上的形状名：一串带时间的行"
+  },
+  "card.shape.list": {
+    "text": "清单",
+    "context": "卡片眉上的形状名：列表"
+  },
+  "card.shape.steps": {
+    "text": "步骤",
+    "context": "卡片眉上的形状名：一步步"
+  },
+  "card.shape.facts": {
+    "text": "要点",
+    "context": "卡片眉上的形状名：几条标签和值"
+  },
+  "card.shape.figure": {
+    "text": "数值",
+    "context": "卡片眉上的形状名：一个关键数字"
+  },
+  "card.shape.quote": {
+    "text": "原话",
+    "context": "卡片眉上的形状名：引用某人说的话"
+  },
+  "card.shape.books": {
+    "text": "书单",
+    "context": "卡片眉上的形状名：几本书"
+  },
+  "card.shape.countdown": {
+    "text": "倒计时",
+    "context": "卡片眉上的形状名：有截止日的事"
+  },
+  "card.shape.plan": {
+    "text": "计划",
+    "context": "卡片眉上的形状名：有节奏、没截止日的事"
+  },
+  "card.chart.flow": {
+    "text": "步骤",
+    "context": "图卡眉上的形状名：一步步的流程"
+  },
+  "card.chart.bars": {
+    "text": "对比",
+    "context": "图卡眉上的形状名：几根柱子比大小"
+  },
+  "card.chart.network": {
+    "text": "关系",
+    "context": "图卡眉上的形状名：人和人的关系"
+  },
+  "card.chart.tree": {
+    "text": "结构",
+    "context": "图卡眉上的形状名：根、枝、叶"
+  },
+  "card.chart.quadrant": {
+    "text": "分布",
+    "context": "图卡眉上的形状名：四象限"
+  },
+  "card.chart.track": {
+    "text": "进度",
+    "context": "图卡眉上的形状名：一条进度轨道"
+  },
+  "card.weekly": {
+    "text": "上周小结",
+    "context": "在追的事每周回顾卡的眉"
+  },
+  "card.daysLeft.unit": {
+    "text": "天",
+    "context": "倒计时卡大数字后面的单位：还剩几天"
+  },
+  "card.daysLeft.until": {
+    "text": "到 {deadline}",
+    "context": "倒计时卡大数字下面那行：截止到哪天，后面是 Sofy 写的日子"
+  },
+  "card.goal.today": {
+    "text": "就是今天",
+    "context": "倒计时的日子就是今天（卡片上的大字，也是进度图上「现在」那个点的标签）"
+  },
+  "card.goal.past": {
+    "text": "已经过了",
+    "context": "倒计时的日子已经过去了"
+  },
+  "card.track.elapsed": {
+    "text": "时间过了 {percent}%",
+    "context": "进度图上「现在」那个点的标签：从记下到截止，时间已经走了百分之几"
+  },
+  "card.track.start": {
+    "text": "记下那天",
+    "context": "进度条起点的标签：他告诉 Sofy 这件事的那天"
+  },
+  "card.goal.level": {
+    "text": "现在",
+    "context": "在追的事卡片里的名目：现在到哪了"
+  },
+  "card.goal.sticking": {
+    "text": "卡在",
+    "context": "在追的事卡片里的名目：卡在哪儿"
+  },
+  "card.goal.next": {
+    "text": "下一次在{when}",
+    "context": "在追的事约好的下一次，后面是 Sofy 写的时间（「周四晚上」）"
+  },
+  "card.updated.justNow": {
+    "text": "刚更新",
+    "context": "卡片角上：这张卡一分钟内刚改过"
+  },
+  "card.updated.today": {
+    "text": "今天 {time} 更新",
+    "context": "卡片角上：今天几点改过，中间是钟点"
+  },
+  "card.updated.yesterday": {
+    "text": "昨天 {time} 更新",
+    "context": "卡片角上：昨天几点改过，中间是钟点"
+  },
+  "card.updated.day": {
+    "text": "{day}更新",
+    "context": "卡片角上：哪天改过，前面是「10月20日」这样的日子；需要空格的语言自己加"
+  },
+  "card.expand": {
+    "text": "展开",
+    "context": "卡片里长文字折起来时，点了展开全文"
+  },
+  "card.collapse": {
+    "text": "收起",
+    "context": "卡片展开以后，点了收回去"
+  },
+  "card.more.rows": {
+    "text": "还有 {count} 件",
+    "context": "卡片上的时间行折起来了，最后一行写还有几件没露出来，点了在原地展开"
+  },
+  "card.more.list": {
+    "text": "全部 {count} 条",
+    "context": "卡片上的列表折起来了，最后一行写一共几条，点了在原地展开"
+  },
+  "card.more.steps": {
+    "text": "还有 {count} 步",
+    "context": "卡片上的步骤（或流程图）折起来了，下面还没露出来的步数，点了展开"
+  },
+  "card.more.books": {
+    "text": "全部 {count} 本",
+    "context": "书单卡折起来了，最后一行写一共几本，点了在原地展开"
+  },
+  "card.steps.done": {
+    "text": "已完成 {count} 步",
+    "context": "步骤和流程图折起来时，最上面一行：做完的几步合成一行"
+  },
+  "card.more.rowsPart": {
+    "text": "{count} 件安排",
+    "context": "卡片收着时「还有…」里的一样：几件带时间的安排"
+  },
+  "card.more.listPart": {
+    "text": "{count} 条",
+    "context": "卡片收着时「还有…」里的一样：列表里几条"
+  },
+  "card.more.stepsPart": {
+    "text": "{count} 步",
+    "context": "卡片收着时「还有…」里的一样：几步"
+  },
+  "card.more.text": {
+    "text": "说明",
+    "context": "卡片收着时「还有…」里的一样：一段说明文字"
+  },
+  "card.more.some": {
+    "text": "还有一些",
+    "context": "卡片收着时那一行：下面还有些别的内容"
+  },
+  "card.more.numbered": {
+    "text": "还有 {list}",
+    "context": "卡片收着时那一行，后面是以数字开头的几样东西（「3 件安排和说明」）"
+  },
+  "card.more.named": {
+    "text": "还有{list}",
+    "context": "卡片收着时那一行，后面是几样东西（「地点和 3 件安排」）"
+  },
+  "card.event.location": {
+    "text": "地点",
+    "context": "日程点开后那条事实的标签：在哪儿"
+  },
+  "card.event.notes": {
+    "text": "备注",
+    "context": "日程点开后那条事实的标签：日历里的备注"
+  },
+  "card.event.today": {
+    "text": "今天",
+    "context": "事卡色场左上那行小字：这件事在今天（下午六点以前）"
+  },
+  "card.event.tonight": {
+    "text": "今晚",
+    "context": "事卡色场左上那行小字：这件事在今天晚上（六点以后）"
+  },
+  "card.event.tomorrow": {
+    "text": "明天",
+    "context": "事卡色场左上那行小字：这件事在明天（下午六点以前）"
+  },
+  "card.event.tomorrowNight": {
+    "text": "明晚",
+    "context": "事卡色场左上那行小字：这件事在明天晚上（六点以后）"
+  },
+  "card.event.dayAfter": {
+    "text": "后天",
+    "context": "事卡色场左上那行小字：这件事在后天"
+  },
+  "card.countdown.started": {
+    "text": "刚刚开始",
+    "context": "事卡上一件事已经开始了不到一小时"
+  },
+  "card.countdown.minutes": {
+    "text": "还有 {count} 分钟",
+    "context": "事卡色场大字下面那行：离这件事还有几分钟"
+  },
+  "card.countdown.hours": {
+    "text": "还有 {count} 小时",
+    "context": "事卡色场大字下面那行：离这件事还有几小时"
+  },
+  "card.countdown.hoursMinutes": {
+    "text": "还有 {hours} 小时 {minutes} 分",
+    "context": "事卡色场大字下面那行：离这件事还有几小时几分"
+  },
+  "card.countdown.days": {
+    "text": "还有 {count} 天",
+    "context": "离这件事还有几天：事卡色场大字下面那行，复制倒计时卡时也用"
+  },
+  "card.event.done": {
+    "text": "做完了，记上了",
+    "context": "事卡按住完成以后，色场大字下面那行"
+  },
+  "card.event.stamp": {
+    "text": "完成",
+    "context": "事卡做完后盖在色场右上角的章"
+  },
+  "card.event.streak": {
+    "text": "连续 {count} 天",
+    "context": "事卡上连续做了几天，中间是会滚动的天数"
+  },
+  "card.event.week": {
+    "text": "这一周",
+    "context": "读屏：事卡上这一周的七个方块"
+  },
+  "card.event.subtitle": {
+    "text": "{kicker}  {time}",
+    "context": "近期一行的灰字：哪天、几点，比如「今晚  19:30」"
+  },
+  "card.event.timeWithUnit": {
+    "text": "{time}{unit}",
+    "context": "几号加单位：「28日」；不用单位的语言单位是空的"
+  },
+  "card.tone.study": {
+    "text": "学习",
+    "context": "事卡的类型名，水印用它的第一个字"
+  },
+  "card.tone.sport": {
+    "text": "运动",
+    "context": "事卡的类型名，水印用它的第一个字"
+  },
+  "card.tone.rest": {
+    "text": "作息",
+    "context": "事卡的类型名（睡觉、起床这类），水印用它的第一个字"
+  },
+  "card.tone.life": {
+    "text": "生活",
+    "context": "事卡的类型名，水印用它的第一个字"
+  },
+  "card.tone.done": {
+    "text": "完成",
+    "context": "事卡做完以后的类型名，水印用它的第一个字"
+  },
+  "card.hold.hint": {
+    "text": "按住",
+    "context": "按住完成的键上的小字提示"
+  },
+  "card.hold.done": {
+    "text": "做完了",
+    "context": "按住完成的键锁住后显示的字"
+  },
+  "card.hold.a11y": {
+    "text": "按住不放，做完了",
+    "context": "读屏提示：按住完成键"
+  },
+  "card.action.copied": {
+    "text": "已复制",
+    "context": "卡片上复制按钮点过以后，按钮上的字变成这个，一会儿变回去"
+  },
+  "card.action.added": {
+    "text": "已加进日历",
+    "context": "卡片上的日程已经放进日历以后，原来「放进日历」按钮的位置写这个"
+  },
+  "card.book.recommended": {
+    "text": "最推荐",
+    "context": "书单卡第一本书名上面的小字"
+  },
+  "card.book.pick": {
+    "text": "就读这本",
+    "context": "书单卡每本书下面的小胶囊按钮"
+  },
+  "card.book.pickReply": {
+    "text": "就读《{title}》",
+    "context": "点了书单里「就读这本」时替他对 Sofy 说的话，中间是书名"
+  },
+  "card.book.year": {
+    "text": "{year} 年",
+    "context": "书出版的年份"
+  },
+  "card.book.byline": {
+    "text": "{author}，{year} 年",
+    "context": "书的作者和出版年份"
+  },
+  "card.book.ratingCount": {
+    "text": "{people}人评",
+    "context": "书有多少人评过分，前面是「14.8 万」这样的人数"
+  },
+  "card.book.pages": {
+    "text": "{count} 页",
+    "context": "书有几页"
+  },
+  "card.book.pagesDuration": {
+    "text": "{count} 页，{duration}",
+    "context": "书的页数和大概多久读完"
+  },
+  "card.book.minutes": {
+    "text": "约 {count} 分钟读完",
+    "context": "书大概多久读完（不到一小时）"
+  },
+  "card.book.hours": {
+    "text": "约 {count} 小时读完",
+    "context": "书大概多久读完（按小时）"
+  },
+  "card.book.score": {
+    "text": "{score} 分",
+    "context": "读屏：书的五颗星念成评分，满分 10"
+  },
+  "card.book.douban": {
+    "text": "豆瓣 {rating}",
+    "context": "书的豆瓣评分（复制书单时用）"
+  },
+  "card.book.title": {
+    "text": "《{title}》",
+    "context": "复制书单时的书名号；用别的引号的语言换掉"
+  },
+  "card.search": {
+    "text": "搜一搜",
+    "context": "卡片详情页列表超过 12 条时顶上的搜索框里的提示字"
+  },
+  "card.report.writing": {
+    "text": "正在把这件事写全，查到的都会放进来",
+    "context": "卡片详情页：详情报告还没写出第一个字时显示的一行"
+  },
+  "card.report.sources": {
+    "text": "出处",
+    "context": "卡片详情报告最后列参考来源的小标题"
+  },
+  "card.report.open": {
+    "text": "看完整内容",
+    "context": "能点开的卡底下那一行：点开是这件事的全貌，文字和图"
+  },
+  "card.face.thisMorning": {
+    "text": "今天早上",
+    "context": "卡面顶上一行小字：这件事在今天上午（11 点前）"
+  },
+  "card.face.thisAfternoon": {
+    "text": "今天下午",
+    "context": "卡面顶上一行小字：这件事在今天 11 点到 18 点"
+  },
+  "card.face.tonight": {
+    "text": "今晚",
+    "context": "卡面顶上一行小字：这件事在今天 18 点以后"
+  },
+  "card.face.tomorrowMorning": {
+    "text": "明天早上",
+    "context": "卡面顶上一行小字：这件事在明天上午"
+  },
+  "card.face.tomorrowAfternoon": {
+    "text": "明天下午",
+    "context": "卡面顶上一行小字：这件事在明天 11 点到 18 点"
+  },
+  "card.face.tomorrowEvening": {
+    "text": "明天晚上",
+    "context": "卡面顶上一行小字：这件事在明天 18 点以后"
+  },
+  "card.face.yesterdayMorning": {
+    "text": "昨天早上",
+    "context": "卡面顶上一行小字：这件事在昨天上午"
+  },
+  "card.face.yesterdayAfternoon": {
+    "text": "昨天下午",
+    "context": "卡面顶上一行小字：这件事在昨天 11 点到 18 点"
+  },
+  "card.face.lastNight": {
+    "text": "昨晚",
+    "context": "卡面顶上一行小字：这件事在昨天 18 点以后"
+  },
+  "card.legacy.addToCalendar": {
+    "text": "放进日历",
+    "context": "老版本的日程卡上的按钮：把这件事放进系统日历"
+  },
+  "card.legacy.whenAt": {
+    "text": "{when}，{location}",
+    "context": "日程卡详情：时间，地点"
+  },
+  "sofy.idle": {
+    "text": "在旁边待着",
+    "context": "读屏：Sofy 角色待机"
+  },
+  "sofy.listen": {
+    "text": "在听",
+    "context": "读屏：Sofy 角色在听他说话"
+  },
+  "sofy.think": {
+    "text": "在想",
+    "context": "读屏：Sofy 角色在思考"
+  },
+  "sofy.speak": {
+    "text": "在说",
+    "context": "读屏：Sofy 角色在说话"
+  },
+  "sofy.happy": {
+    "text": "很开心",
+    "context": "读屏：Sofy 角色开心"
+  },
+  "home.hub": {
+    "text": "主控台",
+    "context": "左上角按钮的读屏名：进主控台（近期、长期、工具、记忆）"
+  },
+  "home.stories": {
+    "text": "故事",
+    "context": "右上角按钮的读屏名：进故事模块"
+  },
+  "home.nudgeHint": "连点两下拍一拍",
+  "home.reconnecting": "网络不太好，正在重连",
+  "feed.loading": "正在载入对话",
+  "feed.typing": "Sofy 正在输入",
+  "feed.thinking": "Sofy 在想",
+  "feed.retry": {
+    "text": "没回上来，点一下重试",
+    "context": "Sofy 没回上他那句话：他那句底下一行小字，点了重新要一遍"
+  },
+  "feed.jumpToLatest": "回到最新的消息",
+  "feed.nudgeFromSofy": {
+    "text": "{name} 拍了拍你",
+    "context": "拍一拍：对方拍了你，name 多半是 Sofy"
+  },
+  "feed.nudgeFromYou": {
+    "text": "你拍了拍 {name}",
+    "context": "拍一拍：你拍了对方，name 多半是 Sofy"
+  },
+  "feed.stepsLive": "正在查资料",
+  "feed.stepsBoth": {
+    "text": "查了 {searches} 次资料，看了 {reads} 个网页",
+    "context": "Sofy 这一轮查资料的小结：searches 是搜索次数，reads 是看过的网页数"
+  },
+  "feed.stepsSearches": {
+    "text": "查了 {count} 次资料",
+    "context": "Sofy 这一轮查资料的小结：搜索了几次"
+  },
+  "feed.stepsReads": {
+    "text": "看了 {count} 个网页",
+    "context": "Sofy 这一轮查资料的小结：看了几个网页"
+  },
+  "feed.stepsCollapse": "收起过程",
+  "feed.stepsExpand": "展开看查了什么",
+  "feed.reactedByYou": {
+    "text": "你回应了 {emoji}",
+    "context": "读屏：你在 Sofy 的话上点了个表情"
+  },
+  "feed.reactedBySofy": {
+    "text": "Sofy 回应了 {emoji}",
+    "context": "读屏：Sofy 在你的话上点了个表情"
+  },
+  "feed.voice": {
+    "text": "语音 {seconds} 秒",
+    "context": "读屏：他在手机上按住说的一条语音，录了几秒"
+  },
+  "menu.more": {
+    "text": "更多",
+    "context": "鼠标移到一条消息上时旁边那个小圆钮的读屏名：打开复制、举报这些"
+  },
+  "menu.copy": {
+    "text": "复制",
+    "context": "消息菜单：复制这条"
+  },
+  "menu.listen": "听一下",
+  "menu.share": "分享",
+  "menu.report": "举报这条",
+  "menu.copied": {
+    "text": "已复制",
+    "context": "复制好了以后顶上挂的一句"
+  },
+  "report.title": "举报这条回复",
+  "report.detail": "开发者会看到这条回复和前后几句，尽快处理。",
+  "report.reason.inaccurate": {
+    "text": "不准确",
+    "context": "举报原因：回答不准确"
+  },
+  "report.reason.offensive": {
+    "text": "冒犯",
+    "context": "举报原因：内容冒犯人"
+  },
+  "report.reason.dangerous": {
+    "text": "危险",
+    "context": "举报原因：内容有危险"
+  },
+  "report.reason.other": {
+    "text": "别的",
+    "context": "举报原因：其他"
+  },
+  "report.sent": "收到了，我们会尽快看",
+  "report.failed": "没发出去，等会儿再试",
+  "composer.placeholder": {
+    "text": "跟 {name} 说",
+    "context": "输入框的占位字，name 是 Sofy 或世界里主持人的名字"
+  },
+  "composer.send": {
+    "text": "发送",
+    "context": "输入框右边的发送按钮（读屏）"
+  },
+  "composer.stop": {
+    "text": "停下",
+    "context": "输入框右边的按钮（读屏）：停下 Sofy 正在说的这句"
+  },
+  "composer.add": {
+    "text": "添加",
+    "context": "输入框左边加号的读屏名：发照片、文件"
+  },
+  "composer.photos": {
+    "text": "照片",
+    "context": "加号托盘：从相册选照片"
+  },
+  "composer.camera": {
+    "text": "拍一张",
+    "context": "加号托盘：开相机拍照"
+  },
+  "composer.files": {
+    "text": "文件",
+    "context": "加号托盘：从电脑或手机里选文件"
+  },
+  "composer.removePhoto": "不发这张",
+  "composer.removeFile": "不发这个文件",
+  "composer.uploading": {
+    "text": "正在传…",
+    "context": "待发文件正在上传"
+  },
+  "composer.uploadFailed": {
+    "text": "没传上去",
+    "context": "待发文件上传失败，文件名下面那行小字"
+  },
+  "composer.photoUnreadable": "这张照片读不出来",
+  "composer.dropHint": {
+    "text": "松开就放进输入框",
+    "context": "把照片或文件拖到网页上时，整页盖着的一句提示"
+  },
+  "settings.title": {
+    "text": "设置",
+    "context": "主控台右上角进设置页的按钮，也是设置页的标题"
+  },
+  "settings.signOut": "退出登录",
+  "settings.signOutConfirm": "退出登录？",
+  "settings.notifications": {
+    "text": "通知",
+    "context": "设置：Sofy 主动找你时，浏览器弹通知"
+  },
+  "settings.notificationsBlocked": {
+    "text": "浏览器关掉了这个网站的通知，到浏览器的网站设置里打开。",
+    "context": "设置：浏览器拒绝了通知权限，要他去浏览器设置里打开"
+  },
+  "settings.quickCapture": {
+    "text": "在哪儿都能按 Ctrl+Alt+空格 叫出 Sofy，直接打字。关掉窗口时，Sofy 收在任务栏右下角的托盘里，照样弹通知。",
+    "context": "设置页（只在 Windows 版里有）：说明全局快捷键和关掉窗口后 Sofy 还在托盘里。Ctrl+Alt 不翻，空格键按各语言 Windows 键盘上的叫法"
+  },
+  "settings.version": {
+    "text": "版本 {build}",
+    "context": "设置最底下的小字：网页版的构建号"
+  },
+  "feed.storiesLater": {
+    "text": "这一版还玩不了故事，先在 iPhone 上玩",
+    "context": "网页版、安卓版还没有故事模块：点了故事的邀请卡、卡片上的「去故事」时顶上挂的一句"
+  },
+  "ticket.group": {
+    "text": "挑一个方案",
+    "context": "Sofy 排了两三个方案、画成一排票根让他挑一个带走；读屏念的这一组的名字"
+  },
+  "door.ended": {
+    "text": "走完了",
+    "context": "任意门卡上盖的章：这个故事世界这一段已经走完"
+  },
+  "door.again": {
+    "text": "再去看看",
+    "context": "任意门卡：故事走完后回去看看"
+  },
+  "door.continue": {
+    "text": "接着玩",
+    "context": "任意门卡：回到故事世界接着玩"
+  },
+  "door.open": {
+    "text": "去看看",
+    "context": "任意门卡：第一次进这个故事世界"
+  },
+  "door.artOpen": {
+    "text": "一扇开着的门，{name}在门里",
+    "context": "任意门卡上那扇门的读屏说明，name 是站在门里的主持人"
+  },
+  "door.artClosed": {
+    "text": "一扇关着的门",
+    "context": "任意门卡上那扇门的读屏说明：这一段故事走完了，门关上了"
+  },
+  "journey.back": {
+    "text": "从《{world}》回来",
+    "context": "从故事世界回来后，对话里旅程卡的第一行，world 是那个世界的名字"
+  },
+  "journey.ended": {
+    "text": "第 {episode} 集走完了，待了 {minutes} 分钟",
+    "context": "旅程卡最后一行：这一集走完了，这一趟待了多少分钟"
+  },
+  "journey.unfinished": {
+    "text": "第 {episode} 集还没走完，待了 {minutes} 分钟",
+    "context": "旅程卡最后一行：这一集还没走完，这一趟待了多少分钟"
+  },
+  "draft.to": {
+    "text": "给{name}",
+    "context": "写好的一段话是给谁的，后面是人名"
+  },
+  "draft.copy": {
+    "text": "复制",
+    "context": "按钮：把写好的话复制下来"
+  },
+  "draft.copied": {
+    "text": "已复制",
+    "context": "写好的一段话复制下来以后，按钮上的字，过两秒变回「复制」"
+  },
+  "draft.share": {
+    "text": "分享",
+    "context": "按钮：把写好的话分享到别的应用（浏览器支持分享时才有）"
+  },
+  "draft.copyFailed": {
+    "text": "没复制上，可以选中文字自己复制",
+    "context": "浏览器不让写剪贴板时的提示"
+  },
+  "file.kind.html": {
+    "text": "网页",
+    "context": "文件类型名"
+  },
+  "file.kind.text": {
+    "text": "文本",
+    "context": "文件类型名：纯文本"
+  },
+  "file.kind.code": {
+    "text": "代码",
+    "context": "文件类型名：源代码"
+  },
+  "file.kind.table": {
+    "text": "表格",
+    "context": "文件类型名：CSV / Excel 表格"
+  },
+  "file.kind.word": {
+    "text": "文档",
+    "context": "文件类型名：Word 文档"
+  },
+  "file.kind.slides": {
+    "text": "演示文稿",
+    "context": "文件类型名：PowerPoint"
+  },
+  "file.kind.ebook": {
+    "text": "电子书",
+    "context": "文件类型名：EPUB"
+  },
+  "file.kind.other": {
+    "text": "文件",
+    "context": "文件类型名：认不出的类型"
+  },
+  "file.subtitle": {
+    "text": "{type}，{size}",
+    "context": "文件卡第二行：类型、大小（type 是 PDF、DOCX、表格这样的类型名，size 是 2.3 MB 这样的大小）"
+  },
+  "file.subtitlePages": {
+    "text": "{type}，{pages} 页，{size}",
+    "context": "文件卡第二行：类型、页数、大小"
+  },
+  "file.subtitleSlides": {
+    "text": "{type}，{pages} 页幻灯片，{size}",
+    "context": "文件卡第二行：类型、幻灯片页数、大小"
+  },
+  "file.a11y": {
+    "text": "{name}，{subtitle}",
+    "context": "文件卡读屏：文件名，类型和大小"
+  },
+  "file.organized": {
+    "text": "整理好的",
+    "context": "Sofy 整理给他的资料卡角标"
+  },
+  "file.open": {
+    "text": "打开",
+    "context": "资料卡上打开文件的按钮"
+  },
+  "file.share": {
+    "text": "分享",
+    "context": "文件阅读器右上角：把文件分享到别的应用（浏览器支持分享文件时才有）"
+  },
+  "file.download": {
+    "text": "下载",
+    "context": "文件阅读器右上角：把原件存到这台设备上"
+  },
+  "file.failedTitle": {
+    "text": "打不开",
+    "context": "文件阅读器：文件取不下来或读不了时的标题"
+  },
+  "file.retry": {
+    "text": "再试一次",
+    "context": "文件阅读器：取文件失败后重新取"
+  },
+  "file.offline": {
+    "text": "没连上 Sofy",
+    "context": "文件阅读器：取文件时没连上 Sofy 的服务器"
+  },
+  "file.notFound": {
+    "text": "这个文件找不到了",
+    "context": "文件阅读器：服务器上这个文件已经不在了"
+  },
+  "file.fetchFailed": {
+    "text": "没取到文件（{status}）",
+    "context": "文件阅读器：取文件失败，括号里是 HTTP 状态码"
+  },
+  "file.empty": {
+    "text": "这个文件是空的",
+    "context": "文件阅读器：文本文件里一个字也没有"
+  },
+  "file.tableEmpty": {
+    "text": "这个表格是空的",
+    "context": "文件阅读器：表格文件里没有内容"
+  },
+  "file.tableTruncated": {
+    "text": "一共 {total} 行，这里只显示前 {shown} 行。完整的可以下载下来用表格软件看。",
+    "context": "文件阅读器：表格太长，只显示了前面一部分"
+  },
+  "file.pdfOpen": {
+    "text": "在新标签页打开",
+    "context": "文件阅读器：PDF 交给浏览器自己的阅读器，在新标签页里打开"
+  },
+  "file.noPreview": {
+    "text": "这种文件网页上看不了，下载下来用对应的软件打开。",
+    "context": "文件阅读器：Word、Excel、PPT 这类网页里没法预览的文件"
+  },
+  "page.making": {
+    "text": "正在排一张卡",
+    "context": "卡片还在生成时的占位"
+  },
+  "page.playFailed": {
+    "text": "这段没跑起来。",
+    "context": "卡片里的可玩部分出错时，替换它的一行小字"
+  },
+  "page.like": {
+    "text": "好看",
+    "context": "Sofy 排的卡上右键或长按弹出的菜单：喜欢这张卡的样子，以后多这样排"
+  },
+  "page.dislike": {
+    "text": "不要这样",
+    "context": "Sofy 排的卡上右键或长按弹出的菜单：不喜欢这张卡的样子"
+  },
+  "page.menu": {
+    "text": "这张卡怎么样",
+    "context": "Sofy 排的卡上右键或长按弹出的小菜单，读屏念的菜单名"
+  },
+  "signIn.scanFromPhone": {
+    "text": "用另一台手机登录",
+    "context": "登录页按钮：这台本身是手机（安卓 App 或手机浏览器）时，用另一台已经登录 Sofy 的手机帮它登录"
+  },
+  "pair.titlePhone": {
+    "text": "用另一台手机登录",
+    "context": "这台本身是手机时，登录码那一页的标题"
+  },
+  "pair.detailPhone": {
+    "text": "在已经登录 Sofy 的手机上打开设置，点「登录电脑」，输下面这 6 位，或者用那台手机的相机扫这个码。",
+    "context": "这台本身是手机时，登录码那一页的说明。「登录电脑」是 iPhone 上 Sofy 设置里那一项的名字，照 App 里的译法"
+  },
+  "hub.close": {
+    "text": "收起",
+    "context": "主控台右上角收起抽屉的按钮，读屏用"
+  },
+  "hub.tab.label": {
+    "text": "分类",
+    "context": "读屏：主控台顶上四段切换的名字"
+  },
+  "hub.now.empty.headline": {
+    "text": "要紧的事，我先替你留意",
+    "context": "近期空着时的大字：这一页替他做什么"
+  },
+  "hub.now.empty.line": {
+    "text": "关于你今天最重要的信息，近期关心的事",
+    "context": "近期空着时大字下面的一行灰字"
+  },
+  "hub.now.empty.action": {
+    "text": "说说最近在忙什么",
+    "context": "近期空着时的按钮：收起主控台，输入框里写好开头"
+  },
+  "hub.now.empty.prompt": {
+    "text": "最近我在忙：",
+    "context": "点了「说说最近在忙什么」后写进输入框的开头，他接着说完"
+  },
+  "hub.now.empty.sampleJustNow": {
+    "text": "刚刚",
+    "context": "近期空态样例里一行左边的时间：刚才"
+  },
+  "hub.now.empty.sampleLastNight": {
+    "text": "昨晚",
+    "context": "近期空态样例里一行左边的时间：昨天晚上"
+  },
+  "hub.now.empty.sampleShoes": {
+    "text": "你等的那双鞋降价了",
+    "context": "近期空态样例里的一行：Sofy 替他留意到的事"
+  },
+  "hub.now.empty.sampleSleep": {
+    "text": "比平常少睡了 2 小时",
+    "context": "近期空态样例里的一行：昨晚睡少了"
+  },
+  "hub.now.empty.sampleInterview": {
+    "text": "明早 9 点有面试",
+    "context": "近期空态样例色场上的小字：为什么该睡了"
+  },
+  "hub.now.empty.sampleBedtime": {
+    "text": "该睡了",
+    "context": "近期空态样例色场上的事情：到点该睡觉"
+  },
+  "hub.masthead.you": {
+    "text": "你",
+    "context": "主控台左上角：他还没起名字时写在头像旁边的称呼"
+  },
+  "hub.masthead.avatar": {
+    "text": "换头像",
+    "context": "读屏：主控台左上角他的头像，点了换头像"
+  },
+  "hub.masthead.nameIt": {
+    "text": "起个名字",
+    "context": "读屏：主控台左上角还没起名字，点了起名字"
+  },
+  "hub.masthead.rename": {
+    "text": "{name}，改名字",
+    "context": "读屏：主控台左上角他的名字，点了能改"
+  },
+  "hub.rename.title": {
+    "text": "你的名字",
+    "context": "改名字的小框的标题"
+  },
+  "hub.rename.message": {
+    "text": "写在这一页的最上面。",
+    "context": "改名字的小框里的说明：名字显示在主控台最上面"
+  },
+  "hub.rename.placeholder": {
+    "text": "名字",
+    "context": "改名字的输入框里的占位字"
+  },
+  "hub.avatar.title": {
+    "text": "头像",
+    "context": "换头像那一页的标题"
+  },
+  "hub.avatar.pick": {
+    "text": "选一张照片",
+    "context": "换头像页的按钮：从这台设备上挑一张照片做头像"
+  },
+  "hub.avatar.unreadable": {
+    "text": "这张照片读不出来，换一张试试",
+    "context": "换头像：浏览器读不出他挑的这张图"
+  },
+  "hub.avatar.offline": {
+    "text": "没连上 Sofy，头像没换成",
+    "context": "换头像：没连上，新头像没发出去"
+  },
+  "hub.kit.connected": {
+    "text": "已连接",
+    "context": "读屏：插件那一行行尾的勾，已经连上了"
+  },
+  "hub.kit.clear": {
+    "text": "清掉",
+    "context": "读屏：搜索框右边清掉已输入的字的按钮"
+  },
+  "hub.kit.elapsed": {
+    "text": "已过去 {percent}% 的时间",
+    "context": "读屏：长期计划的时间走了几成"
+  },
+  "hub.plan.daysNext": {
+    "text": "还有 {days} 天，下次是{when}",
+    "context": "长期计划一行的灰字：还剩几天、约好的下一次是什么时候（when 是 Sofy 写的，如「今晚 8 点」）"
+  },
+  "hub.plan.daysLevel": {
+    "text": "还有 {days} 天，{level}",
+    "context": "长期计划一行的灰字：还剩几天、现在到哪（level 是 Sofy 写的一句，如「口语 6 分」）"
+  },
+  "hub.plan.days": {
+    "text": "还有 {days} 天",
+    "context": "长期计划一行的灰字：还剩几天"
+  },
+  "hub.plan.next": {
+    "text": "下次是{when}",
+    "context": "长期计划一行的灰字：约好的下一次是什么时候（when 是 Sofy 写的，如「今晚 8 点」）"
+  },
+  "hub.stack.position": {
+    "text": "第 {current} 张，共 {count} 张",
+    "context": "读屏：一摞横着翻的卡现在翻到第几张"
+  },
+  "hub.tools.connections": {
+    "text": "连接",
+    "context": "工具页的组名：已经开着的插件（上网查、日历这些）"
+  },
+  "hub.tools.addPlugin": {
+    "text": "添加插件",
+    "context": "工具页「连接」那张清单最后一行：点了推进插件市场"
+  },
+  "hub.tools.addable": {
+    "text": "还有 {count} 个能连",
+    "context": "工具页「添加插件」那一行右边的灰字：还没连上、现在就能连的插件有几个"
+  },
+  "hub.tools.starters": {
+    "text": "还能让 Sofy 做",
+    "context": "工具页的组名：几个常用技能的起头，点了把开头写进输入框"
+  },
+  "hub.tools.connect": {
+    "text": "连接",
+    "context": "按钮：连上这个插件（插件方块右上角的小胶囊、详情页底下的大按钮、输完手表上的码后点的按钮）"
+  },
+  "hub.tools.disconnect": {
+    "text": "断开",
+    "context": "按钮：断开这个插件，或断开一台推健康数据的设备"
+  },
+  "hub.tools.phone.calendar": {
+    "text": "日历授权在手机上",
+    "context": "工具页插件一行、插件方块上的灰字（要短）：手机日历插件开着，但日历权限只能在手机上的 Sofy 里给，这台设备（网页、安卓）上给不了"
+  },
+  "hub.tools.phone.location": {
+    "text": "定位授权在手机上",
+    "context": "工具页插件一行、插件方块上的灰字（要短）：大致位置插件开着，但定位权限只能在手机上的 Sofy 里给，这台设备（网页、安卓）上给不了"
+  },
+  "hub.tools.phoneOnly": {
+    "text": "在手机上才能连",
+    "context": "插件方块上的灰字（要短）：要手机授权的插件（日历、定位）没开着，这台设备（网页、安卓）上连不了"
+  },
+  "hub.tools.by.connected": {
+    "text": "已经连上了，{by} 提供",
+    "context": "插件详情页名字下面的灰字：by 是提供方，比如 DeepSeek、iPhone"
+  },
+  "hub.tools.by.device": {
+    "text": "{by} 提供，要手机授权",
+    "context": "插件详情页名字下面的灰字：by 是提供方，后半句说怎么连"
+  },
+  "hub.tools.by.account": {
+    "text": "{by} 提供，登录账号连接",
+    "context": "插件详情页名字下面的灰字：by 是提供方，后半句说怎么连（登录对方的账号）"
+  },
+  "hub.tools.by.service": {
+    "text": "{by} 提供，打开就能用",
+    "context": "插件详情页名字下面的灰字：by 是提供方，后半句说怎么连"
+  },
+  "hub.tools.by.link": {
+    "text": "{by} 提供，配对设备连接",
+    "context": "插件详情页名字下面的灰字：by 是提供方，后半句说怎么连（配一块手表）"
+  },
+  "hub.tools.by.plain": {
+    "text": "{by} 提供",
+    "context": "插件详情页名字下面的灰字：by 是提供方"
+  },
+  "hub.tools.by.builtin": {
+    "text": "Sofy 自带，数据来自{by}",
+    "context": "插件详情名字下面：自带的插件，by 是数据来源，比如「公开的放假通知」「开源词典」"
+  },
+  "hub.tools.detail.builtin": {
+    "text": "一直开着，不用你操心",
+    "context": "自带插件详情页底部：不用连接也不用断开"
+  },
+  "hub.tools.account.connected": {
+    "text": "连上了{title}",
+    "context": "提示：登录授权一个账号插件成功，title 是插件名，比如 Notion"
+  },
+  "hub.tools.account.blocked": {
+    "text": "浏览器拦下了登录窗口，允许弹出窗口后再点一次连接",
+    "context": "提示：连接 Notion 这类账号插件时浏览器拦了弹出的登录小窗"
+  },
+  "hub.tools.by.phone": {
+    "text": "{by} 提供，在手机上的 Sofy 里授权",
+    "context": "插件详情页名字下面的灰字：要手机授权的插件（日历、定位），by 是提供方（iPhone），授权只能在手机上给"
+  },
+  "hub.tools.market.title": {
+    "text": "插件",
+    "context": "插件市场整页的标题：所有能连的插件"
+  },
+  "hub.tools.market.connected": {
+    "text": "已连接",
+    "context": "插件市场的组名：已经连上的插件"
+  },
+  "hub.tools.market.off": {
+    "text": "未连接",
+    "context": "插件市场的组名：还没连上的插件"
+  },
+  "hub.tools.market.soon": {
+    "text": "快做好了",
+    "context": "插件市场的组名：还没做好、快能用的插件"
+  },
+  "hub.tools.detail.abilities": {
+    "text": "能做的事",
+    "context": "插件详情页的组名：这个插件能帮你做的几件事"
+  },
+  "hub.tools.detail.privacy": {
+    "text": "会碰到你的什么",
+    "context": "插件详情页的组名：这个插件会用到你的哪些数据、不会用到哪些"
+  },
+  "hub.tools.detail.soon": {
+    "text": "还没做好，做好了就能连",
+    "context": "插件详情页底下的一句话：这个插件还没做好"
+  },
+  "hub.tools.detail.phoneOnly": {
+    "text": "这台设备上连不了",
+    "context": "插件详情页底下的一句话：要手机授权的插件没开着，网页、安卓上连不了（名字下面已经写了要在手机上授权）"
+  },
+  "hub.tools.skill.section": {
+    "text": "技能",
+    "context": "工具页的组名：他自己定的做法（比如写周报的固定格式）"
+  },
+  "hub.tools.skill.new": {
+    "text": "新建技能",
+    "context": "工具页技能清单最后一行，也是新建技能那一页的标题"
+  },
+  "hub.tools.skill.paused": {
+    "text": "先不用",
+    "context": "技能清单一行的行尾、自己跑那一行的右边：这个技能关着，暂时不用"
+  },
+  "hub.tools.skill.pause": {
+    "text": "先不用",
+    "context": "右键或长按技能弹出的菜单里的按钮：把技能关掉，暂时不用"
+  },
+  "hub.tools.skill.resume": {
+    "text": "用起来",
+    "context": "右键或长按技能弹出的菜单里的按钮：把关着的技能打开"
+  },
+  "hub.tools.skill.remove": {
+    "text": "删掉",
+    "context": "按钮：删掉这个技能（菜单里、确认框里）"
+  },
+  "hub.tools.skill.use": {
+    "text": "用这个技能",
+    "context": "编辑技能页的开关：开着 Sofy 才照这个做法办"
+  },
+  "hub.tools.skill.delete": {
+    "text": "删掉这个技能",
+    "context": "编辑技能页底下红字的一行，点了再问一遍"
+  },
+  "hub.tools.skill.deleteConfirm": {
+    "text": "删掉「{name}」？",
+    "context": "确认框标题：真要删掉这个技能吗，name 是技能名"
+  },
+  "hub.tools.skill.save": {
+    "text": "存下",
+    "context": "编辑技能页底下的保存按钮（改已有的技能）"
+  },
+  "hub.tools.skill.create": {
+    "text": "存成技能",
+    "context": "新建技能页底下的保存按钮"
+  },
+  "hub.tools.field.name": {
+    "text": "叫什么",
+    "context": "编辑技能：名字那一格的标题"
+  },
+  "hub.tools.field.nameHint": {
+    "text": "比如：周报",
+    "context": "编辑技能：名字那一格空着时的提示"
+  },
+  "hub.tools.field.when": {
+    "text": "什么时候用",
+    "context": "编辑技能：什么时候用那一格的标题"
+  },
+  "hub.tools.field.whenHint": {
+    "text": "比如：我说写周报的时候",
+    "context": "编辑技能：什么时候用那一格空着时的提示，用他的口吻"
+  },
+  "hub.tools.field.steps": {
+    "text": "怎么做",
+    "context": "编辑技能：步骤那一格的标题"
+  },
+  "hub.tools.field.stepsHint": {
+    "text": "照你平常的做法写，Sofy 每次都这样做",
+    "context": "编辑技能：步骤那一格空着时的提示"
+  },
+  "hub.tools.runs.title": {
+    "text": "自己跑",
+    "context": "编辑技能页的组名：到点自己跑的时间和结果"
+  },
+  "hub.tools.runs.next": {
+    "text": "下次 {when}",
+    "context": "技能下一次自己跑的时间，when 是「明天 09:00」这样的时间"
+  },
+  "hub.tools.runs.say": {
+    "text": "到点说",
+    "context": "编辑技能页：到点时 Sofy 说的那句话的小标题"
+  },
+  "hub.tools.run.said": {
+    "text": "上次 {at}，告诉你了",
+    "context": "技能上一次自己跑的结果：说了话；at 是时间（今天 09:00）"
+  },
+  "hub.tools.run.quiet": {
+    "text": "上次 {at}，没打扰你",
+    "context": "技能上一次自己跑的结果：办了但没打扰他；at 是时间（今天 09:00）"
+  },
+  "hub.tools.run.failed": {
+    "text": "上次 {at}，没跑成",
+    "context": "技能上一次自己跑的结果：没办成；at 是时间（今天 09:00）"
+  },
+  "hub.tools.run.skipped": {
+    "text": "上次 {at}，没去跑",
+    "context": "技能上一次自己跑的结果：这次跳过了；at 是时间（今天 09:00）"
+  },
+  "hub.tools.when.today": {
+    "text": "今天 {clock}",
+    "context": "技能跑的时间、账本一笔的时间：今天几点，clock 已按界面语言写好（09:00、9:00 AM）"
+  },
+  "hub.tools.when.tomorrow": {
+    "text": "明天 {clock}",
+    "context": "技能跑的时间：明天几点，clock 已按界面语言写好"
+  },
+  "hub.tools.when.yesterday": {
+    "text": "昨天 {clock}",
+    "context": "技能跑的时间、账本一笔的时间：昨天几点，clock 已按界面语言写好"
+  },
+  "hub.tools.when.weekday": {
+    "text": "{weekday} {clock}",
+    "context": "技能跑的时间、账本一笔的时间：这一周里的哪天几点，weekday 是「周三」、clock 是「20:30」，都已按界面语言写好"
+  },
+  "hub.tools.notes.title": {
+    "text": "账本",
+    "context": "编辑技能页的组名：Sofy 替这件事记下的一笔笔"
+  },
+  "hub.tools.notes.remove": {
+    "text": "删掉这一笔",
+    "context": "确认框里的按钮：删掉账本里记错的一笔（右键或长按那一笔弹出）"
+  },
+  "hub.tools.notes.removeConfirm": {
+    "text": "删掉这一笔？",
+    "context": "确认框标题：删掉账本里记错的这一笔吗"
+  },
+  "hub.tools.health.connected": {
+    "text": "手表连上了",
+    "context": "健康数据详情页名字下面的灰字"
+  },
+  "hub.tools.health.notConnected": {
+    "text": "还没连手表",
+    "context": "健康数据详情页名字下面的灰字"
+  },
+  "hub.tools.health.pair": {
+    "text": "连接手表",
+    "context": "健康数据详情页底下的按钮：还没连手表时，点了输手表上的码"
+  },
+  "hub.tools.health.another": {
+    "text": "再连一块手表",
+    "context": "健康数据详情页底下的按钮：已经连了一块，再连一块"
+  },
+  "hub.tools.health.pairTitle": {
+    "text": "连接手表",
+    "context": "健康数据页：输手表上的码那一组的组名"
+  },
+  "hub.tools.health.pairHow": {
+    "text": "在手表上打开 Sofy，把它显示的 6 位码输在这里。",
+    "context": "健康数据页：怎么连手表"
+  },
+  "hub.tools.health.pairOther": {
+    "text": "手表上写着已连接、没出码？它还连着别的账号，在手表上点「换个账号连」。",
+    "context": "健康数据页：连手表时的小字，手表上的按钮名照手表 App 写"
+  },
+  "hub.tools.health.codeLabel": {
+    "text": "手表上的 6 位码",
+    "context": "读屏：输手表上的码的格子"
+  },
+  "hub.tools.health.pairedTitle": {
+    "text": "连上了",
+    "context": "健康数据页：刚用码连上手表那一组的组名"
+  },
+  "hub.tools.health.pairedDetail": {
+    "text": "手表几秒内会开始同步",
+    "context": "健康数据页：刚连上手表，下面的小字"
+  },
+  "hub.tools.health.sync": {
+    "text": "同步",
+    "context": "健康数据页：同步情况那一组的组名"
+  },
+  "hub.tools.health.noData": {
+    "text": "还没收到数据",
+    "context": "健康数据页：手表还没推过数据"
+  },
+  "hub.tools.health.noDataDetail": {
+    "text": "手表推过一次就会出现在这里",
+    "context": "健康数据页：还没收到数据下面的小字"
+  },
+  "hub.tools.health.lastSync": {
+    "text": "最近同步 {ago}",
+    "context": "健康数据页：一台设备最近一次同步，ago 是多久以前（如 5 分钟前），已按界面语言写好"
+  },
+  "hub.tools.health.received": {
+    "text": "{device}，收到 {count} 条",
+    "context": "健康数据页：同步那一行的小字，device 是设备名，count 是收到几条数据"
+  },
+  "hub.tools.health.devices": {
+    "text": "连着的设备",
+    "context": "健康数据页的组名：连着的手表"
+  },
+  "hub.tools.health.lastPush": {
+    "text": "上次推送 {ago}",
+    "context": "健康数据页：一台设备上次推数据的时间，ago 是多久以前（如 5 分钟前）"
+  },
+  "hub.tools.health.neverPushed": {
+    "text": "还没推过",
+    "context": "健康数据页：这台设备还没推过数据"
+  },
+  "hub.tools.empty.headline": {
+    "text": "连接更多工具，定制你的技能",
+    "context": "工具页空着（还没教过 Sofy 任何做法）时的宋体大标题：这页替他做什么"
+  },
+  "hub.tools.empty.line": {
+    "text": "教我一套你的做法，下次你一句话，我就照着办。",
+    "context": "工具页空态大标题下面的一句，Sofy 的口吻"
+  },
+  "hub.tools.empty.teach": {
+    "text": "教我一个做法",
+    "context": "工具页空态的主按钮：推进新建技能"
+  },
+  "hub.tools.empty.browse": {
+    "text": "看看还能连什么",
+    "context": "工具页空态的第二个按钮：推进插件市场"
+  },
+  "hub.tools.empty.sampleWeekly": {
+    "text": "周报",
+    "context": "工具页空态样例：一个技能的名字（写每周工作总结）"
+  },
+  "hub.tools.empty.sampleWeeklyWhen": {
+    "text": "我说写周报时",
+    "context": "工具页空态样例：周报那个技能什么时候用"
+  },
+  "hub.tools.empty.sampleRun": {
+    "text": "跑步",
+    "context": "工具页空态样例：一个技能的名字"
+  },
+  "hub.tools.empty.sampleRunWhen": {
+    "text": "我跑完步时",
+    "context": "工具页空态样例：跑步那个技能什么时候用"
+  },
+  "settings.accountTitle": {
+    "text": "账号和数据",
+    "context": "设置页里点自己那一行推进去的页面标题：登录方式、账号 ID、清空数据、删除账号"
+  },
+  "settings.signInApple": {
+    "text": "用苹果账号登录",
+    "context": "设置页他那一行下面的灰字：这个号是怎么登录的"
+  },
+  "settings.signInGoogle": {
+    "text": "用谷歌账号登录",
+    "context": "设置页他那一行下面的灰字：这个号是怎么登录的"
+  },
+  "settings.signInPhone": {
+    "text": "用手机号登录",
+    "context": "设置页他那一行下面的灰字：这个号是怎么登录的"
+  },
+  "settings.signInEmail": {
+    "text": "用邮箱登录",
+    "context": "设置页他那一行下面的灰字：这个号是怎么登录的"
+  },
+  "settings.signInTest": {
+    "text": "测试号，开发者也看得到这里的对话",
+    "context": "设置页他那一行下面的灰字：登的是和开发者共用的测试号"
+  },
+  "settings.device": {
+    "text": "这台设备",
+    "context": "设置页的组名：通知开关、登录电脑"
+  },
+  "settings.notifyOn": {
+    "text": "消息和提醒都会弹出来",
+    "context": "设置页通知那一行的灰字：开着"
+  },
+  "settings.notifyOff": {
+    "text": "关着，消息和提醒都不弹",
+    "context": "设置页通知那一行的灰字：关了"
+  },
+  "settings.notifyBlocked": {
+    "text": "浏览器里没开",
+    "context": "设置页通知那一行的灰字：浏览器不让这个网站弹通知"
+  },
+  "native.notify.denied": {
+    "text": "没给通知权限，提醒到点弹不出来",
+    "context": "安卓 App：他打开通知开关，在系统弹框里点了不允许，底部弹一下"
+  },
+  "native.notify.openSettings": {
+    "text": "在系统设置里打开 Sofy 的通知",
+    "context": "安卓 App：系统不再弹框问权限，打开通知开关时直接跳到系统的通知设置，跳之前底部弹一下"
+  },
+  "settings.computerDetail": {
+    "text": "输入电脑上显示的码，登进这个账号",
+    "context": "设置页登录电脑那一行的灰字"
+  },
+  "settings.computerCode": {
+    "text": "输码",
+    "context": "登录电脑页：输码那一组的组名"
+  },
+  "settings.computerHow": {
+    "text": "在电脑上打开 Sofy，用手机相机扫屏幕上的码就行。扫不了的话，把码下面那 6 位输在这里。",
+    "context": "登录电脑页：怎么登"
+  },
+  "settings.help": {
+    "text": "帮助和条款",
+    "context": "设置页的组名：联系我们、隐私政策、使用条款"
+  },
+  "settings.support": {
+    "text": "联系我们",
+    "context": "设置页：打开联系方式的网页"
+  },
+  "settings.signOutMessage": {
+    "text": "对话和 Sofy 记得的事都留在账号里，用同一个账号登录就都回来了。",
+    "context": "退出登录确认框里的说明"
+  },
+  "settings.groupSignIn": {
+    "text": "登录",
+    "context": "账号和数据页的组名：登录方式这一组"
+  },
+  "settings.signInMethod": {
+    "text": "登录方式",
+    "context": "账号和数据页的一行：这个号是怎么登录的，右边写苹果账号、邮箱这类"
+  },
+  "settings.methodApple": {
+    "text": "苹果账号",
+    "context": "登录方式：用苹果账号登录的"
+  },
+  "settings.methodGoogle": {
+    "text": "谷歌账号",
+    "context": "登录方式：用谷歌账号登录的"
+  },
+  "settings.methodPhone": {
+    "text": "手机号",
+    "context": "登录方式：用手机号登录的"
+  },
+  "settings.methodEmail": {
+    "text": "邮箱",
+    "context": "登录方式：用邮箱登录的"
+  },
+  "settings.methodTest": {
+    "text": "测试号",
+    "context": "登录方式：和开发者共用的测试号"
+  },
+  "settings.accountId": {
+    "text": "账号 ID",
+    "context": "账号和数据页的一行：右边是账号 ID 的前 8 位，点了复制，联系我们时附上"
+  },
+  "settings.copyId": {
+    "text": "复制账号 ID",
+    "context": "读屏：点了把账号 ID 复制下来"
+  },
+  "settings.copied": {
+    "text": "已复制",
+    "context": "账号 ID 复制好了"
+  },
+  "settings.data": {
+    "text": "数据",
+    "context": "账号和数据页的组名：清空数据、删除账号"
+  },
+  "settings.wipe": {
+    "text": "清空数据",
+    "context": "账号和数据页的一行（红字）：把对话和 Sofy 记得的事全删掉，账号留着"
+  },
+  "settings.wipeDetail": {
+    "text": "对话和 Sofy 记得的事全删掉，账号留着",
+    "context": "清空数据那一行下面的灰字"
+  },
+  "settings.delete": {
+    "text": "删除账号",
+    "context": "账号和数据页的一行（红字）"
+  },
+  "settings.deleteDetail": {
+    "text": "连账号一起删掉，找不回来",
+    "context": "删除账号那一行下面的灰字"
+  },
+  "settings.wipeConfirm": {
+    "text": "清空所有数据？",
+    "context": "清空数据确认框的标题"
+  },
+  "settings.wipeMessage": {
+    "text": "和 Sofy 的对话、它记得的事、卡片和计划、健康数据、游戏里的世界都会删掉，找不回来。账号和登录方式留着，清完从头认识一遍。确认的话输入「{word}」。",
+    "context": "清空数据确认框里的说明，word 是要他亲手输入的确认词"
+  },
+  "settings.wipeWord": {
+    "text": "清空",
+    "context": "清空数据时要亲手输入的确认词，选一个好打的短词"
+  },
+  "settings.wipeButton": {
+    "text": "清空",
+    "context": "清空数据确认框里的红色按钮"
+  },
+  "settings.wipeFailed": {
+    "text": "没清成，等会儿再试",
+    "context": "清空数据没成功"
+  },
+  "settings.deleteConfirm": {
+    "text": "删除账号？",
+    "context": "删除账号确认框的标题"
+  },
+  "settings.deleteMessage": {
+    "text": "你和 Sofy 的对话、它记得的事都会清掉，找不回来，没用完的加量包也一起作废。用同一个账号再登录，是一个全新的号。订阅由 Apple 扣费，删号不会自动取消，要先在 iPhone 上 Sofy Plus 那一页取消。",
+    "context": "删除账号确认框里的说明"
+  },
+  "settings.deleteButton": {
+    "text": "删除",
+    "context": "删除账号确认框里的红色按钮"
+  },
+  "settings.deleteFailed": {
+    "text": "没删成，等会儿再试",
+    "context": "删除账号没成功"
+  },
+  "hub.long.synced.now": {
+    "text": "刚刚同步",
+    "context": "长期页「身体」组名右边的灰字：健康数据刚同步过"
+  },
+  "hub.long.synced.minutes": {
+    "text": "{minutes} 分钟前同步",
+    "context": "长期页「身体」组名右边的灰字：几分钟前同步的。minutes 是分钟数"
+  },
+  "hub.long.synced.at": {
+    "text": "{when} 同步",
+    "context": "长期页「身体」组名右边的灰字：哪个时候同步的。when 是今天的钟点（20:30）或者日期"
+  },
+  "hub.long.connect.title": {
+    "text": "连接手表",
+    "context": "长期页的一行（和空态的按钮）：去连手表或手机的健康数据，点了换到工具页"
+  },
+  "hub.long.unit.hour": {
+    "text": "时",
+    "context": "睡眠大数「6 时 48 分」里的小时单位，越短越好"
+  },
+  "hub.long.unit.minute": {
+    "text": "分",
+    "context": "睡眠大数「6 时 48 分」里的分钟单位，越短越好"
+  },
+  "hub.long.unit.bpm": {
+    "text": "次/分",
+    "context": "心率的单位：每分钟跳几次"
+  },
+  "hub.long.unit.kcal": {
+    "text": "千卡",
+    "context": "热量的单位：千卡（kcal）"
+  },
+  "hub.long.unit.floors": {
+    "text": "层",
+    "context": "爬楼的单位：几层楼"
+  },
+  "hub.long.unit.kg": {
+    "text": "公斤",
+    "context": "体重的单位"
+  },
+  "hub.long.unit.days": {
+    "text": "天",
+    "context": "做没做的数（比如跑步）大数是连续几天，这是它的单位"
+  },
+  "hub.long.steps": {
+    "text": "{steps} 步",
+    "context": "句子里的步数，steps 是已经按语言分好位的数（7,800）"
+  },
+  "hub.long.duration.hours": {
+    "text": "{hours} 时 {minutes} 分",
+    "context": "一段时长：几小时几分钟（睡了 6 时 48 分）"
+  },
+  "hub.long.duration.minutes": {
+    "text": "{minutes} 分",
+    "context": "一段时长：不到一小时，几分钟"
+  },
+  "hub.long.flag.over": {
+    "text": "超了",
+    "context": "数字方块名字右边的小字：预算这类越少越好的数超了"
+  },
+  "hub.long.flag.low": {
+    "text": "偏少",
+    "context": "数字方块名字右边的小字：低于他定的线"
+  },
+  "hub.long.flag.high": {
+    "text": "偏多",
+    "context": "数字方块名字右边的小字：高于他定的线"
+  },
+  "hub.long.sleep.short": {
+    "text": "只睡了 {slept}",
+    "context": "睡眠的一句（近期一行、长期宽块的标题）：昨晚睡得少。slept 是时长，如「5 时 15 分」"
+  },
+  "hub.long.sleep.slept": {
+    "text": "睡了 {slept}",
+    "context": "睡眠的一句：昨晚睡了多久。slept 是时长"
+  },
+  "hub.long.headline.over": {
+    "text": "{title} {value}，超了",
+    "context": "一个数的一句（近期一行、长期宽块）：名字、数，超了预算。title 如「花销」，value 如「3,200 元」"
+  },
+  "hub.long.headline.low": {
+    "text": "{title} {value}，偏少",
+    "context": "一个数的一句：名字、数，低于他定的线"
+  },
+  "hub.long.headline.high": {
+    "text": "{title} {value}，偏多",
+    "context": "一个数的一句：名字、数，高于他定的线"
+  },
+  "hub.long.headline.plain": {
+    "text": "{title} {value}",
+    "context": "一个数的一句：名字和数，没越线（步数 6,842）"
+  },
+  "hub.long.partLead": {
+    "text": "{label}最多，{amount}",
+    "context": "近期里他自己报的数那一行的灰字：最大的那一项和多少。label 如「吃饭」，amount 如「86 元」"
+  },
+  "hub.long.compare.same": {
+    "text": "和平常差不多",
+    "context": "一个数和平常比：差不到一成"
+  },
+  "hub.long.compare.running": {
+    "text": "今天还没走完，平常一天 {amount}",
+    "context": "今天的步数这类还在涨，比平常少时不说少，写平常一天多少。amount 如「7,800 步」"
+  },
+  "hub.long.compare.less": {
+    "text": "比平常少 {amount}",
+    "context": "一个数比平常少多少。amount 如「1 时 20 分」"
+  },
+  "hub.long.compare.more": {
+    "text": "比平常多 {amount}",
+    "context": "一个数比平常多多少"
+  },
+  "hub.long.summary.overUsual": {
+    "text": "已经超过平常了",
+    "context": "数字方块底下那句：今天这个累加的数已经超过平常一天"
+  },
+  "hub.long.summary.usualDay": {
+    "text": "平常一天 {amount}",
+    "context": "数字方块底下那句：平常一天多少。amount 如「7,800 步」"
+  },
+  "hub.long.summary.lower": {
+    "text": "比平常低一点",
+    "context": "数字方块底下那句：今天落在平常的区间下面（心率这类）"
+  },
+  "hub.long.summary.higher": {
+    "text": "比平常高一点",
+    "context": "数字方块底下那句：今天落在平常的区间上面"
+  },
+  "hub.long.summary.steady": {
+    "text": "一直很稳",
+    "context": "数字方块底下那句：今天在平常的区间里"
+  },
+  "hub.long.summary.logged": {
+    "text": "记了 {count} 次",
+    "context": "数字方块底下那句：隔一阵量一次的数（体重）一共记了几次"
+  },
+  "hub.long.summary.flatMonth": {
+    "text": "这个月没怎么变",
+    "context": "数字方块底下那句：隔一阵量一次的数这个月几乎没变"
+  },
+  "hub.long.summary.monthLess": {
+    "text": "这个月少了 {amount}",
+    "context": "数字方块底下那句：这个月减少了多少。amount 如「1.2 公斤」"
+  },
+  "hub.long.summary.monthMore": {
+    "text": "这个月多了 {amount}",
+    "context": "数字方块底下那句：这个月增加了多少"
+  },
+  "hub.long.summary.weekDays": {
+    "text": "这周 {count} 天",
+    "context": "数字方块底下那句：做没做的数（跑步）这周做了几天"
+  },
+  "hub.long.summary.usual": {
+    "text": "平常 {amount}",
+    "context": "数字方块底下那句：平常多少。amount 如「6 时 50 分」"
+  },
+  "hub.long.summary.part": {
+    "text": "{label} {amount}",
+    "context": "数字方块底下那句：能拆成几部分的数里最大那一部分和多少（深睡 1 时 20 分）"
+  },
+  "hub.long.summary.weekAverage": {
+    "text": "这周平均 {amount}",
+    "context": "数字方块底下那句：这周平均多少"
+  },
+  "hub.long.tile.weighIn": {
+    "text": "称完告诉 Sofy",
+    "context": "体重方块还没数时底下的灰字：手表不记体重，称完跟 Sofy 说"
+  },
+  "hub.long.tile.waiting": {
+    "text": "等待手表同步",
+    "context": "数字方块还没数时底下的灰字"
+  },
+  "hub.long.tile.lastTime": {
+    "text": "最近一次 {day}",
+    "context": "数字方块底下的灰字：最近一次有数是哪天。day 如「10/23」"
+  },
+  "hub.long.tile.lastNight": {
+    "text": "昨晚",
+    "context": "睡眠方块底下的灰字：这个数是昨晚的"
+  },
+  "hub.long.day.today": {
+    "text": "今天",
+    "context": "一个数是哪天的：今天（方块底下、走势页标题下面）"
+  },
+  "hub.long.day.yesterday": {
+    "text": "昨天",
+    "context": "走势页标题下面：这个数是昨天的"
+  },
+  "hub.long.day.none": {
+    "text": "还没有数据",
+    "context": "走势页标题下面：这个数还一天都没有"
+  },
+  "hub.long.when.sleep": {
+    "text": "{bed} 睡，{wake} 醒",
+    "context": "睡眠走势页标题下面：几点睡、几点醒。bed、wake 是钟点"
+  },
+  "hub.long.when.lastNight": {
+    "text": "昨晚 {bed} 睡，{wake} 醒",
+    "context": "睡眠走势页标题下面：昨晚几点睡、几点醒"
+  },
+  "hub.long.when.yesterday": {
+    "text": "昨天 {bed} 睡，{wake} 醒",
+    "context": "睡眠走势页标题下面：醒在昨天的那一夜，几点睡、几点醒"
+  },
+  "hub.long.when.day": {
+    "text": "{day} {bed} 睡，{wake} 醒",
+    "context": "睡眠走势页标题下面：day 是醒来那天的日期，后面是几点睡、几点醒"
+  },
+  "hub.long.trend.range": {
+    "text": "范围",
+    "context": "读屏：走势页看一周还是一个月的切换"
+  },
+  "hub.long.trend.week": {
+    "text": "周",
+    "context": "走势页的分段切换：看最近一周，越短越好"
+  },
+  "hub.long.trend.month": {
+    "text": "月",
+    "context": "走势页的分段切换：看最近一个月，越短越好"
+  },
+  "hub.long.trend.starting": {
+    "text": "刚开始记录，多记几天就能看出变化。",
+    "context": "走势图下面：只记了一天"
+  },
+  "hub.long.average.none": {
+    "text": "这段时间还没有数据",
+    "context": "走势图下面：这一周或这个月一天数都没有"
+  },
+  "hub.long.average.flat": {
+    "text": "这段时间没怎么变，记了 {count} 次",
+    "context": "走势图下面：余额、体重这类读数这段时间几乎没变。count 是记了几次"
+  },
+  "hub.long.average.more": {
+    "text": "这段时间多了 {amount}，记了 {count} 次",
+    "context": "走势图下面：读数这段时间增加了多少。amount 是增加的量，count 是记了几次"
+  },
+  "hub.long.average.less": {
+    "text": "这段时间少了 {amount}，记了 {count} 次",
+    "context": "走势图下面：读数这段时间减少了多少"
+  },
+  "hub.long.average.week": {
+    "text": "这一周平均 {amount}，记了 {count} 天",
+    "context": "走势图下面：这一周平均多少。count 是有数的天数"
+  },
+  "hub.long.average.month": {
+    "text": "这个月平均 {amount}，记了 {count} 天",
+    "context": "走势图下面：这个月平均多少。count 是有数的天数"
+  },
+  "hub.long.axis.hours": {
+    "text": "{hours} 时",
+    "context": "睡眠走势图纵轴上的刻度：几小时，越短越好"
+  },
+  "hub.long.stage.night": {
+    "text": "这一夜",
+    "context": "睡眠走势页的组名：这一夜的分期"
+  },
+  "hub.long.stage.deep": {
+    "text": "深睡",
+    "context": "睡眠分期：深睡"
+  },
+  "hub.long.stage.light": {
+    "text": "浅睡",
+    "context": "睡眠分期：浅睡"
+  },
+  "hub.long.stage.rem": {
+    "text": "快速眼动",
+    "context": "睡眠分期：REM"
+  },
+  "hub.long.stage.awake": {
+    "text": "醒着",
+    "context": "睡眠分期：夜里醒着的时间"
+  },
+  "hub.long.metric.goal": {
+    "text": "目标",
+    "context": "走势页的组名：他定的目标"
+  },
+  "hub.long.metric.alert": {
+    "text": "提醒",
+    "context": "走势页的组名：越过哪条线时提醒他"
+  },
+  "hub.long.metric.change": {
+    "text": "想改目标，跟 Sofy 说一声就行。",
+    "context": "走势页最底下的灰字"
+  },
+  "hub.long.alert.dayOver": {
+    "text": "一天超过 {goal} 时提醒你",
+    "context": "走势页：越少越好的数（花销）一天超过多少时提醒。goal 如「100 元」"
+  },
+  "hub.long.alert.dayGoal": {
+    "text": "目标每天 {goal}",
+    "context": "走势页：每天的目标。goal 如「8 杯」"
+  },
+  "hub.long.alert.weekOver": {
+    "text": "一周超过 {goal} 时提醒你",
+    "context": "走势页：一周超过多少时提醒"
+  },
+  "hub.long.alert.weekGoal": {
+    "text": "目标每周 {goal}",
+    "context": "走势页：每周的目标"
+  },
+  "hub.long.alert.monthOver": {
+    "text": "一个月超过 {goal} 时提醒你",
+    "context": "走势页：一个月超过多少时提醒"
+  },
+  "hub.long.alert.monthGoal": {
+    "text": "目标每月 {goal}",
+    "context": "走势页：每月的目标"
+  },
+  "hub.long.alert.reach": {
+    "text": "到 {goal}",
+    "context": "走势页：一次性的目标，要到多少（存到 3 万元）"
+  },
+  "hub.long.alert.by": {
+    "text": "{day}前到 {goal}",
+    "context": "走势页：一次性的目标。day 是截止日期（12月31日），goal 是要到的量"
+  },
+  "hub.long.alert.below": {
+    "text": "少于 {amount} 时提醒你",
+    "context": "走势页：低于这条线时提醒他。amount 如「6 时」"
+  },
+  "hub.long.alert.above": {
+    "text": "多于 {amount} 时提醒你",
+    "context": "走势页：高于这条线时提醒他"
+  },
+  "hub.long.alert.none": {
+    "text": "还没设置，跟 Sofy 说一声就行",
+    "context": "走势页：还没定目标或提醒线"
+  },
+  "hub.long.empty.headline": {
+    "text": "长期的计划和数据，都在这里",
+    "context": "长期页空着时的宋体大字：这一页替他做什么"
+  },
+  "hub.long.empty.line": {
+    "text": "想坚持的习惯、备考的目标、你的健康等",
+    "context": "长期页空着时大字下面的一句：这里会放哪些东西"
+  },
+  "hub.long.empty.plan": {
+    "text": "定一个长期计划",
+    "context": "长期页空着时的主按钮：跟 Sofy 说要长期坚持的事"
+  },
+  "hub.long.empty.planPrompt": {
+    "text": "我想长期坚持一件事，帮我跟进：",
+    "context": "点「定一个长期计划」后输入框里写好的开头，他接着说完"
+  },
+  "hub.long.empty.samplePlan": {
+    "text": "雅思口语 6.5，还有 45 天",
+    "context": "长期页空态样例里的一行计划（只是示意）"
+  },
+  "hub.long.empty.sampleUnit": {
+    "text": "小时",
+    "context": "长期页空态样例：睡眠时长的单位（7.5 小时）"
+  },
+  "hub.long.empty.sampleName": {
+    "text": "睡眠",
+    "context": "长期页空态样例：一块睡眠数据的名字"
+  },
+  "hub.memory.loading": {
+    "text": "正在读 Sofy 记得的事",
+    "context": "读屏：记忆页还在等服务端送来记忆时的转圈"
+  },
+  "hub.memory.search": {
+    "text": "搜 Sofy 对你的了解",
+    "context": "记忆页顶上搜索框里的提示字"
+  },
+  "hub.memory.noHits": {
+    "text": "没找到",
+    "context": "记忆页搜索没有结果时的组名"
+  },
+  "hub.memory.hits": {
+    "text": "找到 {count} 条",
+    "context": "记忆页搜索结果的组名：搜到几条记忆"
+  },
+  "hub.memory.section.about": {
+    "text": "你这个人",
+    "context": "记忆页一类记忆的名字（卡片标题、推进去那页的标题）：他的性格、习惯、基本情况"
+  },
+  "hub.memory.section.work": {
+    "text": "工作和学习",
+    "context": "记忆页一类记忆的名字：他的工作、学业"
+  },
+  "hub.memory.section.life": {
+    "text": "生活和健康",
+    "context": "记忆页一类记忆的名字：作息、身体、日常生活"
+  },
+  "hub.memory.section.interests": {
+    "text": "喜欢的东西",
+    "context": "记忆页一类记忆的名字：口味、爱好"
+  },
+  "hub.memory.section.people": {
+    "text": "身边的人",
+    "context": "记忆页一类记忆的名字：家人、朋友、同事"
+  },
+  "hub.memory.sectionGone": {
+    "text": "这一类都删掉了。",
+    "context": "记忆页点进一类以后，这一类的条目全被他删光了"
+  },
+  "hub.memory.sectionNote": {
+    "text": "点一条可以改说法或删掉，上一页那段话会跟着改。",
+    "context": "记忆页一类的整页底下的灰字说明"
+  },
+  "hub.memory.saidToday": {
+    "text": "今天说的",
+    "context": "一条记忆下面的灰字：他今天说的"
+  },
+  "hub.memory.saidYesterday": {
+    "text": "昨天说的",
+    "context": "一条记忆下面的灰字：他昨天说的"
+  },
+  "hub.memory.saidOn": {
+    "text": "{day}说的",
+    "context": "一条记忆下面的灰字：他哪天说的（day 是按语言写好的月日，如「10月21日」）"
+  },
+  "hub.memory.edit.title": {
+    "text": "改一下这条",
+    "context": "点一条记忆弹出的框的标题：改说法或删掉"
+  },
+  "hub.memory.edit.message": {
+    "text": "改过的算你亲口说的。删掉以后 Sofy 就不再记得这件事。",
+    "context": "改一条记忆的框里的说明"
+  },
+  "hub.memory.save": {
+    "text": "保存",
+    "context": "改记忆、改偏好的框里保存新说法的按钮"
+  },
+  "hub.memory.remove": {
+    "text": "删掉",
+    "context": "改记忆、改偏好的框里删掉这一条的红色按钮"
+  },
+  "hub.memory.interests.title": {
+    "text": "你感兴趣的",
+    "context": "记忆页一组的名字：Sofy 记下的他的兴趣，她照这些去找东西"
+  },
+  "hub.memory.interests.note": {
+    "text": "Sofy 照这些去找值得看的，放进近期。",
+    "context": "记忆页「你感兴趣的」组名下面的一行说明"
+  },
+  "hub.memory.interests.seen": {
+    "text": "Sofy 看出来的",
+    "context": "一个兴趣下面的灰字：不是他说的，是 Sofy 从聊天里看出来的"
+  },
+  "hub.memory.interests.seenWhy": {
+    "text": "Sofy 看出来的：{why}",
+    "context": "一个兴趣下面的灰字：Sofy 看出来的，后面是她凭什么这么觉得（why 是 Sofy 写的一句）"
+  },
+  "hub.memory.interests.more": {
+    "text": "还对什么感兴趣？跟 Sofy 说",
+    "context": "「你感兴趣的」最后一行：点了收起主控台，在输入框里起个头跟 Sofy 说"
+  },
+  "hub.memory.interests.prompt": {
+    "text": "我还对",
+    "context": "填进对话输入框的开头，他接着写还对什么感兴趣（我还对……）"
+  },
+  "hub.memory.interests.drop": {
+    "text": "不感兴趣了",
+    "context": "点一个兴趣弹出的框里的红色按钮：Sofy 不再照这个去找"
+  },
+  "hub.memory.interests.dropMessage": {
+    "text": "Sofy 就不再照这个去找了。",
+    "context": "点一个兴趣弹出的框里的说明（标题是这个兴趣的名字）"
+  },
+  "hub.memory.learned.title": {
+    "text": "你的偏好",
+    "context": "记忆页一组的名字，也是点进去那一整页的标题：Sofy 学到的他喜欢怎么来"
+  },
+  "hub.memory.learned.titlePaused": {
+    "text": "你的偏好（先不学新的）",
+    "context": "记忆页「你的偏好」组名：他暂停了学习"
+  },
+  "hub.memory.learned.peek": {
+    "text": "看看",
+    "context": "记忆页「你的偏好」组名右边的按钮：还没有偏好时点进去看看"
+  },
+  "hub.memory.learned.all": {
+    "text": "全部 {count}",
+    "context": "记忆页「你的偏好」组名右边的按钮：看全部 N 条"
+  },
+  "hub.memory.learned.emptyRow": {
+    "text": "说“以后……”，Sofy 就记在这里",
+    "context": "「你的偏好」空着时的一行：跟 Sofy 说「以后……」这类话，她就记成偏好"
+  },
+  "hub.memory.learned.confirm": {
+    "text": "对",
+    "context": "Sofy 猜的一条偏好右边的小按钮：猜对了"
+  },
+  "hub.memory.learned.reject": {
+    "text": "不是",
+    "context": "Sofy 猜的一条偏好右边的小按钮：猜错了，删掉"
+  },
+  "hub.memory.learned.confirmLong": {
+    "text": "对，照这样做",
+    "context": "「你的偏好」整页里 Sofy 猜的一条偏好下面的按钮：猜对了"
+  },
+  "hub.memory.learned.said": {
+    "text": "你说的",
+    "context": "「你的偏好」整页的组名：他亲口说的偏好"
+  },
+  "hub.memory.learned.guessed": {
+    "text": "Sofy 猜的",
+    "context": "「你的偏好」整页的组名：Sofy 猜的偏好，等他确认"
+  },
+  "hub.memory.learned.taste": {
+    "text": "卡片口味",
+    "context": "「你的偏好」整页的组名：从他对卡片的反应里学到的排法；也是一条口味没有来历时的灰字"
+  },
+  "hub.memory.learned.none": {
+    "text": "还没有学到的东西。",
+    "context": "「你的偏好」整页什么都没有时的一句"
+  },
+  "hub.memory.learned.cardSaidOn": {
+    "text": "管卡片，{day}你说的",
+    "context": "一条偏好下面的灰字：管卡片怎么排，哪天他亲口说的（day 是按语言写好的月日）"
+  },
+  "hub.memory.learned.chatSaidOn": {
+    "text": "管说话做事，{day}你说的",
+    "context": "一条偏好下面的灰字：管 Sofy 怎么说话做事，哪天他亲口说的（day 是按语言写好的月日）"
+  },
+  "hub.memory.learned.cardSaid": {
+    "text": "管卡片，你说的",
+    "context": "一条偏好下面的灰字：管卡片怎么排，他亲口说的"
+  },
+  "hub.memory.learned.chatSaid": {
+    "text": "管说话做事，你说的",
+    "context": "一条偏好下面的灰字：管 Sofy 怎么说话做事，他亲口说的"
+  },
+  "hub.memory.learned.cardGuessed": {
+    "text": "管卡片，Sofy 猜的，你点了对才照做",
+    "context": "一条偏好下面的灰字：管卡片怎么排，Sofy 猜的，他确认了才用"
+  },
+  "hub.memory.learned.chatGuessed": {
+    "text": "管说话做事，Sofy 猜的，你点了对才照做",
+    "context": "一条偏好下面的灰字：管 Sofy 怎么说话做事，Sofy 猜的，他确认了才用"
+  },
+  "hub.memory.learned.strength": {
+    "text": "把握 {percent}%",
+    "context": "读屏：Sofy 对这条卡片口味有几成把握"
+  },
+  "hub.memory.learned.editTitle": {
+    "text": "改一下这条偏好",
+    "context": "点一条偏好弹出的框的标题：改说法或删掉"
+  },
+  "hub.memory.learned.editMessage": {
+    "text": "改过的算你亲口说的，Sofy 照新的做。",
+    "context": "改一条偏好的框里的说明"
+  },
+  "hub.memory.learned.editPlaceholder": {
+    "text": "比如：回答先给结论",
+    "context": "改一条偏好的输入框里的提示字"
+  },
+  "hub.memory.learned.removeTaste": {
+    "text": "删掉这一条口味？",
+    "context": "点一条卡片口味弹出的框的标题（口味只能删，不能改）"
+  },
+  "hub.memory.learned.removeTasteMessage": {
+    "text": "Sofy 排卡时不再照这一条。",
+    "context": "删一条卡片口味的框里的说明"
+  },
+  "hub.memory.learned.learning": {
+    "text": "学习",
+    "context": "「你的偏好」整页底下的组名：Sofy 从他的反应里学偏好（暂停学习、全部重来）"
+  },
+  "hub.memory.learned.pause": {
+    "text": "暂停学习",
+    "context": "「你的偏好」整页底下的开关"
+  },
+  "hub.memory.learned.pauseDetail": {
+    "text": "暂停时 Sofy 不再从你的反应里猜，你明说的照记。",
+    "context": "「暂停学习」开关下面的说明"
+  },
+  "hub.memory.learned.reset": {
+    "text": "全部重来",
+    "context": "「你的偏好」整页底下的红字按钮：忘掉所有偏好和卡片口味"
+  },
+  "hub.memory.learned.resetConfirm": {
+    "text": "忘掉所有偏好和卡片口味？",
+    "context": "点「全部重来」弹出的确认框标题：说清楚会忘掉什么（红色按钮写「全部重来」）"
+  },
+  "hub.memory.learned.resetMessage": {
+    "text": "技能、关于你的事和聊过的话都还在。",
+    "context": "「全部重来」确认框里的说明：只忘偏好和口味"
+  },
+  "hub.memory.empty.headline": {
+    "text": "我对你的了解，都摊开在这里",
+    "context": "记忆页空着时的宋体大字：这页是干什么的"
+  },
+  "hub.memory.empty.line": {
+    "text": "你是什么样的人、在意什么、喜欢怎么来，都记在这儿，你随时能改、能删。",
+    "context": "记忆页空着时大字下面的一句"
+  },
+  "hub.memory.empty.settling": {
+    "text": "刚才聊的还在整理，过一会儿就出现在这儿。哪条不对，点开就能改、能删。",
+    "context": "记忆页空着、但他已经聊过时大字下面的一句：记忆还在后台整理"
+  },
+  "hub.memory.empty.action": {
+    "text": "先跟 Sofy 说说你",
+    "context": "记忆页空态的按钮：收起主控台，在输入框里起个头介绍自己"
+  },
+  "hub.memory.empty.prompt": {
+    "text": "先介绍一下我自己：",
+    "context": "记忆页空态按钮填进输入框的开头，他接着写"
+  },
+  "hub.memory.empty.sample1": {
+    "text": "不吃香菜，咖啡不加糖",
+    "context": "记忆页空态样例里的一条记忆（只是摆着的样子）"
+  },
+  "hub.memory.empty.sample2": {
+    "text": "养了只猫叫年糕",
+    "context": "记忆页空态样例里的一条记忆（只是摆着的样子）"
+  },
+  "hub.memory.empty.sample3": {
+    "text": "回答先给结论",
+    "context": "记忆页空态样例里的一条偏好（只是摆着的样子）"
+  },
+  "native.shell.shareFailed": {
+    "text": "有张分享过来的图没读出来",
+    "context": "安卓 App：从别的 App 分享图片到 Sofy，有的图读取失败时弹的提示"
+  },
+  "native.shell.shareTrimmed": {
+    "text": "一次最多带 4 张，先放了前 4 张",
+    "context": "安卓 App：从别的 App 一次分享超过 4 张图片到 Sofy 时弹的提示"
+  },
+  "native.health.title": {
+    "text": "这台手机",
+    "context": "健康数据页（安卓 App）：读这台手机上 Health Connect 的那一组的组名"
+  },
+  "native.health.offer": {
+    "text": "读这台手机上的健康数据",
+    "context": "健康数据页（安卓 App）「这台手机」一节：还没连时那一行"
+  },
+  "native.health.offerDetail": {
+    "text": "经 Health Connect 读睡眠、步数、心率、体重和运动",
+    "context": "健康数据页（安卓 App）「这台手机」一节：还没连时那一行下面的小字，Health Connect 是安卓系统里的健康数据中心，不翻译"
+  },
+  "native.health.connecting": {
+    "text": "正在连",
+    "context": "健康数据页（安卓 App）「这台手机」一节：点了连接以后按钮上的字，要等几秒"
+  },
+  "native.health.connected": {
+    "text": "这台手机连上了",
+    "context": "健康数据页（安卓 App）「这台手机」一节：已经连上时那一行"
+  },
+  "native.health.lastSync": {
+    "text": "最近同步 {ago}",
+    "context": "健康数据页（安卓 App）「这台手机」一节：最近一次推数据，ago 是多久以前（如 5 分钟前），已按界面语言写好"
+  },
+  "native.health.notSynced": {
+    "text": "还没同步过",
+    "context": "健康数据页（安卓 App）「这台手机」一节：连上了但还没推成过数据"
+  },
+  "native.health.unavailable": {
+    "text": "这台手机上没有 Health Connect",
+    "context": "健康数据页（安卓 App）「这台手机」一节：手机没有 Health Connect（多是没装 Google 服务的手机），读不了"
+  },
+  "native.health.unavailableDetail": {
+    "text": "读不了手机上的健康数据，手表照样能连",
+    "context": "健康数据页（安卓 App）「这台手机」一节：没有 Health Connect 时下面的小字"
+  },
+  "native.health.install": {
+    "text": "要先装上 Health Connect",
+    "context": "健康数据页（安卓 App）「这台手机」一节：安卓 13 及以下要从 Play 商店另装"
+  },
+  "native.health.installDetail": {
+    "text": "装好回到这里再连",
+    "context": "健康数据页（安卓 App）「这台手机」一节：要先装 Health Connect 时下面的小字"
+  },
+  "native.health.installAction": {
+    "text": "去安装",
+    "context": "健康数据页（安卓 App）「这台手机」一节：按钮，打开 Play 商店里的 Health Connect"
+  },
+  "native.health.denied": {
+    "text": "没拿到读取权限",
+    "context": "健康数据页（安卓 App）「这台手机」一节：他在 Health Connect 的授权页上一样都没给，或者后来收回了"
+  },
+  "native.health.deniedDetail": {
+    "text": "在 Health Connect 里给 Sofy 打开就能连",
+    "context": "健康数据页（安卓 App）「这台手机」一节：没拿到权限时下面的小字"
+  },
+  "native.health.openSettings": {
+    "text": "去打开",
+    "context": "健康数据页（安卓 App）「这台手机」一节：按钮，打开 Health Connect 里管 Sofy 权限的地方"
+  },
+  "native.health.tokenLabel": {
+    "text": "安卓手机健康",
+    "context": "手机推健康数据用的令牌的设备名，显示在健康数据页连着的设备里（和 iPhone 的「iPhone 健康」对应）"
+  },
+  "signIn.apple": {
+    "text": "通过 Apple 继续",
+    "context": "登录页按钮：用 Apple 账号登录，和 iPhone 登录页同一句"
+  },
+  "signIn.google": {
+    "text": "通过 Google 继续",
+    "context": "登录页按钮：用 Google 账号登录，和 iPhone 登录页同一句"
+  },
+  "browser.title": {
+    "text": "在浏览器里登录 {provider}",
+    "context": "安卓、Windows 版：Apple、Google 要在系统浏览器里登，这一页等他登完。provider 是 Apple 或 Google，不翻译"
+  },
+  "browser.detail": {
+    "text": "浏览器里登好 {provider} 账号以后回到这里，会自动进去。",
+    "context": "同上的说明"
+  },
+  "browser.reopen": {
+    "text": "再打开一次浏览器",
+    "context": "同上：浏览器被关了或者没弹出来，再开一次"
+  },
+  "browser.retry": {
+    "text": "重新试一次",
+    "context": "同上：没要到登录码或者码过期了，重新开始"
+  },
+  "browser.expired": {
+    "text": "等得太久了，重新试一次吧。",
+    "context": "同上：10 分钟没登完，登录码过期了"
+  },
+  "newAccount.titleAccount": {
+    "text": "这个账号还没用过 Sofy",
+    "context": "用 Apple、Google 账号登录，发现这个账号没有 Sofy 账号"
+  },
+  "newAccount.detailAccount": {
+    "text": "手机上的 Sofy 要是用别的方式登录的，用扫码登录就能进同一个账号。也可以用这个账号新开一个。",
+    "context": "同上的说明"
+  },
+  "newAccount.createAccount": {
+    "text": "用这个账号新开一个",
+    "context": "同上：确认用这个 Apple 或 Google 账号从头开始"
+  },
+  "oauth.cancelled": {
+    "text": "登录取消了",
+    "context": "Apple、Google 的登录页上点了取消"
+  },
+  "oauth.failed": {
+    "text": "没登上，再试一次",
+    "context": "从 Apple、Google 登录页回来，但结果对不上或者过期了"
+  },
+  "oauth.failedTitle": {
+    "text": "没登上",
+    "context": "Apple、Google 登录没成的那一页标题"
+  },
+  "oauth.failedHandoff": {
+    "text": "回到 Sofy 再点一次登录。",
+    "context": "替安卓、Windows 版在浏览器里登录没成：让他回 App 里重来"
+  },
+  "oauth.again": {
+    "text": "回去重新登录",
+    "context": "网页版 Apple、Google 登录没成：回到登录页"
+  },
+  "oauth.handedOff": {
+    "text": "登好了",
+    "context": "替安卓、Windows 版在浏览器里登好了"
+  },
+  "oauth.handedOffDetail": {
+    "text": "{device} 上的 Sofy 已经登进你的账号，回去就能接着聊。这个页面可以关掉了。",
+    "context": "替安卓、Windows 版在浏览器里登好了的说明：device 是那台设备报的名字，Android 或 Windows，不翻译"
+  },
+  "oauth.handedOffPlain": {
+    "text": "Sofy 已经登进你的账号，回去就能接着聊。这个页面可以关掉了。",
+    "context": "同上，认不出是哪台设备时"
+  },
+  "popup.title": {
+    "text": "在弹出的窗口里登录 {provider}",
+    "context": "网页版：Apple、Google 在一个小窗里登，这一页等它登完。provider 是 Apple 或 Google，不翻译"
+  },
+  "popup.detail": {
+    "text": "登好以后窗口会自己关掉，这里接着就进去了。",
+    "context": "同上的说明"
+  },
+  "popup.reopen": {
+    "text": "重新打开窗口",
+    "context": "同上：小窗被关了或者没弹出来，再开一个"
+  },
+  "popup.relayed": {
+    "text": "登好了",
+    "context": "网页版 Apple、Google 登录的小窗：登完了，但浏览器没让它自己关掉"
+  },
+  "popup.relayedDetail": {
+    "text": "可以关掉这个窗口，回到 Sofy。",
+    "context": "同上的说明"
+  },
+  "card.media.play": {
+    "text": "看视频",
+    "context": "详情里一段视频的封面：点了打开原文看"
+  },
+  "card.media.podcast": {
+    "text": "去播客里听",
+    "context": "详情里一档播客：点了打开它在播客里的页面"
+  },
+  "card.report.listen": {
+    "text": "听 Sofy 念",
+    "context": "详情页顶上：点了 Sofy 把这一篇念出来"
+  },
+  "card.more": {
+    "text": "查看更多",
+    "context": "能点开的卡底下那个胶囊：点开是这张卡的详情页"
+  },
+  "main.tab.today": {
+    "text": "今天",
+    "context": "主控台顶上三段切换的第一段，越短越好（英文、西语最多 8 个字母）：现在要知道的事",
+    "maxLength": 8
+  },
+  "main.tab.long": {
+    "text": "长期",
+    "context": "主控台顶上三段切换的一段，越短越好（英文、西语最多 8 个字母）：在追的事",
+    "maxLength": 8
+  },
+  "main.tab.review": {
+    "text": "回顾",
+    "context": "主控台顶上三段切换的一段，越短越好（英文、西语最多 8 个字母）：做到的事、成就",
+    "maxLength": 8
+  },
+  "topic.study": {
+    "text": "学习",
+    "context": "事的话题：长期里的文件夹名"
+  },
+  "topic.interest": {
+    "text": "兴趣",
+    "context": "事的话题：长期里的文件夹名"
+  },
+  "topic.life": {
+    "text": "生活",
+    "context": "事的话题：长期里的文件夹名"
+  },
+  "topic.health": {
+    "text": "健康",
+    "context": "事的话题：长期里的文件夹名"
+  },
+  "topic.money": {
+    "text": "理财",
+    "context": "事的话题：长期里的文件夹名"
+  },
+  "topic.work": {
+    "text": "工作",
+    "context": "事的话题：长期里的文件夹名"
+  },
+  "topic.other": {
+    "text": "其他",
+    "context": "事的话题：认不出是哪类的事放这里"
+  },
+  "long.count": {
+    "text": "{count} 件",
+    "context": "长期文件夹上写的件数：这个话题里有几件在追的事"
+  },
+  "long.folder.empty": {
+    "text": "这个话题里的事都做完了",
+    "context": "长期里点开一个话题，里面已经没有在追的事"
+  },
+  "review.empty": {
+    "text": "做成一件事，这里就多一枚",
+    "context": "回顾里还没有成就时中间那一句"
+  },
+  "review.empty.line": {
+    "text": "做完的事、攒满的数、连着好多天，都会留在这里",
+    "context": "回顾空着时大字下面那行灰字：哪些事会留在回顾里"
+  },
+  "thing.why.person": {
+    "text": "{person}{reason}",
+    "context": "事卡左下角那句：挂了人的事，人名加上为什么今天给他看（妈妈明天出报告）"
+  },
+  "thing.why.watching": {
+    "text": "替{person}盯着",
+    "context": "事卡左下角那句：这件事是替谁盯着的（放不下理由时只写这一句）"
+  },
+  "thing.days": {
+    "text": "{count} 天",
+    "context": "事卡左上角大字倒计时：还有几天"
+  },
+  "thing.steps": {
+    "text": "{done}/{total}",
+    "context": "事卡上几步做了几步，或者清单勾了几条"
+  },
+  "thing.awaiting": {
+    "text": "等着看",
+    "context": "事卡中间：还没有结果，在等"
+  },
+  "thing.done": {
+    "text": "办好了",
+    "context": "事卡右下角的按钮点过以后：事办完了",
+    "maxLength": 8
+  },
+  "thing.pinned": {
+    "text": "已置顶",
+    "context": "读屏：这张卡置顶了"
+  },
+  "thing.pin": {
+    "text": "置顶",
+    "context": "今天的卡长按菜单：把这张卡排到最前"
+  },
+  "thing.unpin": {
+    "text": "取消置顶",
+    "context": "今天的卡长按菜单：把置顶的卡放回去"
+  },
+  "thing.dismiss": {
+    "text": "不想看这类",
+    "context": "今天的卡长按菜单：收起这张，以后少给这类"
+  },
+  "thing.related": {
+    "text": "相关卡片",
+    "context": "详情页尾部的小标题：同一个话题的别的事"
+  },
+  "thing.when": {
+    "text": "什么时候",
+    "context": "提醒详情页的一行：到点的时间"
+  },
+  "thing.when.today": {
+    "text": "今天 {time}",
+    "context": "提醒详情页：今天几点到点"
+  },
+  "thing.when.tomorrow": {
+    "text": "明天 {time}",
+    "context": "提醒详情页：明天几点到点"
+  },
+  "thing.handoff.open": {
+    "text": "打开",
+    "context": "卡片右下角：交给别的 App 或网页去办",
+    "maxLength": 8
+  },
+  "thing.handoff.opened": {
+    "text": "已打开",
+    "context": "卡片右下角的按钮点过：交给别的 App 了",
+    "maxLength": 10
+  },
+  "thing.handoff.navigate": {
+    "text": "导航",
+    "context": "卡片右下角：交给地图导航过去",
+    "maxLength": 8
+  },
+  "thing.handoff.navigated": {
+    "text": "已打开地图",
+    "context": "卡片右下角的按钮点过：交给地图了",
+    "maxLength": 10
+  },
+  "thing.media.play": {
+    "text": "播放",
+    "context": "卡片右下角：在卡里放这段视频或节目",
+    "maxLength": 8
+  },
+  "thing.media.pause": {
+    "text": "暂停",
+    "context": "卡片右下角：停下正在放的视频或节目",
+    "maxLength": 8
+  },
+  "thing.media.listen": {
+    "text": "听发音",
+    "context": "单词卡右下角：读一遍这个词",
+    "maxLength": 10
+  },
+  "thing.form.done": {
+    "text": "{done} / {total} {item}",
+    "context": "圈形进度卡左下角：做了几个、一共几个，后面是这种东西的名字（单词）"
+  },
+  "thing.form.streak": {
+    "text": "连着 {count} 天",
+    "context": "打卡卡读屏：连着打卡几天"
+  },
+  "thing.form.expires": {
+    "text": "{date}到期",
+    "context": "券卡：哪天过期"
+  },
+  "thing.form.showCode": {
+    "text": "出示",
+    "context": "券卡右下角：翻出券码",
+    "maxLength": 8
+  },
+  "thing.form.hideCode": {
+    "text": "收起",
+    "context": "券卡右下角：把券码收起来",
+    "maxLength": 8
+  },
+  "thing.form.right": {
+    "text": "答对了",
+    "context": "选择题卡左下角：选对了"
+  },
+  "thing.form.wrong": {
+    "text": "不对，再想想",
+    "context": "选择题卡左下角：选错了"
+  },
+  "thing.form.tomorrow": {
+    "text": "明天",
+    "context": "天气卡：明天的天气前面的两个字"
+  },
+  "goal.field.title": {
+    "text": "名字",
+    "context": "在追的事页面：可以改的一格"
+  },
+  "goal.field.deadline": {
+    "text": "截止",
+    "context": "在追的事页面：可以改的一格"
+  },
+  "goal.field.rhythm": {
+    "text": "节奏",
+    "context": "在追的事页面：可以改的一格，比如每天 20 分钟"
+  },
+  "goal.field.nextStep": {
+    "text": "下一步",
+    "context": "在追的事页面：可以改的一格"
+  },
+  "goal.field.nextAt": {
+    "text": "约好的下一次",
+    "context": "在追的事页面：可以改的一格，Sofy 到点来找他"
+  },
+  "goal.add": {
+    "text": "补一项",
+    "context": "在追的事页面：没填的格子收在这里，点开选一项补上"
+  },
+  "goal.done": {
+    "text": "做完了",
+    "context": "在追的事页面底部：这件事做成了，结束它",
+    "maxLength": 10
+  },
+  "goal.remove": {
+    "text": "删掉",
+    "context": "在追的事页面底部：删掉这件事",
+    "maxLength": 10
+  },
+  "goal.remove.confirm": {
+    "text": "删掉这件事",
+    "context": "确认框里的红字按钮：删掉这件在追的事"
+  },
+  "goal.remove.note": {
+    "text": "计划、约好的下一次和日历里的那几条一起撤掉。",
+    "context": "删掉在追的事之前的确认框说明"
+  },
+  "goal.edit.note": {
+    "text": "改了以后 Sofy 照这个来，不会再自己改回去。",
+    "context": "改在追的事的一格时，确认框里的说明"
+  },
+  "goal.save": {
+    "text": "好了",
+    "context": "改在追的事的一格：保存",
+    "maxLength": 8
+  },
+  "goal.clear": {
+    "text": "清掉",
+    "context": "改截止日、约好的下一次时：不要这一格了",
+    "maxLength": 8
+  },
+  "settings.entry.skills": {
+    "text": "技能",
+    "context": "设置里的一行和那一页的标题：他教给 Sofy 的做事方式，能看能改能删。越短越好",
+    "maxLength": 12
+  },
+  "settings.entry.memory": {
+    "text": "记忆",
+    "context": "设置里的一行和那一页的标题：Sofy 记得的关于他的事和偏好。越短越好",
+    "maxLength": 12
+  },
+  "settings.entry.connections": {
+    "text": "连接",
+    "context": "设置里的一行和那一页的标题：日历、健康、账号这些 Sofy 能连上的东西",
+    "maxLength": 12
+  },
+  "settings.skills.line": {
+    "text": "你教过它的做法和格式",
+    "context": "设置页「技能」那行的说明：他教给 Sofy 的做事方式"
+  },
+  "settings.memory.line": {
+    "text": "它记得的你的事和喜好",
+    "context": "设置页「记忆」那行的说明：Sofy 记得的关于他的事和偏好"
+  },
+  "settings.connections.line": {
+    "text": "日历、健康、账号",
+    "context": "设置页「连接」那行的说明：这页里能连的几样"
+  },
+  "plus.none": {
+    "text": "订阅以后每月都有一份用量",
+    "context": "设置页会员卡：还没订阅"
+  },
+  "plus.unlimited": {
+    "text": "这个账号不限量",
+    "context": "设置页会员卡：不限量的账号"
+  },
+  "plus.monthLeft": {
+    "text": "这个月还剩",
+    "context": "设置页会员卡大字百分比下面那句"
+  },
+  "plus.monthLeftRefill": {
+    "text": "这个月还剩，{date}补满",
+    "context": "设置页会员卡大字百分比下面那句，date 是几月几日"
+  },
+  "plus.monthOut": {
+    "text": "这个月的用完了",
+    "context": "设置页会员卡：这个月的订阅用量用完了"
+  },
+  "plus.monthOutRefill": {
+    "text": "这个月的用完了，{date}补满",
+    "context": "设置页会员卡：这个月的用完了，date 是几月几日"
+  },
+  "plus.usingPack": {
+    "text": "正在用加量包",
+    "context": "设置页会员卡：在用加量包"
+  },
+  "plus.lapsedPack": {
+    "text": "Sofy Plus 到期了，正在用加量包",
+    "context": "设置页会员卡"
+  },
+  "plus.lapsed": {
+    "text": "Sofy Plus 到期了",
+    "context": "设置页会员卡"
+  },
+  "plus.trialLeft": {
+    "text": "试用额度还剩",
+    "context": "设置页会员卡大字百分比下面那句"
+  },
+  "plus.trialOut": {
+    "text": "试用额度用完了",
+    "context": "设置页会员卡"
+  },
+  "plus.onPhone": {
+    "text": "在手机上的 Sofy 里订阅",
+    "context": "设置页会员卡最下面的小字：网页上不卖订阅，去手机 App 里订"
+  }
+}
